@@ -4,16 +4,30 @@ export function initManagement() {
   const passwordDialog=$('password-dialog'), passwordInput=$('password-input');
   $('manage-regulations').addEventListener('click',()=>{passwordInput.value='';passwordDialog.showModal();passwordInput.focus()});
   $('password-cancel').addEventListener('click',()=>passwordDialog.close());
-  $('password-form').addEventListener('submit',event=>{
+  const passwordForm = $('password-form');
+  const loginButton = passwordForm.querySelector('button[type="submit"]');
+  passwordForm.addEventListener('submit', async event => {
     event.preventDefault();
-    if(passwordInput.value==='PietjePuk'){
-      sessionStorage.setItem('regelingbeheer-toegang','ja');
-      location.href='/?beheer=regelingen';
-    }else{
-      passwordInput.setCustomValidity('Onjuist wachtwoord.');
+    loginButton.disabled = true;
+    try {
+      const response = await fetch('/api/regelingen?actie=login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({password: passwordInput.value})
+      });
+      const state = await response.json();
+      if (!response.ok || state.authenticated !== true) {
+        throw new Error(state.error || 'Inloggen is niet gelukt.');
+      }
+      sessionStorage.setItem('regelingbeheer-toegang', 'ja');
+      location.href = '/?beheer=regelingen';
+    } catch (error) {
+      passwordInput.setCustomValidity(error.message || 'Inloggen is niet gelukt.');
       passwordInput.reportValidity();
       passwordInput.setCustomValidity('');
       passwordInput.select();
+    } finally {
+      loginButton.disabled = false;
     }
   });
   const managementForm=$('regulation-form');
