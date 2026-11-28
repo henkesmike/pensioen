@@ -146,7 +146,9 @@ Gebruik Node.js 22 of hoger voor de JavaScript-regressietest.
 - `backend/partnerpensioen/` bevat de generator, de scenario- en
   regelingconfiguratie en alle benodigde sjabloonbestanden.
 
-Voor een afzonderlijke backendrelease gebruikt de beheerder een volledige,
+Normale backendupdates lopen via de [automatische backenduitrol](backend-uitrol.md).
+
+Voor een handmatige installatie of herstel gebruikt de beheerder een volledige,
 vaste checkout van de gekozen commit, leesbaar voor de servicegebruiker.
 Gebruik die checkout als `WorkingDirectory` van de bestaande
 `pensioen-regelingen-api.service` en laat de service starten met
