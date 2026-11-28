@@ -132,40 +132,69 @@ if (new URLSearchParams(location.search).get('onderwerp') === 'scheiden') {
     location.replace('/scheiden-adam.html');
 }
 </script><script>
-const portraits = ["https://raw.githubusercontent.com/henkesmike/pensioen/1949814869ad288707214a4d9977a66bfab8f710/assets/personages/mA-portret.webp","https://raw.githubusercontent.com/henkesmike/pensioen/1949814869ad288707214a4d9977a66bfab8f710/assets/personages/vA-portret.webp","https://raw.githubusercontent.com/henkesmike/pensioen/1949814869ad288707214a4d9977a66bfab8f710/assets/personages/mB-portret.webp","https://raw.githubusercontent.com/henkesmike/pensioen/1949814869ad288707214a4d9977a66bfab8f710/assets/personages/vB-portret.webp","https://raw.githubusercontent.com/henkesmike/pensioen/1949814869ad288707214a4d9977a66bfab8f710/assets/personages/mC-portret.webp","https://raw.githubusercontent.com/henkesmike/pensioen/1949814869ad288707214a4d9977a66bfab8f710/assets/personages/vC-portret.webp","https://raw.githubusercontent.com/henkesmike/pensioen/1949814869ad288707214a4d9977a66bfab8f710/assets/personages/moslim-man-portret.webp","https://raw.githubusercontent.com/henkesmike/pensioen/1949814869ad288707214a4d9977a66bfab8f710/assets/personages/moslim-vrouw-hijab-portret.webp","https://raw.githubusercontent.com/henkesmike/pensioen/1949814869ad288707214a4d9977a66bfab8f710/assets/personages/aziatische-man-portret.webp","https://raw.githubusercontent.com/henkesmike/pensioen/1949814869ad288707214a4d9977a66bfab8f710/assets/personages/aziatische-vrouw-portret.webp"];
+const portraits = ["/assets/personages/mA-portret.webp","/assets/personages/vA-portret.webp","/assets/personages/mB-portret.webp","/assets/personages/vB-portret.webp","/assets/personages/mC-portret.webp","/assets/personages/vC-portret.webp","/assets/personages/moslim-man-portret.webp","/assets/personages/moslim-vrouw-hijab-portret.webp","/assets/personages/aziatische-man-portret.webp","/assets/personages/aziatische-vrouw-portret.webp"];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let filmDataRequest;
+let partnerTemplateRequest;
+const isPositive = value => Number.isFinite(value) && value > 0;
+const isImage = value => typeof value === 'string' &&
+  (/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(value) ||
+   /^\/assets\/personages\/[\w-]+\.webp$/.test(value));
+
+async function fetchFilmFile(path) {
+  const response = await fetch(path, {signal:AbortSignal.timeout(10000)});
+  if (!response.ok) throw new Error('Filmgegevens niet beschikbaar');
+  return response;
+}
+
 function loadFilmData() {
   if (!filmDataRequest) {
-    const sourceUrl = 'https://raw.githubusercontent.com/henkesmike/pensioen/16014d2a7c076d9ea3efc38a2f15c7a64f3e09c1/index.html';
-    const profileUrl = 'https://raw.githubusercontent.com/henkesmike/pensioen/46a0f182226d986d61232eb6254d959dcc34fed6/assets/personage-overrides.json';
-    filmDataRequest = Promise.all([
-      fetch(sourceUrl, {signal:AbortSignal.timeout(10000)}),
-      fetch(profileUrl, {signal:AbortSignal.timeout(10000)})
-    ]).then(async ([sourceResponse, profileResponse]) => {
-      if (!sourceResponse.ok || !profileResponse.ok) throw new Error('Filmgegevens niet beschikbaar');
-      const html = await sourceResponse.text();
-      const additions = await profileResponse.json();
-      const partnerMatch = html.match(/id="partner-film-source">([^<]+)<\/script>/);
-      const spritesMatch = html.match(/^const divorceSprites = (.+);$/m);
-      if (!partnerMatch || !spritesMatch) throw new Error('Filmgegevens ontbreken');
-      let partner = JSON.parse(partnerMatch[1]);
-      const sprites = JSON.parse(spritesMatch[1]);
-      const configStart = partner.indexOf('const runtimeConfig = ') + 'const runtimeConfig = '.length;
-      const terminator = partner.indexOf(';\nconst variants', configStart);
-      if (terminator < 0) throw new Error('Filmconfiguratie ontbreekt');
-      const config = JSON.parse(partner.slice(configStart, terminator));
-      Object.assign(config.figuren, additions.figuren);
-      partner = partner.slice(0, configStart) + JSON.stringify(config) + partner.slice(terminator);
-      Object.assign(sprites, additions.sprites);
-      return {partner, sprites};
+    filmDataRequest = fetchFilmFile('/config/films.json').then(response => response.json()).then(data => {
+      const partner = data?.partner;
+      if (data?.schema_version !== 1 || !Array.isArray(partner?.personages) ||
+          !partner.animaties || !Number.isFinite(partner.titleFade) ||
+          !partner.figuren || !data.sprites) {
+        throw new Error('Ongeldige filmconfiguratie');
+      }
+      for (const id of avatarIds) {
+        const figure = partner.figuren[id];
+        const sprite = data.sprites[id];
+        if (!isImage(figure?.image) || !isPositive(figure.width) ||
+            !Array.isArray(figure.eyes) || !figure.eyes.every(eye =>
+              Array.isArray(eye) && eye.length === 4 && eye.every(Number.isFinite)) ||
+            !/^#[0-9a-f]{6}$/i.test(figure.tone) || !isImage(figure.mouth?.image) ||
+            !['left', 'top', 'width', 'height'].every(key => Number.isFinite(figure.mouth[key])) ||
+            !isImage(sprite?.image) || !isPositive(sprite.width)) {
+          throw new Error('Ongeldige personageconfiguratie');
+        }
+      }
+      return data;
     }).catch(error => {
       filmDataRequest = undefined;
       throw error;
     });
   }
   return filmDataRequest;
+}
+
+function loadPartnerTemplate() {
+  if (!partnerTemplateRequest) {
+    partnerTemplateRequest = fetchFilmFile('/films/partnerpensioen.txt').then(response => response.text()).then(template => {
+      if (!template.includes('__PENSIOEN_CONFIG__') || !template.includes('__PENSIOEN_PROFILE__')) {
+        throw new Error('Ongeldig filmsjabloon');
+      }
+      return template;
+    }).catch(error => {
+      partnerTemplateRequest = undefined;
+      throw error;
+    });
+  }
+  return partnerTemplateRequest;
+}
+
+function scriptJSON(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
 }
 
 const profileForm = $('personal-profile');
@@ -346,17 +375,24 @@ $('columns').addEventListener('click',async event => {
   settings.hidden = true;
   filmPanel.hidden = false;
   const request = ++filmRequest;
+  player.onload = null;
+  player.removeAttribute('srcdoc');
   $('close-personal-film').focus();
   $('film-status').textContent = 'Filmpje laden…';
   try {
-    const data = await loadFilmData();
+    const divorce = link.pathname === '/scheiden-adam.html';
+    const [data, template] = await Promise.all([
+      loadFilmData(), divorce ? null : loadPartnerTemplate()
+    ]);
     if (request !== filmRequest) return;
     $('film-status').textContent = '';
-    if (link.pathname === '/scheiden-adam.html') {
+    if (divorce) {
       player.onload = () => personalizeDivorce(data.sprites);
       player.src = link.href;
     } else {
-      player.srcdoc = data.partner.replace('__PENSIOEN_PROFILE__', () => JSON.stringify(profile));
+      player.srcdoc = template
+        .replace('__PENSIOEN_CONFIG__', () => scriptJSON(data.partner))
+        .replace('__PENSIOEN_PROFILE__', () => scriptJSON(profile));
     }
   } catch {
     if (request !== filmRequest) return;
