@@ -4,11 +4,12 @@ const vm = require('node:vm');
 
 const home = readFileSync('frontend/index.html', 'utf8');
 const config = JSON.parse(readFileSync('frontend/config/films.json', 'utf8'));
+const plans = JSON.parse(readFileSync('frontend/config/partnerpensioen.json', 'utf8'));
 const template = readFileSync('frontend/films/partnerpensioen.txt', 'utf8');
 const loader = home.slice(home.indexOf('let filmDataRequest;'), home.indexOf('const profileForm'));
 const click = home.slice(home.indexOf('function personalizeDivorce'), home.indexOf("</script>\n</body>"));
 const calls = [];
-let invalid = false;
+let invalidTimeline = false;
 const elements = new Map();
 const player = {removeAttribute(name) { delete this[name]; }};
 const context = vm.createContext({
@@ -23,7 +24,15 @@ const context = vm.createContext({
   fetch: async path => {
     calls.push(path);
     if (path === '/config/films.json') {
-      return {ok: true, json: async () => invalid ? {...config, schema_version: 0} : config};
+      return {ok: true, json: async () => config};
+    }
+    if (path === '/config/partnerpensioen.json') {
+      return {ok: true, json: async () => {
+        const data = structuredClone(plans);
+        if (invalidTimeline) data.regelingen.A.timeline[0].end = -1;
+        data.regelingen.Z = structuredClone(data.regelingen.A);
+        return data;
+      }};
     }
     assert.equal(path, '/films/partnerpensioen.txt');
     return {ok: true, text: async () => template};
@@ -39,12 +48,12 @@ async function open(path) {
 }
 
 async function test() {
-  invalid = true;
+  invalidTimeline = true;
   await open('/partnerpensioen-demo.html');
   assert.equal(player.src, '/partnerpensioen-demo.html');
   assert.match(elements.get('film-status').textContent, /standaardversie/);
 
-  invalid = false;
+  invalidTimeline = false;
   await open('/partnerpensioen-demo.html');
   assert.match(player.srcdoc, /"self":"mAsian","partner":"vHijab","plan":"A"/);
   assert.ok(player.srcdoc.includes('/assets/personages/moslim-vrouw-hijab.webp'));
@@ -53,6 +62,17 @@ async function test() {
     new vm.Script(script);
   }
 
+  assert.match(player.srcdoc, /a-partnerpensioen\.mp3/);
+  assert.match(player.srcdoc, /a-uitdienst\.mp3/);
+  assert.doesNotMatch(player.srcdoc, /b-partnerpensioen\.mp3/);
+
+  context.profile.plan = 'Z';
+  await open('/partnerpensioen-demo.html');
+  assert.match(player.srcdoc, /const variants = \{"Z":/);
+  context.profile.plan = 'MISSING';
+  await open('/partnerpensioen-demo.html');
+  assert.match(elements.get('film-status').textContent, /standaardversie/);
+
   await open('/scheiden-adam.html');
   assert.equal(player.src, '/scheiden-adam.html');
   const attributes = {};
@@ -60,7 +80,8 @@ async function test() {
   player.contentDocument = {querySelector: () => image, getElementById: () => image};
   player.onload();
   assert.equal(attributes.href, config.sprites.vHijab.image);
-  assert.deepEqual(calls, ['/config/films.json', '/films/partnerpensioen.txt', '/config/films.json']);
+  assert.deepEqual(calls, ['/config/films.json', '/films/partnerpensioen.txt',
+    '/config/partnerpensioen.json', '/config/partnerpensioen.json']);
 }
 
 test().catch(error => { console.error(error); process.exitCode = 1; });
