@@ -1,4 +1,5 @@
 """HTTP endpoints for regulation requests and job status."""
+import hmac
 import ipaddress
 import json
 import re
@@ -7,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 from uuid import uuid4
 
-from . import settings
+from . import admin_session, settings
 from .candidates import create_candidate
 from .storage import (COMMIT_RE, PublicError, cleanup_expired_artifacts, load_json,
                       read_regulations, reserve_submission, update_job)
@@ -61,7 +62,7 @@ class Handler(BaseHTTPRequestHandler):
         # Public requests can contain operational details; keep them out of stdout/journal.
         return
 
-    def send_json(self, status, value):
+    def send_json(self, status, value, *, cookie=None):
         data = json.dumps(value, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -70,12 +71,34 @@ class Handler(BaseHTTPRequestHandler):
         if COMMIT_RE.fullmatch(settings.SOURCE_COMMIT):
             self.send_header("X-Pensioen-Backend-Commit", settings.SOURCE_COMMIT)
         self.send_header("X-Content-Type-Options", "nosniff")
+        if cookie is not None:
+            self.send_header("Set-Cookie", cookie)
         self.end_headers()
         self.wfile.write(data)
 
     def same_site(self):
         origin = self.headers.get("Origin")
         return origin is None or origin == f"https://{settings.SITE_HOST}"
+
+    def require_admin(self):
+        if admin_session.authorized(self.headers.get("Cookie", "")):
+            return True
+        self.send_json(401, {"error": "Log in via Beheer regelingen."})
+        return False
+
+    def login(self, payload):
+        if len(settings.ADMIN_PASSWORD) < 24:
+            self.send_json(503, {"error": "Beheerlogin is nog niet ingericht."})
+            return
+        if not admin_session.allow_attempt():
+            self.send_json(429, {"error": "Te veel inlogpogingen. Probeer het over een minuut opnieuw."})
+            return
+        password = payload.get("password") if isinstance(payload, dict) else None
+        if not isinstance(password, str) or not hmac.compare_digest(
+                password.encode("utf-8"), settings.ADMIN_PASSWORD.encode("utf-8")):
+            self.send_json(401, {"error": "Onjuist wachtwoord."})
+            return
+        self.send_json(200, {"authenticated": True}, cookie=admin_session.issue_cookie())
 
     def do_GET(self):
         path = urlsplit(self.path).path
@@ -87,17 +110,26 @@ class Handler(BaseHTTPRequestHandler):
         if job is None:
             self.send_json(404, {"error": "Aanvraag niet gevonden."})
             return
+        if not self.require_admin():
+            return
         response = {key: job[key] for key in ("id", "state", "code", "error", "updated_at") if key in job}
         if job.get("state") == "preview-ready":
             response.update({key: job[key] for key in ("commit", "sha256", "preview_url")})
         self.send_json(200, response)
 
     def do_POST(self):
-        if urlsplit(self.path).path != "/api/regelingen":
+        route = urlsplit(self.path)
+        if route.path != "/api/regelingen" or route.query not in ("", "actie=login"):
             self.send_json(404, {"error": "Niet gevonden."})
             return
         if not self.same_site():
             self.send_json(403, {"error": "Aanvraag geweigerd."})
+            return
+        if route.query == "actie=login":
+            if self.headers.get("Origin") != f"https://{settings.SITE_HOST}":
+                self.send_json(403, {"error": "Aanvraag geweigerd."})
+                return
+        elif not self.require_admin():
             return
         if self.headers.get_content_type() != "application/json":
             self.send_json(415, {"error": "Gebruik JSON."})
@@ -112,6 +144,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             payload = json.loads(self.rfile.read(length))
+            if route.query == "actie=login":
+                self.login(payload)
+                return
             percentage, months = validate_parameters(payload)
             client_ip = client_address(self)
             if not _BUILD_MUTEX.acquire(blocking=False):
