@@ -91,7 +91,7 @@ class SiteRoutes(unittest.TestCase):
                     self.assertEqual(response.read(), (ROOT / "frontend/scheiden-adam.html").read_bytes())
 
 
-TEST_ADMIN_PASSWORD = "a long local fixture password"
+TEST_ADMIN_PASSWORD = "Test8abc"
 
 
 def admin_cookie(url):
