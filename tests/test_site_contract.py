@@ -54,7 +54,16 @@ class SiteRoutes(unittest.TestCase):
             handler = partial(SimpleHTTPRequestHandler, directory=bundle / "site")
             with serve(handler) as url:
                 with urlopen(url + "/", timeout=5) as response:
-                    self.assertNotIn(b"raw.githubusercontent.com", response.read())
+                    home = response.read()
+                    self.assertNotIn(b"raw.githubusercontent.com", home)
+                    self.assertIn(b'<link rel="stylesheet" href="/css/home.css">', home)
+                    self.assertIn(b'<script type="module" src="/js/home.js">', home)
+                with urlopen(url + "/css/home.css", timeout=5) as response:
+                    self.assertEqual(response.headers.get_content_type(), "text/css")
+                for script in (ROOT / "frontend/js").glob("*.js"):
+                    with urlopen(url + "/js/" + script.name, timeout=5) as response:
+                        self.assertIn(response.headers.get_content_type(), {"text/javascript", "application/javascript"})
+                        self.assertEqual(response.read(), script.read_bytes())
                 with urlopen(url + "/config/films.json", timeout=5) as response:
                     config = json.load(response)
                 assets = {item["image"] for item in config["sprites"].values()

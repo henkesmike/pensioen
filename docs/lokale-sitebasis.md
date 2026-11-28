@@ -126,3 +126,14 @@ kandidaatgeneratie gebruiken hun bestaande bestanden.
 De VPS-worker verwerkt maximaal twintig bestanden per opdracht. Splits een
 volledige uitrol zo nodig in batches en verifieer de nieuwe configuratie en
 audio voordat je de bijbehorende homepage publiceert.
+
+## Indeling van de homepage
+
+De pagina-opmaak staat in `frontend/index.html` en de styling in
+`frontend/css/home.css`. In `frontend/js/` start `home.js` de modules voor
+onderwerpen, profielkeuze, filmweergave en regelingbeheer. `routes.js`
+handelt de bestaande URL-parameters af voordat de pagina wordt getoond.
+De releasebuilder neemt de CSS en JavaScript-modules op in dezelfde bundel.
+Publiceer die bestanden vóór de homepage die ernaar verwijst.
+
+Gebruik Node.js 22 of hoger voor de JavaScript-regressietest.
