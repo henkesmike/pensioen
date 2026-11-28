@@ -106,3 +106,23 @@ python3 deploy/static_release.py verify-http /tmp/pensioen-release https://pensi
 
 De productie-uitrol van deze frontend is vastgelegd in commit
 [`bceaf07`](https://github.com/henkesmike/pensioen/commit/bceaf0747942c36ee7aa67b5e376a4fa13daa298).
+
+## Regelingvarianten voor Partnerpensioen
+
+`frontend/config/partnerpensioen.json` bevat de gepersonaliseerde varianten
+onder `regelingen`. Voeg een variant toe met een unieke code in hoofdletters,
+het dekkingspercentage en het aantal maanden tijdelijke dekking. Een variant
+bevat twee afspeelversies, Partnerpensioen en `uitdienst`. Beide verwijzen naar
+een MP3 onder `frontend/assets/partnerpensioen/` en bevatten een tijdlijn
+met ondertitels en optionele titelkaarten en animatiewijzigingen. Gebruik
+seconden voor start, einde en duur. De ondertitelregels staan op volgorde
+zonder overlap. Stem de tijdlijn af op de bijbehorende opname.
+
+De homepage leest de regelingkeuzes uit dezelfde configuratie. Bij een
+laad- of validatiefout blijven de oorspronkelijke keuzes en de link naar de
+standaardfilm beschikbaar. De zelfstandige demo en de beheerroute voor
+kandidaatgeneratie gebruiken hun bestaande bestanden.
+
+De VPS-worker verwerkt maximaal twintig bestanden per opdracht. Splits een
+volledige uitrol zo nodig in batches en verifieer de nieuwe configuratie en
+audio voordat je de bijbehorende homepage publiceert.

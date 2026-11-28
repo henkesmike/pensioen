@@ -137,6 +137,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let filmDataRequest;
 let partnerTemplateRequest;
+let partnerPlansRequest;
 const isPositive = value => Number.isFinite(value) && value > 0;
 const isImage = value => typeof value === 'string' &&
   (/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(value) ||
@@ -178,10 +179,52 @@ function loadFilmData() {
   return filmDataRequest;
 }
 
+const isTime = value => Number.isFinite(value) && value >= 0;
+const animationTracks = new Set(['fund', 'neutral', 'happy', 'participant', 'percent',
+  'income', 'options', 'coverage', 'bar', 'employer']);
+
+function validPlayback(playback) {
+  if (typeof playback?.audio !== 'string' ||
+      !/^\/assets\/partnerpensioen\/[a-z0-9-]+\.mp3$/.test(playback.audio) ||
+      !Array.isArray(playback.timeline) || !playback.timeline.length) return false;
+  return playback.timeline.every((cue, index, timeline) =>
+    typeof cue?.text === 'string' && cue.text.trim() && isTime(cue.start) &&
+    isTime(cue.end) && cue.end > cue.start && (!index || cue.start >= timeline[index - 1].end) &&
+    cue.changes && typeof cue.changes === 'object' && !Array.isArray(cue.changes) &&
+    Object.entries(cue.changes).every(([id, change]) =>
+      animationTracks.has(id) && Number.isFinite(change?.to) && isTime(change.duration)) &&
+    (cue.card === undefined || (isTime(cue.card?.from) &&
+      isTime(cue.card.until) && cue.card.until > cue.card.from)));
+}
+
+function loadPartnerPlans() {
+  if (!partnerPlansRequest) {
+    partnerPlansRequest = fetchFilmFile('/config/partnerpensioen.json')
+      .then(response => response.json()).then(data => {
+        const plans = data?.regelingen;
+        if (data?.schema_version !== 1 || !plans || Array.isArray(plans) ||
+            typeof plans !== 'object' || !Object.keys(plans).length ||
+            !Object.entries(plans).every(([code, plan]) =>
+              /^[A-Z][A-Z0-9]*$/.test(code) && Number.isInteger(plan?.percentage) &&
+              plan.percentage >= 1 && plan.percentage <= 100 && Number.isInteger(plan.maanden) &&
+              plan.maanden >= 1 && plan.maanden <= 120 &&
+              validPlayback(plan) && validPlayback(plan.uitdienst))) {
+          throw new Error('Ongeldige Partnerpensioen-configuratie');
+        }
+        return plans;
+      }).catch(error => {
+        partnerPlansRequest = undefined;
+        throw error;
+      });
+  }
+  return partnerPlansRequest;
+}
+
 function loadPartnerTemplate() {
   if (!partnerTemplateRequest) {
     partnerTemplateRequest = fetchFilmFile('/films/partnerpensioen.txt').then(response => response.text()).then(template => {
-      if (!template.includes('__PENSIOEN_CONFIG__') || !template.includes('__PENSIOEN_PROFILE__')) {
+      if (!template.includes('__PENSIOEN_CONFIG__') || !template.includes('__PENSIOEN_PROFILE__') ||
+          !template.includes('__PENSIOEN_REGELINGEN__')) {
         throw new Error('Ongeldig filmsjabloon');
       }
       return template;
@@ -199,6 +242,13 @@ function scriptJSON(value) {
 
 const profileForm = $('personal-profile');
 const plan = $('plan');
+loadPartnerPlans().then(plans => {
+  const selected = plan.value;
+  plan.replaceChildren(plan.options[0], ...Object.keys(plans).map(code => new Option('Regeling ' + code, code)));
+  if (Object.hasOwn(plans, selected)) plan.value = selected;
+}).catch(() => {
+  // Keep the existing choices available for the standard film.
+});
 const settings = $('personal-settings');
 const filmUnlock = $('film-unlock');
 const filmLinks = [...$('columns').querySelectorAll('[data-film-url]')];
@@ -381,8 +431,8 @@ $('columns').addEventListener('click',async event => {
   $('film-status').textContent = 'Filmpje laden…';
   try {
     const divorce = link.pathname === '/scheiden-adam.html';
-    const [data, template] = await Promise.all([
-      loadFilmData(), divorce ? null : loadPartnerTemplate()
+    const [data, template, plans] = await Promise.all([
+      loadFilmData(), divorce ? null : loadPartnerTemplate(), divorce ? null : loadPartnerPlans()
     ]);
     if (request !== filmRequest) return;
     $('film-status').textContent = '';
@@ -390,7 +440,9 @@ $('columns').addEventListener('click',async event => {
       player.onload = () => personalizeDivorce(data.sprites);
       player.src = link.href;
     } else {
+      if (!Object.hasOwn(plans, profile.plan)) throw new Error('Regeling niet beschikbaar');
       player.srcdoc = template
+        .replace('__PENSIOEN_REGELINGEN__', () => scriptJSON({[profile.plan]: plans[profile.plan]}))
         .replace('__PENSIOEN_CONFIG__', () => scriptJSON(data.partner))
         .replace('__PENSIOEN_PROFILE__', () => scriptJSON(profile));
     }

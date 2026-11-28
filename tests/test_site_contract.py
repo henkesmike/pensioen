@@ -67,6 +67,14 @@ class SiteRoutes(unittest.TestCase):
                         self.assertEqual(response.headers.get_content_type(), "image/webp")
                 with urlopen(url + "/films/partnerpensioen.txt", timeout=5) as response:
                     self.assertIn(b"__PENSIOEN_CONFIG__", response.read())
+                with urlopen(url + "/config/partnerpensioen.json", timeout=5) as response:
+                    plans = json.load(response)["regelingen"]
+                self.assertEqual(set(plans), set("ABCDE"))
+                for plan in plans.values():
+                    for playback in (plan, plan["uitdienst"]):
+                        with urlopen(url + playback["audio"], timeout=5) as response:
+                            self.assertEqual(response.headers.get_content_type(), "audio/mpeg")
+                            self.assertGreater(len(response.read()), 1000)
                 for path in ("/partnerpensioen-demo.html", "/scheiden-adam.html"):
                     with urlopen(url + path, timeout=5) as response:
                         self.assertEqual(response.read(), (BUNDLE / "site" / path[1:]).read_bytes())

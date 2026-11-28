@@ -1,0 +1,1815 @@
+{
+  "schema_version": 1,
+  "regelingen": {
+    "A": {
+      "timeline": [
+        {
+          "text": "Wat gebeurt er als je overlijdt terwijl je in dienst bent?",
+          "start": 0.5,
+          "end": 3.5,
+          "changes": {},
+          "card": {
+            "from": 0,
+            "until": 4
+          }
+        },
+        {
+          "text": "Je ontvangt salaris van je werkgever.",
+          "start": 4,
+          "end": 6.3919999999999995,
+          "changes": {
+            "employer": {
+              "to": 1,
+              "duration": 0
+            },
+            "participant": {
+              "to": 1,
+              "duration": 0
+            },
+            "happy": {
+              "to": 1,
+              "duration": 0
+            },
+            "neutral": {
+              "to": 0,
+              "duration": 0
+            },
+            "fund": {
+              "to": 0,
+              "duration": 0
+            },
+            "percent": {
+              "to": 0,
+              "duration": 0
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            },
+            "options": {
+              "to": 0,
+              "duration": 0
+            },
+            "income": {
+              "to": 1,
+              "duration": 0
+            },
+            "bar": {
+              "to": 1,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Daarmee draag je bij aan het inkomen van jullie samen.",
+          "start": 6.833,
+          "end": 9.77,
+          "changes": {}
+        },
+        {
+          "text": "Maar als jij overlijdt, valt jouw salaris weg.",
+          "start": 10.211,
+          "end": 13.474,
+          "changes": {
+            "employer": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "participant": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "happy": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "neutral": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Via je pensioenfonds is er een partnerpensioen verzekerd.",
+          "start": 13.985,
+          "end": 17.038,
+          "changes": {
+            "fund": {
+              "to": 1,
+              "duration": 1.2
+            }
+          }
+        },
+        {
+          "text": "Je partner ontvangt dan 40 procent van je pensioengevend salaris.",
+          "start": 17.363,
+          "end": 21.310000000000002,
+          "changes": {
+            "percent": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0.4,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Dat pensioen ontvangt je partner zolang die leeft.",
+          "start": 21.519,
+          "end": 24.155,
+          "changes": {}
+        },
+        {
+          "text": "Zo wordt een deel van het inkomensverlies opgevangen.",
+          "start": 24.538,
+          "end": 27.347,
+          "changes": {}
+        },
+        {
+          "text": "Wat gebeurt er als je uit dienst gaat?",
+          "start": 28.068,
+          "end": 30.068,
+          "changes": {
+            "participant": {
+              "to": 1,
+              "duration": 0
+            },
+            "employer": {
+              "to": 1,
+              "duration": 0
+            },
+            "happy": {
+              "to": 1,
+              "duration": 0
+            },
+            "neutral": {
+              "to": 0,
+              "duration": 0
+            },
+            "fund": {
+              "to": 0,
+              "duration": 0
+            },
+            "percent": {
+              "to": 0,
+              "duration": 0
+            },
+            "income": {
+              "to": 1,
+              "duration": 0
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            },
+            "options": {
+              "to": 0,
+              "duration": 0
+            },
+            "bar": {
+              "to": 1,
+              "duration": 0
+            }
+          },
+          "card": {
+            "from": 27.568,
+            "until": 30.568
+          }
+        },
+        {
+          "text": "Je ontvangt geen salaris meer van deze werkgever.",
+          "start": 30.7305,
+          "end": 33.551500000000004,
+          "changes": {
+            "employer": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Je partnerpensioen blijft nog 3 maanden verzekerd.",
+          "start": 33.9345,
+          "end": 36.7205,
+          "changes": {
+            "fund": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "coverage": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "bar": {
+              "to": 0,
+              "duration": 3.112000000000002
+            }
+          }
+        },
+        {
+          "text": "Daarna stopt deze tijdelijke dekking.",
+          "start": 37.0465,
+          "end": 39.1935,
+          "changes": {
+            "fund": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Gelukkig zijn er mogelijkheden om partnerpensioen verzekerd te houden.",
+          "start": 39.5185,
+          "end": 43.1295,
+          "changes": {
+            "options": {
+              "to": 1,
+              "duration": 1.2
+            }
+          }
+        }
+      ],
+      "audio": "/assets/partnerpensioen/a-partnerpensioen.mp3",
+      "uitdienst": {
+        "timeline": [
+          {
+            "text": "Wat gebeurt er als je uit dienst gaat?",
+            "start": 0.5,
+            "end": 2.5,
+            "changes": {
+              "participant": {
+                "to": 1,
+                "duration": 0
+              },
+              "employer": {
+                "to": 1,
+                "duration": 0
+              },
+              "happy": {
+                "to": 1,
+                "duration": 0
+              },
+              "neutral": {
+                "to": 0,
+                "duration": 0
+              },
+              "fund": {
+                "to": 0,
+                "duration": 0
+              },
+              "percent": {
+                "to": 0,
+                "duration": 0
+              },
+              "income": {
+                "to": 1,
+                "duration": 0
+              },
+              "coverage": {
+                "to": 0,
+                "duration": 0
+              },
+              "options": {
+                "to": 0,
+                "duration": 0
+              },
+              "bar": {
+                "to": 1,
+                "duration": 0
+              }
+            },
+            "card": {
+              "from": 0,
+              "until": 3
+            }
+          },
+          {
+            "text": "Je ontvangt geen salaris meer van deze werkgever.",
+            "start": 3.162499999999998,
+            "end": 5.983500000000003,
+            "changes": {
+              "employer": {
+                "to": 0,
+                "duration": 1.2
+              },
+              "income": {
+                "to": 0,
+                "duration": 0
+              }
+            }
+          },
+          {
+            "text": "Je partnerpensioen blijft nog 3 maanden verzekerd.",
+            "start": 6.3664999999999985,
+            "end": 9.1525,
+            "changes": {
+              "fund": {
+                "to": 1,
+                "duration": 1.2
+              },
+              "coverage": {
+                "to": 1,
+                "duration": 1.2
+              },
+              "bar": {
+                "to": 0,
+                "duration": 3.112000000000002
+              }
+            }
+          },
+          {
+            "text": "Daarna stopt deze tijdelijke dekking.",
+            "start": 9.4785,
+            "end": 11.625499999999999,
+            "changes": {
+              "fund": {
+                "to": 0,
+                "duration": 1.2
+              },
+              "coverage": {
+                "to": 0,
+                "duration": 0
+              }
+            }
+          },
+          {
+            "text": "Gelukkig zijn er mogelijkheden om partnerpensioen verzekerd te houden.",
+            "start": 11.950500000000002,
+            "end": 15.561499999999999,
+            "changes": {
+              "options": {
+                "to": 1,
+                "duration": 1.2
+              }
+            }
+          }
+        ],
+        "audio": "/assets/partnerpensioen/a-uitdienst.mp3"
+      },
+      "percentage": 40,
+      "maanden": 3
+    },
+    "B": {
+      "timeline": [
+        {
+          "text": "Wat gebeurt er als je overlijdt terwijl je in dienst bent?",
+          "start": 0.5,
+          "end": 3.5,
+          "changes": {},
+          "card": {
+            "from": 0,
+            "until": 4
+          }
+        },
+        {
+          "text": "Je ontvangt salaris van je werkgever.",
+          "start": 4,
+          "end": 6.3919999999999995,
+          "changes": {
+            "employer": {
+              "to": 1,
+              "duration": 0
+            },
+            "participant": {
+              "to": 1,
+              "duration": 0
+            },
+            "happy": {
+              "to": 1,
+              "duration": 0
+            },
+            "neutral": {
+              "to": 0,
+              "duration": 0
+            },
+            "fund": {
+              "to": 0,
+              "duration": 0
+            },
+            "percent": {
+              "to": 0,
+              "duration": 0
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            },
+            "options": {
+              "to": 0,
+              "duration": 0
+            },
+            "income": {
+              "to": 1,
+              "duration": 0
+            },
+            "bar": {
+              "to": 1,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Daarmee draag je bij aan het inkomen van jullie samen.",
+          "start": 6.833,
+          "end": 9.77,
+          "changes": {}
+        },
+        {
+          "text": "Maar als jij overlijdt, valt jouw salaris weg.",
+          "start": 10.211,
+          "end": 13.474,
+          "changes": {
+            "employer": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "participant": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "happy": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "neutral": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Via je pensioenfonds is er een partnerpensioen verzekerd.",
+          "start": 13.985,
+          "end": 17.038,
+          "changes": {
+            "fund": {
+              "to": 1,
+              "duration": 1.2
+            }
+          }
+        },
+        {
+          "text": "Je partner ontvangt dan 40 procent van je pensioengevend salaris.",
+          "start": 17.363,
+          "end": 21.310000000000002,
+          "changes": {
+            "percent": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0.4,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Dat pensioen ontvangt je partner zolang die leeft.",
+          "start": 21.519,
+          "end": 24.155,
+          "changes": {}
+        },
+        {
+          "text": "Zo wordt een deel van het inkomensverlies opgevangen.",
+          "start": 24.538,
+          "end": 27.347,
+          "changes": {}
+        },
+        {
+          "text": "Wat gebeurt er als je uit dienst gaat?",
+          "start": 28.068,
+          "end": 30.068,
+          "changes": {
+            "participant": {
+              "to": 1,
+              "duration": 0
+            },
+            "employer": {
+              "to": 1,
+              "duration": 0
+            },
+            "happy": {
+              "to": 1,
+              "duration": 0
+            },
+            "neutral": {
+              "to": 0,
+              "duration": 0
+            },
+            "fund": {
+              "to": 0,
+              "duration": 0
+            },
+            "percent": {
+              "to": 0,
+              "duration": 0
+            },
+            "income": {
+              "to": 1,
+              "duration": 0
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            },
+            "options": {
+              "to": 0,
+              "duration": 0
+            },
+            "bar": {
+              "to": 1,
+              "duration": 0
+            }
+          },
+          "card": {
+            "from": 27.568,
+            "until": 30.568
+          }
+        },
+        {
+          "text": "Je ontvangt geen salaris meer van deze werkgever.",
+          "start": 30.7305,
+          "end": 33.551500000000004,
+          "changes": {
+            "employer": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Je partnerpensioen blijft nog 6 maanden verzekerd.",
+          "start": 33.743,
+          "end": 36.4365,
+          "changes": {
+            "fund": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "coverage": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "bar": {
+              "to": 0,
+              "duration": 2.856500000000004
+            }
+          }
+        },
+        {
+          "text": "Daarna stopt deze tijdelijke dekking.",
+          "start": 36.599500000000006,
+          "end": 38.746500000000005,
+          "changes": {
+            "fund": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Gelukkig zijn er mogelijkheden om partnerpensioen verzekerd te houden.",
+          "start": 39.07150000000001,
+          "end": 42.682500000000005,
+          "changes": {
+            "options": {
+              "to": 1,
+              "duration": 1.2
+            }
+          }
+        }
+      ],
+      "audio": "/assets/partnerpensioen/b-partnerpensioen.mp3",
+      "uitdienst": {
+        "timeline": [
+          {
+            "text": "Wat gebeurt er als je uit dienst gaat?",
+            "start": 0.5,
+            "end": 2.5,
+            "changes": {
+              "participant": {
+                "to": 1,
+                "duration": 0
+              },
+              "employer": {
+                "to": 1,
+                "duration": 0
+              },
+              "happy": {
+                "to": 1,
+                "duration": 0
+              },
+              "neutral": {
+                "to": 0,
+                "duration": 0
+              },
+              "fund": {
+                "to": 0,
+                "duration": 0
+              },
+              "percent": {
+                "to": 0,
+                "duration": 0
+              },
+              "income": {
+                "to": 1,
+                "duration": 0
+              },
+              "coverage": {
+                "to": 0,
+                "duration": 0
+              },
+              "options": {
+                "to": 0,
+                "duration": 0
+              },
+              "bar": {
+                "to": 1,
+                "duration": 0
+              }
+            },
+            "card": {
+              "from": 0,
+              "until": 3
+            }
+          },
+          {
+            "text": "Je ontvangt geen salaris meer van deze werkgever.",
+            "start": 3.162499999999998,
+            "end": 5.983500000000003,
+            "changes": {
+              "employer": {
+                "to": 0,
+                "duration": 1.2
+              },
+              "income": {
+                "to": 0,
+                "duration": 0
+              }
+            }
+          },
+          {
+            "text": "Je partnerpensioen blijft nog 6 maanden verzekerd.",
+            "start": 6.175000000000001,
+            "end": 8.868500000000001,
+            "changes": {
+              "fund": {
+                "to": 1,
+                "duration": 1.2
+              },
+              "coverage": {
+                "to": 1,
+                "duration": 1.2
+              },
+              "bar": {
+                "to": 0,
+                "duration": 2.856500000000004
+              }
+            }
+          },
+          {
+            "text": "Daarna stopt deze tijdelijke dekking.",
+            "start": 9.031500000000005,
+            "end": 11.178500000000003,
+            "changes": {
+              "fund": {
+                "to": 0,
+                "duration": 1.2
+              },
+              "coverage": {
+                "to": 0,
+                "duration": 0
+              }
+            }
+          },
+          {
+            "text": "Gelukkig zijn er mogelijkheden om partnerpensioen verzekerd te houden.",
+            "start": 11.503500000000006,
+            "end": 15.114500000000003,
+            "changes": {
+              "options": {
+                "to": 1,
+                "duration": 1.2
+              }
+            }
+          }
+        ],
+        "audio": "/assets/partnerpensioen/b-uitdienst.mp3"
+      },
+      "percentage": 40,
+      "maanden": 6
+    },
+    "C": {
+      "timeline": [
+        {
+          "text": "Wat gebeurt er als je overlijdt terwijl je in dienst bent?",
+          "start": 0.5,
+          "end": 3.5,
+          "changes": {},
+          "card": {
+            "from": 0,
+            "until": 4
+          }
+        },
+        {
+          "text": "Je ontvangt salaris van je werkgever.",
+          "start": 4,
+          "end": 6.3919999999999995,
+          "changes": {
+            "employer": {
+              "to": 1,
+              "duration": 0
+            },
+            "participant": {
+              "to": 1,
+              "duration": 0
+            },
+            "happy": {
+              "to": 1,
+              "duration": 0
+            },
+            "neutral": {
+              "to": 0,
+              "duration": 0
+            },
+            "fund": {
+              "to": 0,
+              "duration": 0
+            },
+            "percent": {
+              "to": 0,
+              "duration": 0
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            },
+            "options": {
+              "to": 0,
+              "duration": 0
+            },
+            "income": {
+              "to": 1,
+              "duration": 0
+            },
+            "bar": {
+              "to": 1,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Daarmee draag je bij aan het inkomen van jullie samen.",
+          "start": 6.833,
+          "end": 9.77,
+          "changes": {}
+        },
+        {
+          "text": "Maar als jij overlijdt, valt jouw salaris weg.",
+          "start": 10.211,
+          "end": 13.474,
+          "changes": {
+            "employer": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "participant": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "happy": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "neutral": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Via je pensioenfonds is er een partnerpensioen verzekerd.",
+          "start": 13.985,
+          "end": 17.038,
+          "changes": {
+            "fund": {
+              "to": 1,
+              "duration": 1.2
+            }
+          }
+        },
+        {
+          "text": "Je partner ontvangt dan 50 procent van je pensioengevend salaris.",
+          "start": 17.2005,
+          "end": 21.101458333333333,
+          "changes": {
+            "percent": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0.5,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Dat pensioen ontvangt je partner zolang die leeft.",
+          "start": 21.20595833333333,
+          "end": 23.841958333333334,
+          "changes": {}
+        },
+        {
+          "text": "Zo wordt een deel van het inkomensverlies opgevangen.",
+          "start": 24.224958333333333,
+          "end": 27.033958333333334,
+          "changes": {}
+        },
+        {
+          "text": "Wat gebeurt er als je uit dienst gaat?",
+          "start": 27.754958333333335,
+          "end": 29.754958333333335,
+          "changes": {
+            "participant": {
+              "to": 1,
+              "duration": 0
+            },
+            "employer": {
+              "to": 1,
+              "duration": 0
+            },
+            "happy": {
+              "to": 1,
+              "duration": 0
+            },
+            "neutral": {
+              "to": 0,
+              "duration": 0
+            },
+            "fund": {
+              "to": 0,
+              "duration": 0
+            },
+            "percent": {
+              "to": 0,
+              "duration": 0
+            },
+            "income": {
+              "to": 1,
+              "duration": 0
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            },
+            "options": {
+              "to": 0,
+              "duration": 0
+            },
+            "bar": {
+              "to": 1,
+              "duration": 0
+            }
+          },
+          "card": {
+            "from": 27.254958333333335,
+            "until": 30.254958333333335
+          }
+        },
+        {
+          "text": "Je ontvangt geen salaris meer van deze werkgever.",
+          "start": 30.417458333333332,
+          "end": 33.238458333333334,
+          "changes": {
+            "employer": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Je partnerpensioen blijft nog 3 maanden verzekerd.",
+          "start": 33.62145833333334,
+          "end": 36.40745833333334,
+          "changes": {
+            "fund": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "coverage": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "bar": {
+              "to": 0,
+              "duration": 3.112000000000002
+            }
+          }
+        },
+        {
+          "text": "Daarna stopt deze tijdelijke dekking.",
+          "start": 36.73345833333334,
+          "end": 38.88045833333334,
+          "changes": {
+            "fund": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Gelukkig zijn er mogelijkheden om partnerpensioen verzekerd te houden.",
+          "start": 39.20545833333334,
+          "end": 42.81645833333334,
+          "changes": {
+            "options": {
+              "to": 1,
+              "duration": 1.2
+            }
+          }
+        }
+      ],
+      "audio": "/assets/partnerpensioen/c-partnerpensioen.mp3",
+      "uitdienst": {
+        "timeline": [
+          {
+            "text": "Wat gebeurt er als je uit dienst gaat?",
+            "start": 0.5,
+            "end": 2.5,
+            "changes": {
+              "participant": {
+                "to": 1,
+                "duration": 0
+              },
+              "employer": {
+                "to": 1,
+                "duration": 0
+              },
+              "happy": {
+                "to": 1,
+                "duration": 0
+              },
+              "neutral": {
+                "to": 0,
+                "duration": 0
+              },
+              "fund": {
+                "to": 0,
+                "duration": 0
+              },
+              "percent": {
+                "to": 0,
+                "duration": 0
+              },
+              "income": {
+                "to": 1,
+                "duration": 0
+              },
+              "coverage": {
+                "to": 0,
+                "duration": 0
+              },
+              "options": {
+                "to": 0,
+                "duration": 0
+              },
+              "bar": {
+                "to": 1,
+                "duration": 0
+              }
+            },
+            "card": {
+              "from": 0,
+              "until": 3
+            }
+          },
+          {
+            "text": "Je ontvangt geen salaris meer van deze werkgever.",
+            "start": 3.162499999999998,
+            "end": 5.983499999999999,
+            "changes": {
+              "employer": {
+                "to": 0,
+                "duration": 1.2
+              },
+              "income": {
+                "to": 0,
+                "duration": 0
+              }
+            }
+          },
+          {
+            "text": "Je partnerpensioen blijft nog 3 maanden verzekerd.",
+            "start": 6.366500000000002,
+            "end": 9.152500000000003,
+            "changes": {
+              "fund": {
+                "to": 1,
+                "duration": 1.2
+              },
+              "coverage": {
+                "to": 1,
+                "duration": 1.2
+              },
+              "bar": {
+                "to": 0,
+                "duration": 3.112000000000002
+              }
+            }
+          },
+          {
+            "text": "Daarna stopt deze tijdelijke dekking.",
+            "start": 9.478500000000004,
+            "end": 11.625500000000002,
+            "changes": {
+              "fund": {
+                "to": 0,
+                "duration": 1.2
+              },
+              "coverage": {
+                "to": 0,
+                "duration": 0
+              }
+            }
+          },
+          {
+            "text": "Gelukkig zijn er mogelijkheden om partnerpensioen verzekerd te houden.",
+            "start": 11.950500000000005,
+            "end": 15.561500000000002,
+            "changes": {
+              "options": {
+                "to": 1,
+                "duration": 1.2
+              }
+            }
+          }
+        ],
+        "audio": "/assets/partnerpensioen/c-uitdienst.mp3"
+      },
+      "percentage": 50,
+      "maanden": 3
+    },
+    "D": {
+      "timeline": [
+        {
+          "text": "Wat gebeurt er als je overlijdt terwijl je in dienst bent?",
+          "start": 0.5,
+          "end": 3.5,
+          "changes": {},
+          "card": {
+            "from": 0,
+            "until": 4
+          }
+        },
+        {
+          "text": "Je ontvangt salaris van je werkgever.",
+          "start": 4,
+          "end": 6.3919999999999995,
+          "changes": {
+            "employer": {
+              "to": 1,
+              "duration": 0
+            },
+            "participant": {
+              "to": 1,
+              "duration": 0
+            },
+            "happy": {
+              "to": 1,
+              "duration": 0
+            },
+            "neutral": {
+              "to": 0,
+              "duration": 0
+            },
+            "fund": {
+              "to": 0,
+              "duration": 0
+            },
+            "percent": {
+              "to": 0,
+              "duration": 0
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            },
+            "options": {
+              "to": 0,
+              "duration": 0
+            },
+            "income": {
+              "to": 1,
+              "duration": 0
+            },
+            "bar": {
+              "to": 1,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Daarmee draag je bij aan het inkomen van jullie samen.",
+          "start": 6.833,
+          "end": 9.77,
+          "changes": {}
+        },
+        {
+          "text": "Maar als jij overlijdt, valt jouw salaris weg.",
+          "start": 10.211,
+          "end": 13.474,
+          "changes": {
+            "employer": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "participant": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "happy": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "neutral": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Via je pensioenfonds is er een partnerpensioen verzekerd.",
+          "start": 13.985,
+          "end": 17.038,
+          "changes": {
+            "fund": {
+              "to": 1,
+              "duration": 1.2
+            }
+          }
+        },
+        {
+          "text": "Je partner ontvangt dan 50 procent van je pensioengevend salaris.",
+          "start": 17.2005,
+          "end": 21.101458333333333,
+          "changes": {
+            "percent": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0.5,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Dat pensioen ontvangt je partner zolang die leeft.",
+          "start": 21.20595833333333,
+          "end": 23.841958333333334,
+          "changes": {}
+        },
+        {
+          "text": "Zo wordt een deel van het inkomensverlies opgevangen.",
+          "start": 24.224958333333333,
+          "end": 27.033958333333334,
+          "changes": {}
+        },
+        {
+          "text": "Wat gebeurt er als je uit dienst gaat?",
+          "start": 27.754958333333335,
+          "end": 29.754958333333335,
+          "changes": {
+            "participant": {
+              "to": 1,
+              "duration": 0
+            },
+            "employer": {
+              "to": 1,
+              "duration": 0
+            },
+            "happy": {
+              "to": 1,
+              "duration": 0
+            },
+            "neutral": {
+              "to": 0,
+              "duration": 0
+            },
+            "fund": {
+              "to": 0,
+              "duration": 0
+            },
+            "percent": {
+              "to": 0,
+              "duration": 0
+            },
+            "income": {
+              "to": 1,
+              "duration": 0
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            },
+            "options": {
+              "to": 0,
+              "duration": 0
+            },
+            "bar": {
+              "to": 1,
+              "duration": 0
+            }
+          },
+          "card": {
+            "from": 27.254958333333335,
+            "until": 30.254958333333335
+          }
+        },
+        {
+          "text": "Je ontvangt geen salaris meer van deze werkgever.",
+          "start": 30.417458333333332,
+          "end": 33.238458333333334,
+          "changes": {
+            "employer": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Je partnerpensioen blijft nog 6 maanden verzekerd.",
+          "start": 33.42995833333333,
+          "end": 36.12345833333333,
+          "changes": {
+            "fund": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "coverage": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "bar": {
+              "to": 0,
+              "duration": 2.856500000000004
+            }
+          }
+        },
+        {
+          "text": "Daarna stopt deze tijdelijke dekking.",
+          "start": 36.286458333333336,
+          "end": 38.433458333333334,
+          "changes": {
+            "fund": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Gelukkig zijn er mogelijkheden om partnerpensioen verzekerd te houden.",
+          "start": 38.75845833333334,
+          "end": 42.369458333333334,
+          "changes": {
+            "options": {
+              "to": 1,
+              "duration": 1.2
+            }
+          }
+        }
+      ],
+      "audio": "/assets/partnerpensioen/d-partnerpensioen.mp3",
+      "uitdienst": {
+        "timeline": [
+          {
+            "text": "Wat gebeurt er als je uit dienst gaat?",
+            "start": 0.5,
+            "end": 2.5,
+            "changes": {
+              "participant": {
+                "to": 1,
+                "duration": 0
+              },
+              "employer": {
+                "to": 1,
+                "duration": 0
+              },
+              "happy": {
+                "to": 1,
+                "duration": 0
+              },
+              "neutral": {
+                "to": 0,
+                "duration": 0
+              },
+              "fund": {
+                "to": 0,
+                "duration": 0
+              },
+              "percent": {
+                "to": 0,
+                "duration": 0
+              },
+              "income": {
+                "to": 1,
+                "duration": 0
+              },
+              "coverage": {
+                "to": 0,
+                "duration": 0
+              },
+              "options": {
+                "to": 0,
+                "duration": 0
+              },
+              "bar": {
+                "to": 1,
+                "duration": 0
+              }
+            },
+            "card": {
+              "from": 0,
+              "until": 3
+            }
+          },
+          {
+            "text": "Je ontvangt geen salaris meer van deze werkgever.",
+            "start": 3.162499999999998,
+            "end": 5.983499999999999,
+            "changes": {
+              "employer": {
+                "to": 0,
+                "duration": 1.2
+              },
+              "income": {
+                "to": 0,
+                "duration": 0
+              }
+            }
+          },
+          {
+            "text": "Je partnerpensioen blijft nog 6 maanden verzekerd.",
+            "start": 6.174999999999997,
+            "end": 8.868499999999997,
+            "changes": {
+              "fund": {
+                "to": 1,
+                "duration": 1.2
+              },
+              "coverage": {
+                "to": 1,
+                "duration": 1.2
+              },
+              "bar": {
+                "to": 0,
+                "duration": 2.856500000000004
+              }
+            }
+          },
+          {
+            "text": "Daarna stopt deze tijdelijke dekking.",
+            "start": 9.031500000000001,
+            "end": 11.1785,
+            "changes": {
+              "fund": {
+                "to": 0,
+                "duration": 1.2
+              },
+              "coverage": {
+                "to": 0,
+                "duration": 0
+              }
+            }
+          },
+          {
+            "text": "Gelukkig zijn er mogelijkheden om partnerpensioen verzekerd te houden.",
+            "start": 11.503500000000003,
+            "end": 15.1145,
+            "changes": {
+              "options": {
+                "to": 1,
+                "duration": 1.2
+              }
+            }
+          }
+        ],
+        "audio": "/assets/partnerpensioen/d-uitdienst.mp3"
+      },
+      "percentage": 50,
+      "maanden": 6
+    },
+    "E": {
+      "timeline": [
+        {
+          "text": "Wat gebeurt er als je overlijdt terwijl je in dienst bent?",
+          "start": 0.5,
+          "end": 3.5,
+          "changes": {},
+          "card": {
+            "from": 0,
+            "until": 4
+          }
+        },
+        {
+          "text": "Je ontvangt salaris van je werkgever.",
+          "start": 4,
+          "end": 6.3919999999999995,
+          "changes": {
+            "employer": {
+              "to": 1,
+              "duration": 0
+            },
+            "participant": {
+              "to": 1,
+              "duration": 0
+            },
+            "happy": {
+              "to": 1,
+              "duration": 0
+            },
+            "neutral": {
+              "to": 0,
+              "duration": 0
+            },
+            "fund": {
+              "to": 0,
+              "duration": 0
+            },
+            "percent": {
+              "to": 0,
+              "duration": 0
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            },
+            "options": {
+              "to": 0,
+              "duration": 0
+            },
+            "income": {
+              "to": 1,
+              "duration": 0
+            },
+            "bar": {
+              "to": 1,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Daarmee draag je bij aan het inkomen van jullie samen.",
+          "start": 6.833,
+          "end": 9.77,
+          "changes": {}
+        },
+        {
+          "text": "Maar als jij overlijdt, valt jouw salaris weg.",
+          "start": 10.211,
+          "end": 13.474,
+          "changes": {
+            "employer": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "participant": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "happy": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "neutral": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Via je pensioenfonds is er een partnerpensioen verzekerd.",
+          "start": 13.985,
+          "end": 17.038,
+          "changes": {
+            "fund": {
+              "to": 1,
+              "duration": 1.2
+            }
+          }
+        },
+        {
+          "text": "Je partner ontvangt dan 45 procent van je pensioengevend salaris.",
+          "start": 17.2005,
+          "end": 21.3335,
+          "changes": {
+            "percent": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0.45,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Dat pensioen ontvangt je partner zolang die leeft.",
+          "start": 21.438166666666664,
+          "end": 24.074166666666667,
+          "changes": {}
+        },
+        {
+          "text": "Zo wordt een deel van het inkomensverlies opgevangen.",
+          "start": 24.457166666666666,
+          "end": 27.266166666666667,
+          "changes": {}
+        },
+        {
+          "text": "Wat gebeurt er als je uit dienst gaat?",
+          "start": 27.987166666666667,
+          "end": 29.987166666666667,
+          "changes": {
+            "participant": {
+              "to": 1,
+              "duration": 0
+            },
+            "employer": {
+              "to": 1,
+              "duration": 0
+            },
+            "happy": {
+              "to": 1,
+              "duration": 0
+            },
+            "neutral": {
+              "to": 0,
+              "duration": 0
+            },
+            "fund": {
+              "to": 0,
+              "duration": 0
+            },
+            "percent": {
+              "to": 0,
+              "duration": 0
+            },
+            "income": {
+              "to": 1,
+              "duration": 0
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            },
+            "options": {
+              "to": 0,
+              "duration": 0
+            },
+            "bar": {
+              "to": 1,
+              "duration": 0
+            }
+          },
+          "card": {
+            "from": 27.487166666666667,
+            "until": 30.487166666666667
+          }
+        },
+        {
+          "text": "Je ontvangt geen salaris meer van deze werkgever.",
+          "start": 30.649666666666665,
+          "end": 33.470666666666666,
+          "changes": {
+            "employer": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "income": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Je partnerpensioen blijft nog 1 maanden verzekerd.",
+          "start": 33.662166666666664,
+          "end": 36.495,
+          "changes": {
+            "fund": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "coverage": {
+              "to": 1,
+              "duration": 1.2
+            },
+            "bar": {
+              "to": 0,
+              "duration": 2.995833333333337
+            }
+          }
+        },
+        {
+          "text": "Daarna stopt deze tijdelijke dekking.",
+          "start": 36.658,
+          "end": 38.805,
+          "changes": {
+            "fund": {
+              "to": 0,
+              "duration": 1.2
+            },
+            "coverage": {
+              "to": 0,
+              "duration": 0
+            }
+          }
+        },
+        {
+          "text": "Gelukkig zijn er mogelijkheden om partnerpensioen verzekerd te houden.",
+          "start": 39.13,
+          "end": 42.741,
+          "changes": {
+            "options": {
+              "to": 1,
+              "duration": 1.2
+            }
+          }
+        }
+      ],
+      "audio": "/assets/partnerpensioen/e-partnerpensioen.mp3",
+      "uitdienst": {
+        "timeline": [
+          {
+            "text": "Wat gebeurt er als je uit dienst gaat?",
+            "start": 0.5,
+            "end": 2.5,
+            "changes": {
+              "participant": {
+                "to": 1,
+                "duration": 0
+              },
+              "employer": {
+                "to": 1,
+                "duration": 0
+              },
+              "happy": {
+                "to": 1,
+                "duration": 0
+              },
+              "neutral": {
+                "to": 0,
+                "duration": 0
+              },
+              "fund": {
+                "to": 0,
+                "duration": 0
+              },
+              "percent": {
+                "to": 0,
+                "duration": 0
+              },
+              "income": {
+                "to": 1,
+                "duration": 0
+              },
+              "coverage": {
+                "to": 0,
+                "duration": 0
+              },
+              "options": {
+                "to": 0,
+                "duration": 0
+              },
+              "bar": {
+                "to": 1,
+                "duration": 0
+              }
+            },
+            "card": {
+              "from": 0,
+              "until": 3
+            }
+          },
+          {
+            "text": "Je ontvangt geen salaris meer van deze werkgever.",
+            "start": 3.162499999999998,
+            "end": 5.983499999999999,
+            "changes": {
+              "employer": {
+                "to": 0,
+                "duration": 1.2
+              },
+              "income": {
+                "to": 0,
+                "duration": 0
+              }
+            }
+          },
+          {
+            "text": "Je partnerpensioen blijft nog 1 maanden verzekerd.",
+            "start": 6.174999999999997,
+            "end": 9.00783333333333,
+            "changes": {
+              "fund": {
+                "to": 1,
+                "duration": 1.2
+              },
+              "coverage": {
+                "to": 1,
+                "duration": 1.2
+              },
+              "bar": {
+                "to": 0,
+                "duration": 2.995833333333337
+              }
+            }
+          },
+          {
+            "text": "Daarna stopt deze tijdelijke dekking.",
+            "start": 9.170833333333334,
+            "end": 11.317833333333333,
+            "changes": {
+              "fund": {
+                "to": 0,
+                "duration": 1.2
+              },
+              "coverage": {
+                "to": 0,
+                "duration": 0
+              }
+            }
+          },
+          {
+            "text": "Gelukkig zijn er mogelijkheden om partnerpensioen verzekerd te houden.",
+            "start": 11.642833333333336,
+            "end": 15.253833333333333,
+            "changes": {
+              "options": {
+                "to": 1,
+                "duration": 1.2
+              }
+            }
+          }
+        ],
+        "audio": "/assets/partnerpensioen/e-uitdienst.mp3"
+      },
+      "percentage": 45,
+      "maanden": 1
+    }
+  }
+}
