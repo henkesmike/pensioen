@@ -172,3 +172,17 @@ De nieuwe API leest haar generator uit de vaste backendcheckout. De statische
 uitrolroute wijzigt het serviceproces niet. Verifieer bij een toekomstige
 backenduitrol het serviceproces en de statusroute, en bewaar de vorige
 serviceconfiguratie voor herstel.
+
+## Gedeelde filmtijdlijn
+
+De gepersonaliseerde Partnerpensioen-speler en Scheiden gebruiken
+`frontend/js/film-tijdlijn.js` om de audiopositie te volgen en een
+ondertitel voor een tijdstip te kiezen. De films bepalen zelf hun
+scènes, personages, titelkaarten en de omzetting van audiotijd naar
+scènetijd. De oudere zelfstandige Partnerpensioen-demo blijft als
+terugvalroute beschikbaar.
+
+`node tests/test_film_tijdlijn.cjs` controleert met een klein extra
+scenario afspelen, pauzeren, springen en lege ondertitelintervallen.
+Publiceer de gedeelde module vóór de nieuwe versies van de filmpagina
+en het filmsjabloon.
