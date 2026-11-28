@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from . import settings
 from .candidates import create_candidate
-from .storage import (PublicError, cleanup_expired_artifacts, load_json,
+from .storage import (COMMIT_RE, PublicError, cleanup_expired_artifacts, load_json,
                       read_regulations, reserve_submission, update_job)
 
 MAX_BODY = 1024
@@ -67,6 +67,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
+        if COMMIT_RE.fullmatch(settings.SOURCE_COMMIT):
+            self.send_header("X-Pensioen-Backend-Commit", settings.SOURCE_COMMIT)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         self.wfile.write(data)

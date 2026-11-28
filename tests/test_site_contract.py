@@ -94,7 +94,7 @@ class RegulationContract(unittest.TestCase):
     def test_submission_returns_job_and_preview(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            with patch.multiple(settings, ADMIN=root, JOBS=root / "jobs",
+            with patch.multiple(settings, ADMIN=root, JOBS=root / "jobs", SOURCE_COMMIT="a" * 40,
                                 RATE=root / "rate.json", SUPPLEMENT=root / "regelingen.json"), \
                  patch.object(admin_api, "create_candidate") as generate, \
                  serve(admin_api.Handler) as url:
@@ -119,6 +119,7 @@ class RegulationContract(unittest.TestCase):
                 with self.assertRaises(HTTPError) as missing:
                     urlopen(url + "/api/regelingen/jobs/" + "0" * 32, timeout=5)
                 self.assertEqual(missing.exception.code, 404)
+                self.assertEqual(missing.exception.headers["X-Pensioen-Backend-Commit"], "a" * 40)
                 job_url = url + "/api/regelingen/jobs/" + job["id"]
                 deadline = monotonic() + 5
                 while True:
