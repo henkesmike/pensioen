@@ -109,6 +109,8 @@ De productie-uitrol van deze frontend is vastgelegd in commit
 
 ## Regelingvarianten voor Partnerpensioen
 
+Volg voor een goedgekeurd concept de [publicatieroute voor regelingen](regeling-publiceren.md).
+
 `frontend/config/partnerpensioen.json` bevat de gepersonaliseerde varianten
 onder `regelingen`. Voeg een variant toe met een unieke code in hoofdletters,
 het dekkingspercentage en het aantal maanden tijdelijke dekking. Een variant
