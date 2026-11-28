@@ -1,0 +1,176 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partnerpensioen – demo · Audio: ElevenLabs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#273b3b;font:16px system-ui,sans-serif}main{max-width:940px;margin:30px auto;padding:20px}h1{font-size:clamp(24px,4vw,36px);margin:0 0 8px}p{color:#586869}svg{width:100%;background:#fcfbf8;border-radius:24px;border:1px solid #deded5}audio{width:100%;margin:16px 0}#caption{font-size:clamp(18px,3vw,25px);min-height:75px;text-align:center;line-height:1.45}small{color:#687674}svg text{font-family:system-ui,sans-serif}#situation{display:grid;gap:16px;max-width:360px}#situation label{display:grid;gap:6px}
+select,button{font:inherit;border-radius:8px;padding:8px 12px;border:1px solid #abbab4}
+button{background:#27574d;color:white;cursor:pointer}#edit-situation{margin-bottom:16px;display:block}
+#animation-stage{position:relative}
+#animation-stage svg{display:block}
+#title-card{position:absolute;inset:0;display:grid;place-items:center;padding:10%;
+border-radius:24px;background:#172822;color:#fff;text-align:center;
+font-size:clamp(18px,4vw,38px);font-weight:650;pointer-events:none}
+</style>
+<main>
+<section id="film">
+<small>PENSIOEN ONTDEKT · DEMO</small><h1>Partnerpensioen</h1><label>Onderwerp <select id="playback"><option value="full">Partnerpensioen</option><option value="exit">Uitdiensttreding</option></select></label><p id="summary"></p>
+<div id="animation-stage"><svg viewBox="0 0 800 450" role="img" aria-label="Animatie partnerpensioen">
+<defs><linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#dce8e2"/><stop offset="1" stop-color="#f9ebd2"/></linearGradient><linearGradient id="ground" x2="0%" y2="100%"><stop stop-color="#d3dfcb"/><stop offset="1" stop-color="#f3ecdb"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#sky)"/><circle cx="710" cy="65" r="120" fill="#fff5dd" opacity=".65"/>
+<path d="M0 252 Q145 170 300 247 T600 232 T800 210 V450 H0Z" fill="#bbd1bd" opacity=".65"/>
+<path d="M0 321 Q200 290 400 310 T800 300 V450 H0Z" fill="url(#ground)"/>
+<g opacity=".36" fill="#8da98a"><path d="M17 308 Q-10 275 9 251 Q31 265 17 308 M18 308 Q20 260 42 261 Q49 286 18 308"/><path d="M774 320 Q746 281 761 260 Q790 276 774 320 M775 320 Q774 278 799 267 V310Z"/></g>
+<path d="M30 355 H770" stroke="#9daf98" stroke-opacity=".32"/>
+<g id="employer" transform="translate(45 155)"><rect width="140" height="175" rx="7" fill="#7995a6"/><rect x="12" y="12" width="116" height="17" rx="4" fill="#b9cbd1"/><g fill="#e8f1ef"><rect x="18" y="45" width="23" height="24" rx="3"/><rect x="58" y="45" width="23" height="24" rx="3"/><rect x="98" y="45" width="23" height="24" rx="3"/><rect x="18" y="83" width="23" height="24" rx="3"/><rect x="58" y="83" width="23" height="24" rx="3"/><rect x="98" y="83" width="23" height="24" rx="3"/></g><rect x="53" y="132" width="34" height="43" rx="3" fill="#405c69"/><text x="70" y="195" text-anchor="middle" font-size="16" fill="#43575b">Werkgever</text></g>
+<g id="fund" transform="translate(37 171)" opacity="0"><path d="M0 38 L78 0 L156 38Z" fill="#39776d"/><rect x="8" y="43" width="140" height="10" rx="3" fill="#39776d"/><g fill="#8ab0a2"><rect x="17" y="55" width="23" height="87" rx="3"/><rect x="66" y="55" width="23" height="87" rx="3"/><rect x="115" y="55" width="23" height="87" rx="3"/></g><rect y="144" width="156" height="15" rx="3" fill="#39776d"/><text x="78" y="179" text-anchor="middle" font-size="16" fill="#345f56">Pensioenfonds</text></g>
+<path d="M193 235 Q278 141 365 250" fill="none" stroke="#a8b8ac" stroke-dasharray="4 8" id="flowpath"/>
+<g id="coins"></g>
+<g transform="translate(403 267)"><path d="M-28 -36 L-17 -7 Q-66 14 -51 50 Q-44 70 0 70 Q44 70 51 50 Q66 14 17 -7 L28 -36Z" fill="#91b6a3"/><path d="M-19 -9 H19" stroke="#39776d" stroke-width="7" stroke-linecap="round"/><text y="43" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">€</text><text y="104" text-anchor="middle" font-size="16" fill="#43575b">Gezinsinkomen</text></g>
+<g id="participant"><ellipse cx="575" cy="345" rx="35" ry="8" fill="#6d8071" opacity=".19"/><g id="motion-man"><image id="sprite-man" y="62" height="280"/><g id="blink-man" opacity="0"></g></g></g><g id="partner"><ellipse cx="700" cy="345" rx="32" ry="8" fill="#6d8071" opacity=".19"/><g id="happy"><g id="motion-happy"><image id="sprite-happy" y="62" height="280"/><g id="blink-happy" opacity="0"></g></g></g><g id="neutral" opacity="0"><defs><radialGradient id="mond-verloop"><stop offset=".72" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+<mask id="mond-masker"><ellipse id="mond-ellips" fill="url(#mond-verloop)"/></mask></defs>
+<g id="motion-neutral"><image id="sprite-neutral" y="62" height="280" display="none"/><image id="mond-neutraal" mask="url(#mond-masker)"/><g id="blink-neutral" opacity="0" display="none"></g></g></g></g>
+<g id="percent" opacity="0"><rect x="240" y="42" width="205" height="77" rx="15" fill="#e4eee7"/><text x="342" y="82" text-anchor="middle" font-size="32" font-weight="700" fill="#39776d">40%</text><text x="342" y="104" text-anchor="middle" font-size="14" fill="#39776d">pensioengevend salaris</text></g>
+<g id="coverage" opacity="0"><rect x="223" y="30" width="295" height="87" rx="15" fill="#e4eee7"/><text x="370" y="58" text-anchor="middle" font-size="17" fill="#345f56">3 maanden verzekerd</text><rect x="247" y="76" width="247" height="12" rx="6" fill="#c8d8cc"/><rect id="bar" x="247" y="76" width="247" height="12" rx="6" fill="#39776d"/></g>
+<g id="options" opacity="0"><rect x="223" y="30" width="330" height="87" rx="15" fill="#e4eee7"/><text x="388" y="64" text-anchor="middle" font-size="18" font-weight="600" fill="#345f56">Partnerpensioen behouden?</text><text x="388" y="88" text-anchor="middle" font-size="15" fill="#345f56">Er zijn mogelijkheden.</text></g>
+</svg>
+<div id="title-card" aria-hidden="true"></div></div>
+<audio id="audio" controls preload="metadata"></audio><div id="caption" aria-live="off"></div><small>Audio: ElevenLabs. Illustraties en fictieve parameters voor technische demonstratie; geen pensioenadvies.</small>
+</section></main>
+<script>
+const runtimeConfig = __PENSIOEN_CONFIG__;
+const variants = __PENSIOEN_REGELINGEN__;
+let timeline;
+const element = id => document.getElementById(id);
+const audio = element('audio');
+const caption = element('caption');
+const path = element('flowpath');
+let pathLength = 0;
+const clamp = value => Math.max(0, Math.min(1, value));
+const opacity = (id, value) => element(id).setAttribute('opacity', value);
+
+const coins = Array.from({ length: 7 }, () => {
+    const coin = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    coin.setAttribute('r', 9);
+    coin.setAttribute('fill', '#d6aa55');
+    coin.setAttribute('stroke', '#b7893d');
+    element('coins').append(coin);
+    return coin;
+});
+
+const actors = runtimeConfig.personages;
+const animation = runtimeConfig.animaties;
+
+const blinkStarts = [1.2, 3.28, 5.2, 5.68];
+const blinkDurations = [.159, .106, .106, .106].map(duration => duration * 2.7);
+
+function setActor({id, x}, sprite) {
+    const img = element('sprite-' + id);
+    const left = x - sprite.width / 2;
+    img.setAttribute('x', left);
+    img.setAttribute('width', sprite.width);
+    img.setAttribute('href', sprite.image);
+    element('blink-' + id).innerHTML = sprite.eyes.map(([x, y, rx, ry]) => {
+        const cx = left + x;
+        const cy = 62 + y;
+        const line = rx * .76;
+        return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${sprite.tone}"/>
+                <path d="M${cx-line} ${cy} q${line} ${ry*.42} ${line*2} 0" fill="none" stroke="#51372a" stroke-width=".8"/>`;
+    }).join('');
+    if (id === 'neutral') {
+        const { image, left: mouthLeft, top, width, height } = sprite.mouth;
+        const x = left + mouthLeft;
+        const y = 62 + top;
+        for (const [key, value] of Object.entries({href:image,x,y,width,height})) {
+            element('mond-neutraal').setAttribute(key,value);
+        }
+        for (const [key, value] of Object.entries({cx:x+width/2,cy:y+height/2,rx:width/2,ry:height/2})) {
+            element('mond-ellips').setAttribute(key,value);
+        }
+    }
+}
+
+function animateActor({ id, x, phase, period }, time) {
+    const amount = (1 - Math.cos((time + phase) * 2 * Math.PI / animation.ademhalen.cyclus_seconden)) / 2;
+    element('motion-' + id).setAttribute('transform',
+        `translate(${x} 342) scale(${1 + .009 * .7 * amount} ${1 + .014 * .7 * amount}) translate(${-x} -342)`);
+    const cycle = (time + phase) % period;
+    const blink = blinkStarts.some((start, i) => cycle >= start && cycle < start + blinkDurations[i]);
+    opacity('blink-' + id, Number(blink));
+}
+
+function valueAt({ start, from, to, duration }, time) {
+    return duration ? from + (to - from) * clamp((time - start) / duration) : to;
+}
+
+const tracks = new Map();
+
+
+let nextFrame = 0;
+function draw() {
+    if (element('film').hidden) return;
+    const time = audio.currentTime;
+    const card = timeline.find(cue => cue.card && time >= cue.card.from && time < cue.card.until);
+    const title = element('title-card');
+    if (card) {
+        title.textContent = card.text;
+        const fadeIn = card.card.from === 0 ? 1 : clamp((time - card.card.from) / runtimeConfig.titleFade);
+        const fadeOut = clamp((card.card.until - time) / runtimeConfig.titleFade);
+        title.style.opacity = Math.min(fadeIn, fadeOut);
+    } else {
+        title.style.opacity = 0;
+    }
+    const cue = timeline.findLast(({ start }) => start <= time) ?? timeline[0];
+    const subtitle = card ? card.text : time <= cue.end ? cue.text : '';
+    if (caption.textContent !== subtitle) caption.textContent = subtitle;
+
+    const frame = Object.fromEntries(Array.from(tracks, ([id, track]) => [
+        id,
+        valueAt(track.findLast(({ start }) => start <= time) ?? track[0], time),
+    ]));
+    for (const [id, value] of Object.entries(frame)) {
+        if (id !== 'income' && id !== 'bar' && id !== 'happy') opacity(id, value);
+    }
+    element('bar').setAttribute('width', 247 * frame.bar);
+
+    opacity('flowpath', frame.income ? 0.65 : 0);
+    coins.forEach((coin, index) => {
+        const progress = (time * 0.52 + index / coins.length) % 1;
+        const point = path.getPointAtLength(progress * pathLength);
+        coin.setAttribute('cx', point.x);
+        coin.setAttribute('cy', point.y);
+        coin.setAttribute('opacity', Number(index < Math.round(coins.length * frame.income)));
+    });
+    actors.forEach(actor => animateActor(actor, time));
+    nextFrame = requestAnimationFrame(draw);
+}
+
+
+function selectPlan(name) {
+    const plan = variants[name];
+    audio.pause();
+    const playback = element('playback').value === 'exit' ? plan.uitdienst : plan;
+    audio.src = playback.audio;
+    timeline = playback.timeline;
+    element('summary').textContent = `${plan.percentage}% van pensioengevend salaris · ${plan.maanden} maanden tijdelijke dekking`;
+    element('percent').querySelector('text').textContent = plan.percentage + '%';
+    element('coverage').querySelector('text').textContent = plan.maanden + ' maanden verzekerd';
+    tracks.clear();
+    for (const { start, changes } of timeline) {
+        for (const [id, { to, duration }] of Object.entries(changes)) {
+            if (!tracks.has(id)) tracks.set(id, []);
+            const track = tracks.get(id);
+            const from = track.length ? valueAt(track.at(-1), start) : to;
+            track.push({ start, from, to, duration });
+        }
+    }
+}
+
+const profile = __PENSIOEN_PROFILE__;
+pathLength = path.getTotalLength();
+for (const actor of actors) {
+    const avatar = actor.id === 'man' ? profile.self : profile.partner;
+    setActor(actor, runtimeConfig.figuren[avatar]);
+}
+element('playback').addEventListener('change', () => selectPlan(profile.plan));
+selectPlan(profile.plan);
+draw();
+</script>
+</html>
