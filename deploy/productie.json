@@ -2,8 +2,12 @@
   "commit": "a4be51d0193e15f99da5a7dd3e4ffa88020a9f2b",
   "files": [
     {
-      "path": "js/film-tijdlijn.js",
-      "sha256": "48bb0c13e67ff64648e72b9950d0ea95b3f4f572f54a90055ef7c5d00ad5b46e"
+      "path": "films/partnerpensioen-config.txt",
+      "sha256": "0c08c7b0420337fd02811823f739910cc3c6cb6aced3fa3a1c46bce56a182eaa"
+    },
+    {
+      "path": "scheiden-adam.html",
+      "sha256": "90cdfab829685cda8db70d8cad5cd1fbec8df80618477fb99f9e47a6aeaf1565"
     }
   ]
 }
