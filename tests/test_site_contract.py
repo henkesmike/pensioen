@@ -12,7 +12,8 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from deploy import admin_api, static_release
+from backend import admin_api, settings, storage
+from deploy import static_release
 from frontend.serve import build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,7 +75,7 @@ class SiteRoutes(unittest.TestCase):
                 for path in assets:
                     with urlopen(url + path, timeout=5) as response:
                         self.assertEqual(response.headers.get_content_type(), "image/webp")
-                with urlopen(url + "/films/partnerpensioen.txt", timeout=5) as response:
+                with urlopen(url + "/films/partnerpensioen-config.txt", timeout=5) as response:
                     self.assertIn(b"__PENSIOEN_CONFIG__", response.read())
                 with urlopen(url + "/config/partnerpensioen.json", timeout=5) as response:
                     plans = json.load(response)["regelingen"]
@@ -93,12 +94,20 @@ class RegulationContract(unittest.TestCase):
     def test_submission_returns_job_and_preview(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            with patch.multiple(admin_api, SOURCE=ROOT, ADMIN=root, JOBS=root / "jobs",
+            with patch.multiple(settings, ADMIN=root, JOBS=root / "jobs",
                                 RATE=root / "rate.json", SUPPLEMENT=root / "regelingen.json"), \
                  patch.object(admin_api, "create_candidate") as generate, \
                  serve(admin_api.Handler) as url:
-                generate.side_effect = lambda job_id, rule, additions: admin_api.update_job(
+                generate.side_effect = lambda job_id, rule, additions: storage.update_job(
                     job_id, state="preview-ready", code=rule["code"], **PREVIEW)
+                duplicate = Request(url + "/api/regelingen",
+                                    data=b'{"percentage":40,"months":3}',
+                                    headers={"Content-Type": "application/json"})
+                with self.assertRaises(HTTPError) as conflict:
+                    urlopen(duplicate, timeout=5)
+                with conflict.exception as response:
+                    self.assertEqual(response.code, 409)
+                    self.assertIn("bestaat al", json.load(response)["error"])
                 request = Request(url + "/api/regelingen",
                                   data=b'{"percentage":61,"months":7}',
                                   headers={"Content-Type": "application/json"})

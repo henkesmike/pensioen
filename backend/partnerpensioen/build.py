@@ -14,10 +14,9 @@ from datetime import datetime, timezone
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-from config import load_configuration
+from .config import load_configuration
 
 ROOT = Path(__file__).resolve().parent
-V3 = ROOT.parent / "v3"
 RATE = 24000
 # Original v3 starts at 40% and 3 months. Cut between spoken sentences.
 BLOCKS = [(0, 4), (4, 5), (5, 9), (9, 10), (10, 12)]
@@ -147,12 +146,12 @@ def prepare(original, cache, endpoint, key, additional_regulations_path=None,
         for rule in configuration["regelingen"]
     }
     base_code = configuration["basis_regeling"]
-    scenario = json.loads((V3 / "scenario.json").read_text())
+    scenario = json.loads((ROOT / "scenario.json").read_text())
     assets = re.findall(r'data:image/webp;base64,[A-Za-z0-9+/=]+', reference)
     asset_names = ("deelnemer", "partner-glimlach", "partner-neutraal")
     if len(assets) != len(asset_names):
         raise ValueError("De oorspronkelijke personageafbeeldingen ontbreken.")
-    scene_source = (V3 / "assets/scene.svg").read_text()
+    scene_source = (ROOT / "assets/scene.svg").read_text()
     recordings = original_blocks(reference, [cue["text"].format_map(rules[base_code]) for cue in scenario])
     variants = {}
     for name, rule in rules.items():
@@ -240,7 +239,7 @@ def main():
                                               "test" if args.test_api else key,
                                               args.additional_regulations, before_api_call,
                                               allow_api=not args.offline)
-    template = (V3 / "template.html").read_text().replace("POC v3", "POC fase 3").replace("PROTOTYPE · V3", "PROTOTYPE · FASE 3")
+    template = (ROOT / "template.html").read_text().replace("POC v3", "POC fase 3").replace("PROTOTYPE · V3", "PROTOTYPE · FASE 3")
     options = "".join(f"<option>{code}</option>" for code in runtime_config["planCodes"])
     template = re.sub(r"<h1>Partnerpensioen</h1><p>[^<]+</p>",
                       f'<h1>Partnerpensioen</h1><label>Fictieve regeling <select id="plan">{options}</select></label><p id="summary"></p>', template)

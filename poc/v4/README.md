@@ -1,6 +1,6 @@
 # Fase 3 – vier fictieve regelingen
 
-Deze private proef gebruikt versie 1 van de JSON-configuratie in `data/`:
+De generator is verhuisd naar `backend/partnerpensioen/`. De private proef gebruikt versie 1 van de JSON-configuratie in de map `data/` van die generator:
 
 - `regelingen.json`: de regelingcodes en waarden voor percentage en uitloopduur.
 - `personages.json`: stabiele personage-id's, assetverwijzingen en bewegingsposities.
@@ -18,7 +18,7 @@ Voer de proef privé uit met Python 3.9+, ffmpeg en het oorspronkelijke
 via de bestaande geheime configuratie.
 
 ```sh
-python3 poc/v4/build.py ~/Downloads/partnerpensioen-v3.html ~/Downloads/partnerpensioen-fase3.html --cache ~/pensioen-poc/fase3
+python3 -m backend.partnerpensioen.build ~/Downloads/partnerpensioen-v3.html ~/Downloads/partnerpensioen-fase3.html --cache ~/pensioen-poc/fase3
 ```
 
 Open het resultaat in de browser en kies A, B, C of D. De generator knipt
@@ -30,7 +30,7 @@ Die levert een testtoon voor de ontbrekende zinnen. Node is nodig voor
 de JavaScript-syntaxiscontrole.
 
 ```sh
-python3 poc/v4/test_pilot.py ~/Downloads/partnerpensioen-v3.html ~/Downloads/partnerpensioen-fase3-test.html
+python3 -m tests.partnerpensioen_fixture ~/Downloads/partnerpensioen-v3.html ~/Downloads/partnerpensioen-fase3-test.html
 ```
 
 De proef verwacht twee API-aanroepen voor 50 procent en 6 maanden en nul
