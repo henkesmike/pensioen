@@ -34,7 +34,9 @@ font-size:clamp(18px,4vw,38px);font-weight:650;pointer-events:none}
 <div id="title-card" aria-hidden="true"></div></div>
 <audio id="audio" controls preload="metadata"></audio><div id="caption" aria-live="off"></div><small>Audio: ElevenLabs. Illustraties en fictieve parameters voor technische demonstratie; geen pensioenadvies.</small>
 </section></main>
-<script>
+<script type="module">
+import { followAudio, subtitleAt } from "/js/film-tijdlijn.js";
+
 const runtimeConfig = __PENSIOEN_CONFIG__;
 const variants = __PENSIOEN_REGELINGEN__;
 let timeline;
@@ -103,10 +105,7 @@ function valueAt({ start, from, to, duration }, time) {
 const tracks = new Map();
 
 
-let nextFrame = 0;
-function draw() {
-    if (element('film').hidden) return;
-    const time = audio.currentTime;
+function draw(time) {
     const card = timeline.find(cue => cue.card && time >= cue.card.from && time < cue.card.until);
     const title = element('title-card');
     if (card) {
@@ -117,8 +116,7 @@ function draw() {
     } else {
         title.style.opacity = 0;
     }
-    const cue = timeline.findLast(({ start }) => start <= time) ?? timeline[0];
-    const subtitle = card ? card.text : time <= cue.end ? cue.text : '';
+    const subtitle = card ? card.text : subtitleAt(timeline, Math.max(time, timeline[0].start));
     if (caption.textContent !== subtitle) caption.textContent = subtitle;
 
     const frame = Object.fromEntries(Array.from(tracks, ([id, track]) => [
@@ -139,7 +137,6 @@ function draw() {
         coin.setAttribute('opacity', Number(index < Math.round(coins.length * frame.income)));
     });
     actors.forEach(actor => animateActor(actor, time));
-    nextFrame = requestAnimationFrame(draw);
 }
 
 
@@ -169,8 +166,12 @@ for (const actor of actors) {
     const avatar = actor.id === 'man' ? profile.self : profile.partner;
     setActor(actor, runtimeConfig.figuren[avatar]);
 }
-element('playback').addEventListener('change', () => selectPlan(profile.plan));
-selectPlan(profile.plan);
-draw();
+const drawFromAudio = followAudio(audio, draw);
+function selectPlayback() {
+    selectPlan(profile.plan);
+    drawFromAudio();
+}
+element('playback').addEventListener('change', selectPlayback);
+selectPlayback();
 </script>
 </html>
