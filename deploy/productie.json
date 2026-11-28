@@ -1,17 +1,9 @@
 {
-  "commit": "3ba0ac665efe52d9a319ae0e8066ba7b4a43f5a9",
+  "commit": "a4be51d0193e15f99da5a7dd3e4ffa88020a9f2b",
   "files": [
     {
-      "path": "config/partnerpensioen.json",
-      "sha256": "662406f29edefa1eecafc1f3e03cfc356554438f5e2ae3a0ec3ddf7a24061906"
-    },
-    {
-      "path": "films/partnerpensioen-config.txt",
-      "sha256": "fc130073432fd92eee216c17866a21a3e825686240abac17efc76bc0be29549b"
-    },
-    {
-      "path": "index.html",
-      "sha256": "b16d5cc219f63d0cb232223a26ecacf702fee5deffd3e727515c882176baabac"
+      "path": "js/film-tijdlijn.js",
+      "sha256": "48bb0c13e67ff64648e72b9950d0ea95b3f4f572f54a90055ef7c5d00ad5b46e"
     }
   ]
 }
