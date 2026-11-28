@@ -1,0 +1,119 @@
+"""Regression checks against the release files and the real API handler."""
+from contextlib import contextmanager
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import tempfile
+from threading import Thread
+from time import monotonic, sleep
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+from deploy import admin_api, static_release
+from frontend.serve import build_bundle
+
+ROOT = Path(__file__).resolve().parents[1]
+BUNDLE = ROOT / "releases" / "basis-2026-11-28"
+PREVIEW = {"commit": "a" * 40, "sha256": "b" * 64,
+           "preview_url": "/_candidate/" + "a" * 40 + "/partnerpensioen-demo.html"}
+
+
+@contextmanager
+def serve(handler):
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        thread = Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+class SiteRoutes(unittest.TestCase):
+    def test_release_serves_existing_routes(self):
+        static_release.verify(BUNDLE)
+        handler = partial(SimpleHTTPRequestHandler, directory=BUNDLE / "site")
+        with serve(handler) as url:
+            static_release.verify_http(BUNDLE, url)
+            for route in ("/?onderwerp=scheiden", "/index.html"):
+                with urlopen(url + route, timeout=5) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertEqual(response.headers.get_content_type(), "text/html")
+                    self.assertEqual(response.read(), (BUNDLE / "site/index.html").read_bytes())
+
+
+    def test_updated_frontend_serves_local_config_and_assets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = Path(directory) / "bundle"
+            build_bundle(bundle)
+            static_release.verify(bundle)
+            handler = partial(SimpleHTTPRequestHandler, directory=bundle / "site")
+            with serve(handler) as url:
+                with urlopen(url + "/", timeout=5) as response:
+                    self.assertNotIn(b"raw.githubusercontent.com", response.read())
+                with urlopen(url + "/config/films.json", timeout=5) as response:
+                    config = json.load(response)
+                assets = {item["image"] for item in config["sprites"].values()
+                          if item["image"].startswith("/")}
+                assets.update("/assets/personages/" + file.name for file in
+                              (ROOT / "frontend/assets/personages").glob("*-portret.webp"))
+                self.assertEqual(len(assets), 14)
+                for path in assets:
+                    with urlopen(url + path, timeout=5) as response:
+                        self.assertEqual(response.headers.get_content_type(), "image/webp")
+                with urlopen(url + "/films/partnerpensioen.txt", timeout=5) as response:
+                    self.assertIn(b"__PENSIOEN_CONFIG__", response.read())
+                for path in ("/partnerpensioen-demo.html", "/scheiden-adam.html"):
+                    with urlopen(url + path, timeout=5) as response:
+                        self.assertEqual(response.read(), (BUNDLE / "site" / path[1:]).read_bytes())
+
+
+class RegulationContract(unittest.TestCase):
+    def test_submission_returns_job_and_preview(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with patch.multiple(admin_api, SOURCE=ROOT, ADMIN=root, JOBS=root / "jobs",
+                                RATE=root / "rate.json", SUPPLEMENT=root / "regelingen.json"), \
+                 patch.object(admin_api, "create_candidate") as generate, \
+                 serve(admin_api.Handler) as url:
+                generate.side_effect = lambda job_id, rule, additions: admin_api.update_job(
+                    job_id, state="preview-ready", code=rule["code"], **PREVIEW)
+                request = Request(url + "/api/regelingen",
+                                  data=b'{"percentage":61,"months":7}',
+                                  headers={"Content-Type": "application/json"})
+                with urlopen(request, timeout=5) as response:
+                    self.assertEqual(response.status, 202)
+                    job = json.load(response)
+                self.assertEqual(job["state"], "building")
+                self.assertRegex(job["id"], "^[0-9a-f]{32}$")
+                with self.assertRaises(HTTPError) as missing:
+                    urlopen(url + "/api/regelingen/jobs/" + "0" * 32, timeout=5)
+                self.assertEqual(missing.exception.code, 404)
+                job_url = url + "/api/regelingen/jobs/" + job["id"]
+                deadline = monotonic() + 5
+                while True:
+                    with urlopen(job_url, timeout=5) as response:
+                        self.assertEqual(response.status, 200)
+                        result = json.load(response)
+                    if result["state"] != "building" or monotonic() >= deadline:
+                        break
+                    sleep(0.01)
+                self.assertEqual(result["state"], "preview-ready")
+                self.assertEqual(result["code"], job["code"])
+                self.assertEqual({key: result[key] for key in PREVIEW}, PREVIEW)
+                generate.assert_called_once()
+
+    def test_invalid_submission_has_json_error(self):
+        with serve(admin_api.Handler) as url:
+            request = Request(url + "/api/regelingen",
+                              data=b'{"percentage":101,"months":7}',
+                              headers={"Content-Type": "application/json"})
+            with self.assertRaises(HTTPError) as invalid:
+                urlopen(request, timeout=5)
+            with invalid.exception as response:
+                self.assertEqual(response.code, 400)
+                self.assertIsInstance(json.load(response)["error"], str)

@@ -1,0 +1,108 @@
+# Lokale sitebasis
+
+De map `releases/basis-2026-11-28/site/` bevat de publieke HTML van de
+homepage, Partnerpensioen, Scheiden en de personageproef. Het manifest
+legt per bestand de grootte en SHA-256 vast. Start vanuit de checkout met
+Python 3 een lokale server.
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 --directory releases/basis-2026-11-28/site
+```
+
+| Pagina | Lokale route |
+| --- | --- |
+| Homepage | [/](http://127.0.0.1:8000/) |
+| Partnerpensioen | [/partnerpensioen-demo.html](http://127.0.0.1:8000/partnerpensioen-demo.html) |
+| Scheiden via de homepage | [/?onderwerp=scheiden](http://127.0.0.1:8000/?onderwerp=scheiden) |
+| Scheiden rechtstreeks | [/scheiden-adam.html](http://127.0.0.1:8000/scheiden-adam.html) |
+
+De statische bestanden zijn overgenomen uit de releasebundel. Voor
+portretten en filmpersonalisatie gebruikt de homepage nog de bestaande
+GitHub Raw-verwijzingen. De statische server verzorgt alleen de pagina’s.
+Voor echte kandidaatgeneratie gebruikt de VPS private bronmedia, een
+audiocache, serveropslag en de ElevenLabs-configuratie.
+
+## API-contract voor regelingbeheer
+
+De frontend verstuurt JSON met `percentage` (geheel getal, 1–100) en
+`months` (geheel getal, 1–120) naar `POST /api/regelingen`. Bij aanvaarding
+geeft de API HTTP 202 met `id`, `state: "building"` en de regelingcode
+`code`. De frontend volgt de job via `GET /api/regelingen/jobs/<id>`.
+
+- HTTP 200 geeft de status. Bij `preview-ready` bevat de respons ook
+  `commit`, `sha256` en `preview_url`. Bij `failed` bevat die een
+  leesbare fout in `error`.
+- Een onbekende job geeft HTTP 404. Een aanvraag met ongeldige waarden
+  geeft HTTP 400. De foutresponsen bevatten een JSON-veld `error`.
+
+De regressietests starten tijdelijke lokale HTTP-servers, verifiëren
+de releasebestanden via hun routes en sturen aanvragen naar de
+werkelijke Python-API-handler. De kandidaatgeneratie wordt in de test
+vervangen door een testresultaat. De tests gebruiken geen productiedata
+of externe voice-overdienst.
+
+```bash
+python3 -B -m unittest discover -s tests -v
+```
+
+## Frontend met lokale filmconfiguratie
+
+Start de bijgewerkte frontend vanuit dezelfde checkout.
+
+```bash
+python3 frontend/serve.py
+```
+
+De server stelt een tijdelijke webroot samen uit de bestaande releasebundel
+en de bestanden in `frontend/`. De homepage haalt filmpersonalisatie op uit
+`/config/films.json` en gebruikt de lokale portretten. Partnerpensioen gebruikt
+daarnaast een apart sjabloon. Bij een laad- of validatiefout opent de
+homepage de standaardfilm via de bestaande route. De releasebundel blijft
+beschikbaar als bytegetrouw herstelpunt.
+
+Test daarnaast de personalisatie en de terugvalroute met Node.js.
+
+```bash
+node tests/test_film_personalization.cjs
+```
+
+## Statische release bouwen en uitrollen vanaf main
+
+Bouw vanuit een schone checkout van `main` met Python 3.11 of hoger. Leg
+de broncommit vast bij de uitrol. Gebruik een nieuwe uitvoermap.
+
+```bash
+git rev-parse HEAD
+python3 -B -m unittest discover -s tests -v
+node tests/test_film_personalization.cjs
+python3 frontend/serve.py --build /tmp/pensioen-release
+python3 deploy/static_release.py verify /tmp/pensioen-release
+```
+
+De bundel bevat de vier beheerde statische pagina’s, het filmsjabloon,
+de filmconfiguratie en de portretten. Voor beheer en kandidaatgeneratie
+blijven de bestaande VPS-diensten en private gegevens nodig.
+
+Voor de bestaande VPS-worker geldt deze volgorde:
+
+1. Bewaar de actieve uitrolopdracht en de vorige inhoud van de bestanden
+   die je gaat vervangen. Controleer dat de vorige versies op een
+   bereikbare GitHub-commit staan voordat je publiceert.
+2. Zet de te publiceren bestanden uit `/tmp/pensioen-release/site/` op
+   dezelfde relatieve paden aan de root van een broncommit op
+   `uitrol-productie`. Neem de `main`-broncommit op in het commitbericht.
+3. Zet op die branch in een volgende commit `deploy/productie.json` met
+   `commit` (de volledige SHA van de broncommit uit stap 2) en `files`
+   (per te publiceren bestand uitsluitend `path` en `sha256`, overgenomen
+   uit het bundelmanifest). Publiceer nieuwe afhankelijkheden eerst,
+   verifieer ze via HTTPS en publiceer daarna de homepage in een volgende
+   opdracht. De worker leest het manifest periodiek via GitHub Raw.
+4. Controleer de publieke bundel na de uitrol. Bij een herstel gebruik je
+   een nieuwe uitrolopdracht met de eerdere broncommit en checksums.
+
+```bash
+python3 deploy/static_release.py verify-http /tmp/pensioen-release https://pensioen.myaiprojects.nl
+```
+
+De productie-uitrol van deze frontend is vastgelegd in commit
+[`bceaf07`](https://github.com/henkesmike/pensioen/commit/bceaf0747942c36ee7aa67b5e376a4fa13daa298).

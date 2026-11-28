@@ -79,3 +79,5 @@ Voorlopig bouwen we ieder onderwerp als een zelfstandig filmpje. Het hergebruik 
 - [Ontwikkelworkflow](docs/ontwikkelworkflow-filmpjes.md) voor bouwen, servertesten, voice-over, uitrol en herstel.
 - [Technisch ontwerp](docs/technisch-ontwerp.md) voor configuratie, animaties, personages en de beoogde verwerking van reglementen.
 - [Voorgaande projectstatus en proefhistorie](https://github.com/henkesmike/pensioen/blob/575d5fce80724e7f8fcbf36b3253b0c3901fd54a/PROJECT_STATUS.md) voor eerdere besluiten, proefbestanden en publicatiechecksums.
+
+- [Lokale sitebasis en API-contract](docs/lokale-sitebasis.md)
