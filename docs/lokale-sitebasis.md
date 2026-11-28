@@ -137,3 +137,34 @@ De releasebuilder neemt de CSS en JavaScript-modules op in dezelfde bundel.
 Publiceer die bestanden vóór de homepage die ernaar verwijst.
 
 Gebruik Node.js 22 of hoger voor de JavaScript-regressietest.
+
+## Backend voor regelingbeheer
+
+- `backend/admin_api.py` verwerkt HTTP-aanvragen en jobstatussen.
+- `backend/candidates.py` coördineert de kandidaatgeneratie.
+- `backend/storage.py` leest en schrijft regelingen, jobs en JSON-metadata.
+- `backend/partnerpensioen/` bevat de generator, de scenario- en
+  regelingconfiguratie en alle benodigde sjabloonbestanden.
+
+Voor een afzonderlijke backendrelease gebruikt de beheerder een volledige,
+vaste checkout van de gekozen commit, leesbaar voor de servicegebruiker.
+Gebruik die checkout als `WorkingDirectory` van de bestaande
+`pensioen-regelingen-api.service` en laat de service starten met
+`/usr/bin/python3 -B -m backend.admin_api`. Zet
+`PENSIOEN_BACKEND_COMMIT` op de volledige commit-SHA van die checkout
+voor de herkomstregistratie van kandidaten. Het lokale script
+`python3 deploy/admin_api.py` start dezelfde service vanuit een checkout.
+
+De API blijft luisteren op loopback op poort 8765, tenzij
+`PENSIOEN_ADMIN_PORT` is ingesteld. Behoud de bestaande omgevingsinstellingen,
+Nginx-routes en opslag onder `PENSIOEN_BASE`. De bestaande privéreferentie,
+audiocache, quota, aanvragen, jobs en kandidaten blijven op hun huidige paden.
+De kandidaatgenerator gebruikt het bouwslot dat de bestaande VPS-worker kent.
+
+De oude, afzonderlijk geïnstalleerde VPS-worker gebruikt zijn eigen
+vastgepinde bronversie. Laat de bronopdrachten daarvan naar compatibele oude
+commits verwijzen zolang die worker de vroegere `poc/v4`-paden verwacht.
+De nieuwe API leest haar generator uit de vaste backendcheckout. De statische
+uitrolroute wijzigt het serviceproces niet. Verifieer bij een toekomstige
+backenduitrol het serviceproces en de statusroute, en bewaar de vorige
+serviceconfiguratie voor herstel.

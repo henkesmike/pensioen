@@ -1,0 +1,177 @@
+"""HTTP endpoints for regulation requests and job status."""
+import ipaddress
+import json
+import re
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+from . import settings
+from .candidates import create_candidate
+from .storage import (PublicError, cleanup_expired_artifacts, load_json,
+                      read_regulations, reserve_submission, update_job)
+
+MAX_BODY = 1024
+_BUILD_MUTEX = threading.Lock()
+
+
+def code_for_index(index):
+    """Spreadsheet-style A..Z, AA.. codes, starting at zero."""
+    chars = []
+    number = index + 1
+    while number:
+        number, rem = divmod(number - 1, 26)
+        chars.append(chr(ord("A") + rem))
+    return "".join(reversed(chars))
+
+
+def next_code(used):
+    index = 0
+    while True:
+        code = code_for_index(index)
+        if code not in used:
+            return code
+        index += 1
+
+
+def validate_parameters(value):
+    if not isinstance(value, dict) or set(value) != {"percentage", "months"}:
+        raise PublicError(400, "Vul alleen percentage en aantal maanden in.")
+    percentage, months = value["percentage"], value["months"]
+    if type(percentage) is not int or not 1 <= percentage <= 100:
+        raise PublicError(400, "Het dekkingspercentage moet een heel getal van 1 tot en met 100 zijn.")
+    if type(months) is not int or not 1 <= months <= 120:
+        raise PublicError(400, "De voorlopige dekking moet 1 tot en met 120 maanden duren.")
+    return percentage, months
+
+
+def client_address(handler):
+    forwarded = handler.headers.get("X-Real-IP", "")
+    try:
+        return str(ipaddress.ip_address(forwarded))
+    except ValueError:
+        return str(ipaddress.ip_address(handler.client_address[0]))
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "PensioenRegelingen/1"
+
+    def log_message(self, *_):
+        # Public requests can contain operational details; keep them out of stdout/journal.
+        return
+
+    def send_json(self, status, value):
+        data = json.dumps(value, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def same_site(self):
+        origin = self.headers.get("Origin")
+        return origin is None or origin == f"https://{settings.SITE_HOST}"
+
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        match = re.fullmatch(r"/api/regelingen/jobs/([0-9a-f]{32})", path)
+        if not match:
+            self.send_json(404, {"error": "Niet gevonden."})
+            return
+        job = load_json(settings.JOBS / f"{match[1]}.json", None)
+        if job is None:
+            self.send_json(404, {"error": "Aanvraag niet gevonden."})
+            return
+        response = {key: job[key] for key in ("id", "state", "code", "error", "updated_at") if key in job}
+        if job.get("state") == "preview-ready":
+            response.update({key: job[key] for key in ("commit", "sha256", "preview_url")})
+        self.send_json(200, response)
+
+    def do_POST(self):
+        if urlsplit(self.path).path != "/api/regelingen":
+            self.send_json(404, {"error": "Niet gevonden."})
+            return
+        if not self.same_site():
+            self.send_json(403, {"error": "Aanvraag geweigerd."})
+            return
+        if self.headers.get_content_type() != "application/json":
+            self.send_json(415, {"error": "Gebruik JSON."})
+            return
+        acquired = False
+        try:
+            length = int(self.headers.get("Content-Length", "-1"))
+        except ValueError:
+            length = -1
+        if not 0 < length <= MAX_BODY:
+            self.send_json(413, {"error": "Aanvraag is leeg of te groot."})
+            return
+        try:
+            payload = json.loads(self.rfile.read(length))
+            percentage, months = validate_parameters(payload)
+            client_ip = client_address(self)
+            if not _BUILD_MUTEX.acquire(blocking=False):
+                self.send_json(409, {"error": "Er wordt al een regeling met voice-over verwerkt. Probeer het later opnieuw."})
+                return
+            acquired = True
+            regulations, additions = read_regulations()
+            for existing in regulations:
+                values = existing["partnerpensioen"]
+                if (values["percentage_pensioengevend_salaris"] == percentage
+                        and values["uitloop_maanden"] == months):
+                    self.send_json(409, {"error": "Deze combinatie bestaat al; er is geen nieuwe voice-over nodig."})
+                    return
+            code = next_code({item["code"] for item in regulations})
+            rule = {
+                "id": f"regeling-{code.lower()}",
+                "code": code,
+                "naam": f"Fictieve regeling {code}",
+                "partnerpensioen": {
+                    "percentage_pensioengevend_salaris": percentage,
+                    "uitloop_maanden": months,
+                },
+            }
+            job_id = uuid4().hex
+            additions["regelingen"].append(rule)
+            reserve_submission(client_ip)
+            update_job(job_id, state="building", code=code)
+            thread = threading.Thread(
+                target=self._run_build, args=(job_id, rule, additions["regelingen"]), daemon=True
+            )
+            thread.start()
+            acquired = False
+            self.send_json(202, {"id": job_id, "state": "building", "code": code})
+        except PublicError as error:
+            self.send_json(error.status, {"error": error.message})
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            self.send_json(400, {"error": "Ongeldige JSON."})
+        except (OSError, RuntimeError, KeyError, TypeError, ValueError):
+            self.send_json(503, {"error": "De aanvraag kan nu niet worden verwerkt."})
+        finally:
+            if acquired:
+                _BUILD_MUTEX.release()
+
+    @staticmethod
+    def _run_build(job_id, rule, additions):
+        try:
+            create_candidate(job_id, rule, additions)
+        except Exception:
+            # create_candidate records a user-safe failure; no secret data is logged.
+            pass
+        finally:
+            _BUILD_MUTEX.release()
+
+
+def main():
+    for path in (settings.ADMIN, settings.PRIVATE, settings.CACHE, settings.PREVIEWS, settings.CANDIDATES):
+        path.mkdir(parents=True, exist_ok=True)
+    cleanup_expired_artifacts()
+    server = ThreadingHTTPServer(("127.0.0.1", settings.LISTEN_PORT), Handler)
+    server.daemon_threads = True
+    server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
