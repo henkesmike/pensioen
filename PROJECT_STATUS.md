@@ -18,6 +18,8 @@ Het einddoel is dat een beheerder beoordeelde regelingparameters kan uploaden. D
 
 ## Huidige stand
 
+- **Mobiele Codex Cloud en autonome VPS-deployment (28 november 2026):** doel en route zijn vastgelegd in [Mobiel Codex Cloud en autonome VPS-deployment](docs/mobiel-codex-cloud-deployment.md). De herbruikbare Codex Cloud-omgeving is nog niet ingesteld. De huidige projectvolgorde blijft leidend: eerst de code-audit zonder broncodewijzigingen; daarna de Cloud-omgeving en end-to-end deploymentproef. De multi-file worker is op de VPS geïnstalleerd, maar een uitrol van een niet-indexbestand is nog niet uitgevoerd.
+
 - **Algemene bestandsdeployment:** op 28 november is de worker op de VPS
   bijgewerkt vanaf commit `e90a3e367f775711567379f521e731700aff2def`. De
   installatie meldde dat de deploymenttimer actief is. De worker ondersteunt
