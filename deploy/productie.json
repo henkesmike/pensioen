@@ -1,17 +1,69 @@
 {
-  "commit": "7ae959a3b113c7c92b159d06d8f472c55eaaf1f1",
+  "commit": "2fbd9c60f489ed3ef9aa0a8bf738d099e1fe416e",
   "files": [
     {
-      "path": "uitrolproef-UiMhVIIW/proef.html",
-      "sha256": null
+      "path": "assets/personages/aziatische-man-portret.webp",
+      "sha256": "13e6add2106903ddcd571031a46d9c77334716fa9121cb144eada431dfa2da9f"
     },
     {
-      "path": "uitrolproef-UiMhVIIW/proef.mp3",
-      "sha256": null
+      "path": "assets/personages/aziatische-man.webp",
+      "sha256": "29daec455f8d7a21ed3fdf2f5628d52065d077bc33cd0e370a2e4089d7a56c20"
     },
     {
-      "path": "uitrolproef-UiMhVIIW/proef.svg",
-      "sha256": null
+      "path": "assets/personages/aziatische-vrouw-portret.webp",
+      "sha256": "7cd8daad6b48c47e1cb082c61c33b86e69052901fb3a29347fcfce622d484e2a"
+    },
+    {
+      "path": "assets/personages/aziatische-vrouw.webp",
+      "sha256": "287b957bd8c1f6a5a7e394694ae9747a6117ac62faeaf856be52548100d29aef"
+    },
+    {
+      "path": "assets/personages/mA-portret.webp",
+      "sha256": "9377fc7deacf65e740a7ad56f781dadd416a3300082fed49738ce678c1287c8f"
+    },
+    {
+      "path": "assets/personages/mB-portret.webp",
+      "sha256": "f1042d104b4cea449cac6ae67eb688d25bc395d2a65d9faa7622bc4ae1a30860"
+    },
+    {
+      "path": "assets/personages/mC-portret.webp",
+      "sha256": "83af47ea3c111df51755a2d8e4241f537437324440d3c41e40a69dd6e3f0da8c"
+    },
+    {
+      "path": "assets/personages/moslim-man-portret.webp",
+      "sha256": "295f1c9eece81f9639802495346e4db1341fbeb9043232d8324c3f593d3d490e"
+    },
+    {
+      "path": "assets/personages/moslim-man.webp",
+      "sha256": "5822e82f2aa32ad64d8e6bcb6095629207e731bd7978c737b5fdd6e4ad112a4d"
+    },
+    {
+      "path": "assets/personages/moslim-vrouw-hijab-portret.webp",
+      "sha256": "cdd7f520204dc93a0e9845328258bf1a788497d4045a1cba5474abf8d0bea203"
+    },
+    {
+      "path": "assets/personages/moslim-vrouw-hijab.webp",
+      "sha256": "a6797ff5427b1ba8d261bb26f012a8f72cf9a029388ca7ab75e525a23bd854c1"
+    },
+    {
+      "path": "assets/personages/vA-portret.webp",
+      "sha256": "ebfba17acd2681ac76bc0fe4c607f8e60bbbef137f798584d8136f7cba49e397"
+    },
+    {
+      "path": "assets/personages/vB-portret.webp",
+      "sha256": "47930b2d383033f4c5da9635d6da808fff407117274a9d784f333a91aa034fbb"
+    },
+    {
+      "path": "assets/personages/vC-portret.webp",
+      "sha256": "d2aa2b554f7c2541892b5362522a36074b87e4b0213b7fd822b2cb9675ffd11b"
+    },
+    {
+      "path": "config/films.json",
+      "sha256": "269e137487df878c448641b590aa033584e8fdafbd652a3ad1e0649b4e4e7726"
+    },
+    {
+      "path": "films/partnerpensioen.txt",
+      "sha256": "a0a858b352364d4fbbdada41b15d0787ed3f522a6a56c8723c5e0a6c636fcefb"
     }
   ]
 }
