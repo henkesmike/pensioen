@@ -87,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
         return False
 
     def login(self, payload):
-        if len(settings.ADMIN_PASSWORD) < 24:
+        if len(settings.ADMIN_PASSWORD) < 8:
             self.send_json(503, {"error": "Beheerlogin is nog niet ingericht."})
             return
         if not admin_session.allow_attempt():

@@ -50,7 +50,7 @@ Zonder manifest doet de timer geen servicewijziging.
 ## Beheerlogin instellen vóór uitrol
 
 De API leest `PENSIOEN_ADMIN_PASSWORD` uit de serviceomgeving. Gebruik een
-nieuw, willekeurig beheerwachtwoord van minimaal 24 tekens. Bewaar het in
+nieuw, willekeurig beheerwachtwoord van minimaal 8 tekens. Bewaar het in
 een afzonderlijk root-only systemd-omgevingsbestand op de VPS. Koppel dat
 bestand via een eigen drop-in voor `pensioen-regelingen-api.service`, zodat
 de release-worker de instelling tijdens volgende updates behoudt. Deel
