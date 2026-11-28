@@ -85,9 +85,10 @@ class SiteRoutes(unittest.TestCase):
                         with urlopen(url + playback["audio"], timeout=5) as response:
                             self.assertEqual(response.headers.get_content_type(), "audio/mpeg")
                             self.assertGreater(len(response.read()), 1000)
-                for path in ("/partnerpensioen-demo.html", "/scheiden-adam.html"):
-                    with urlopen(url + path, timeout=5) as response:
-                        self.assertEqual(response.read(), (BUNDLE / "site" / path[1:]).read_bytes())
+                with urlopen(url + "/partnerpensioen-demo.html", timeout=5) as response:
+                    self.assertEqual(response.read(), (BUNDLE / "site/partnerpensioen-demo.html").read_bytes())
+                with urlopen(url + "/scheiden-adam.html", timeout=5) as response:
+                    self.assertEqual(response.read(), (ROOT / "frontend/scheiden-adam.html").read_bytes())
 
 
 class RegulationContract(unittest.TestCase):

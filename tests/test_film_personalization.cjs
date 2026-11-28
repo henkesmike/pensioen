@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
-const vm = require('node:vm');
+const {execFileSync} = require('node:child_process');
 
 const config = JSON.parse(readFileSync('frontend/config/films.json', 'utf8'));
 const plans = JSON.parse(readFileSync('frontend/config/partnerpensioen.json', 'utf8'));
@@ -53,9 +53,8 @@ async function test() {
   assert.match(player.srcdoc, /"self":"mAsian","partner":"vHijab","plan":"A"/);
   assert.ok(player.srcdoc.includes('/assets/personages/moslim-vrouw-hijab.webp'));
   assert.doesNotMatch(player.srcdoc, /__PENSIOEN_(CONFIG|PROFILE)__/);
-  for (const [, script] of player.srcdoc.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
-    new vm.Script(script);
-  }
+  const [, script] = player.srcdoc.match(/<script type="module">([\s\S]*?)<\/script>/);
+  execFileSync(process.execPath, ['--input-type=module', '--check'], {input: script});
 
   assert.match(player.srcdoc, /a-partnerpensioen\.mp3/);
   assert.match(player.srcdoc, /a-uitdienst\.mp3/);
