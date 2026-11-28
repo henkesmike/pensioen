@@ -1,5 +1,5 @@
 {
-  "commit": "2fbd9c60f489ed3ef9aa0a8bf738d099e1fe416e",
+  "commit": "643472978ff2b893030539d4f86d62278c8c6d8e",
   "files": [
     {
       "path": "assets/personages/aziatische-man-portret.webp",
@@ -64,6 +64,10 @@
     {
       "path": "films/partnerpensioen.txt",
       "sha256": "a0a858b352364d4fbbdada41b15d0787ed3f522a6a56c8723c5e0a6c636fcefb"
+    },
+    {
+      "path": "index.html",
+      "sha256": "52aa7c9c947d312ffe719ee6b466a4f7d9ed001d5919a5c33c17283a59a84b43"
     }
   ]
 }
