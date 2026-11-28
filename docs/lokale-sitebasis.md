@@ -65,3 +65,44 @@ Test daarnaast de personalisatie en de terugvalroute met Node.js.
 ```bash
 node tests/test_film_personalization.cjs
 ```
+
+## Statische release bouwen en uitrollen vanaf main
+
+Bouw vanuit een schone checkout van `main` met Python 3.11 of hoger. Leg
+de broncommit vast bij de uitrol. Gebruik een nieuwe uitvoermap.
+
+```bash
+git rev-parse HEAD
+python3 -B -m unittest discover -s tests -v
+node tests/test_film_personalization.cjs
+python3 frontend/serve.py --build /tmp/pensioen-release
+python3 deploy/static_release.py verify /tmp/pensioen-release
+```
+
+De bundel bevat de vier beheerde statische pagina’s, het filmsjabloon,
+de filmconfiguratie en de portretten. Voor beheer en kandidaatgeneratie
+blijven de bestaande VPS-diensten en private gegevens nodig.
+
+Voor de bestaande VPS-worker geldt deze volgorde:
+
+1. Bewaar de actieve uitrolopdracht en de vorige inhoud van de bestanden
+   die je gaat vervangen. Controleer dat de vorige versies op een
+   bereikbare GitHub-commit staan voordat je publiceert.
+2. Zet de te publiceren bestanden uit `/tmp/pensioen-release/site/` op
+   dezelfde relatieve paden aan de root van een broncommit op
+   `uitrol-productie`. Neem de `main`-broncommit op in het commitbericht.
+3. Zet op die branch in een volgende commit `deploy/productie.json` met
+   `commit` (de volledige SHA van de broncommit uit stap 2) en `files`
+   (per te publiceren bestand uitsluitend `path` en `sha256`, overgenomen
+   uit het bundelmanifest). Publiceer nieuwe afhankelijkheden eerst,
+   verifieer ze via HTTPS en publiceer daarna de homepage in een volgende
+   opdracht. De worker leest het manifest periodiek via GitHub Raw.
+4. Controleer de publieke bundel na de uitrol. Bij een herstel gebruik je
+   een nieuwe uitrolopdracht met de eerdere broncommit en checksums.
+
+```bash
+python3 deploy/static_release.py verify-http /tmp/pensioen-release https://pensioen.myaiprojects.nl
+```
+
+De productie-uitrol van deze frontend is vastgelegd in commit
+[`bceaf07`](https://github.com/henkesmike/pensioen/commit/bceaf0747942c36ee7aa67b5e376a4fa13daa298).

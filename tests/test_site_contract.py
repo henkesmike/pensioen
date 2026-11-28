@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from deploy import admin_api, static_release
-from frontend.serve import prepare_site
+from frontend.serve import build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / "releases" / "basis-2026-11-28"
@@ -48,8 +48,10 @@ class SiteRoutes(unittest.TestCase):
 
     def test_updated_frontend_serves_local_config_and_assets(self):
         with tempfile.TemporaryDirectory() as directory:
-            prepare_site(directory)
-            handler = partial(SimpleHTTPRequestHandler, directory=directory)
+            bundle = Path(directory) / "bundle"
+            build_bundle(bundle)
+            static_release.verify(bundle)
+            handler = partial(SimpleHTTPRequestHandler, directory=bundle / "site")
             with serve(handler) as url:
                 with urlopen(url + "/", timeout=5) as response:
                     self.assertNotIn(b"raw.githubusercontent.com", response.read())
