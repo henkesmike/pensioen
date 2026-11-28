@@ -34,7 +34,7 @@ def create_candidate(job_id, rule, all_additions):
             raise RuntimeError("De privébron of audiocache ontbreekt op de server.")
         atomic_json(additions_path, {"schema_version": 1, "regelingen": all_additions})
         command = [
-            sys.executable, "-m", "backend.partnerpensioen.build", str(settings.REFERENCE), str(output_path),
+            sys.executable, "-B", "-m", "backend.partnerpensioen.build", str(settings.REFERENCE), str(output_path),
             "--cache", str(settings.CACHE), "--additional-regulations", str(additions_path),
             "--tts-usage-file", str(settings.USAGE), "--tts-daily-limit", str(settings.DAILY_TTS_LIMIT),
         ]

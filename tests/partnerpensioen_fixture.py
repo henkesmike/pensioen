@@ -52,7 +52,7 @@ def main():
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         command = [
-            sys.executable, "-m", "backend.partnerpensioen.build", str(args.reference), str(args.output),
+            sys.executable, "-B", "-m", "backend.partnerpensioen.build", str(args.reference), str(args.output),
             "--cache", cache, "--test-api", f"http://127.0.0.1:{server.server_port}",
         ]
         try:
@@ -62,7 +62,7 @@ def main():
                 "Je partner ontvangt dan 50 procent van je pensioengevend salaris.",
             ], requests
             with tempfile.TemporaryDirectory() as repeat:
-                command[4] = str(Path(repeat) / "repeat.html")
+                command[5] = str(Path(repeat) / "repeat.html")
                 subprocess.run(command, check=True)
             assert len(requests) == 2
         finally:
