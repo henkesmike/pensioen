@@ -1,6 +1,6 @@
 # Mobiel Codex Cloud en autonome VPS-deployment
 
-**Status:** de cloudomgeving voor `henkesmike/pensioen` is op 28 november 2026 ingericht en lokaal voor homepageontwikkeling gecontroleerd. Het concept met `start_skill` is nog niet bevestigd als opgeslagen en gepubliceerd in de omgevingsinstellingen.
+**Status:** de cloudomgeving voor `henkesmike/pensioen` is op 28 november 2026 ingericht en lokaal voor homepageontwikkeling gecontroleerd. De omgevingsconfiguratie is opgeslagen als concept, maar nog niet gepubliceerd. De teruggelezen instellingen tonen `start_skill: null` en `install_script: null`.
 
 ## Doel
 
@@ -22,11 +22,11 @@ Volgens de aangeleverde resultaatbeschrijving:
 - Chromium kon door een sandboxconfiguratiefout niet starten. De browserweergave is dus niet visueel gecontroleerd.
 - De Partnerpensioen-demo-links geven lokaal HTTP 404 omdat het doelbestand ontbreekt in `main`. Controleer die bestanden tijdens de broncode-audit.
 
-De `start_skill` staat volgens de gebruiker in een concept. Het concept moet nog in de omgevingsinstellingen worden nagekeken, opgeslagen en de cloudomgeving gepubliceerd. De huidige chat heeft geen accountgebonden bediening voor die instellingen; deze status is daarom niet door Codex zelf geverifieerd.
+De configuratie is daadwerkelijk teruggelezen: naam `pensioen`, repository `henkesmike/pensioen`, branch `main`, mountpad `pensioen`, status opgeslagen concept en `requires_publish: true`. `start_skill` en `install_script` zijn `null`; er zijn geen runtimevereisten of secrets ingesteld. Dat past bij de geteste homepageworkflow, waarvoor Python 3 aanwezig is en geen installatie of build nodig is. Publiceren moet nog in de Codex-omgevingsinstellingen gebeuren. De chat kan die accountinstelling niet zelf publiceren.
 
 ## Beoogde route
 
-1. **Omgeving opslaan en publiceren.** Controleer de bestaande `start_skill` in Codex Cloud-instellingen, sla het concept op en publiceer de omgeving.
+1. **Omgeving publiceren.** Open het opgeslagen concept `pensioen` in de Codex-omgevingsinstellingen en kies **Publish/Publiceren**. Voeg voor de huidige homepageworkflow geen start- of installatiescript toe: beide velden zijn bewust leeg en er zijn geen installatie- of buildstappen nodig.
 2. **Werk per opdracht.** Codex leest de projectinstructies en actuele `PROJECT_STATUS.md`, werkt op een branch en bewaart wijzigingen in GitHub. Een opdracht die alleen om onderzoek of advies vraagt, verandert niets aan de live site.
 3. **Controleren vóór uitrol.** Codex voert de passende automatische controles uit. Als build, regressiecontrole of deploymentvoorbereiding faalt, stopt de uitrol en rapporteert Codex de blokkade. Browsercontrole is nog niet geautomatiseerd.
 4. **Uitrollen via de bestaande VPS-worker.** Een gewone commit op `main` start geen deployment. Codex moet de uitrolinstructie op de afgesproken branch `uitrol-productie` plaatsen. De VPS leest `deploy/productie.json` periodiek, haalt de aangewezen commit en bestanden op, vergelijkt de verwachte SHA-256-checksums en publiceert alleen toegestane statische bestanden. De worker voert geen aangeleverde shellopdrachten uit en heeft geen rootrechten.
@@ -42,7 +42,7 @@ Een deployment vervangt de versie op de gewone site-URL; dat is de afgesproken t
 
 ## Nog te doen
 
-1. Controleer, bewaar en publiceer de `start_skill`-omgeving.
+1. Publiceer het opgeslagen `pensioen`-concept in de Codex-omgevingsinstellingen.
 2. Volg daarna stap 1 uit de [technische verbeterfase](../PROJECT_STATUS.md): inventariseer en beoordeel de code zonder broncode te wijzigen.
 3. Controleer na de audit of alle bestanden waarnaar de homepage linkt in de gekozen branch aanwezig zijn.
 4. Verifieer dat Codex een branch kan opslaan en dat de VPS-worker de uitrolinstructie verwerkt.
