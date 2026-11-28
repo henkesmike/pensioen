@@ -87,7 +87,7 @@ function loadPartnerPlans() {
 
 function loadPartnerTemplate() {
   if (!partnerTemplateRequest) {
-    partnerTemplateRequest = fetchFilmFile('/films/partnerpensioen.txt').then(response => response.text()).then(template => {
+    partnerTemplateRequest = fetchFilmFile('/films/partnerpensioen-config.txt').then(response => response.text()).then(template => {
       if (!template.includes('__PENSIOEN_CONFIG__') || !template.includes('__PENSIOEN_PROFILE__') ||
           !template.includes('__PENSIOEN_REGELINGEN__')) {
         throw new Error('Ongeldig filmsjabloon');

@@ -75,7 +75,7 @@ class SiteRoutes(unittest.TestCase):
                 for path in assets:
                     with urlopen(url + path, timeout=5) as response:
                         self.assertEqual(response.headers.get_content_type(), "image/webp")
-                with urlopen(url + "/films/partnerpensioen.txt", timeout=5) as response:
+                with urlopen(url + "/films/partnerpensioen-config.txt", timeout=5) as response:
                     self.assertIn(b"__PENSIOEN_CONFIG__", response.read())
                 with urlopen(url + "/config/partnerpensioen.json", timeout=5) as response:
                     plans = json.load(response)["regelingen"]

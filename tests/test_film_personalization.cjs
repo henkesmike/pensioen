@@ -4,7 +4,7 @@ const vm = require('node:vm');
 
 const config = JSON.parse(readFileSync('frontend/config/films.json', 'utf8'));
 const plans = JSON.parse(readFileSync('frontend/config/partnerpensioen.json', 'utf8'));
-const template = readFileSync('frontend/films/partnerpensioen.txt', 'utf8');
+const template = readFileSync('frontend/films/partnerpensioen-config.txt', 'utf8');
 const calls = [];
 let invalidTimeline = false;
 const elements = new Map();
@@ -28,7 +28,7 @@ globalThis.fetch = async path => {
       return data;
     }};
   }
-  assert.equal(path, '/films/partnerpensioen.txt');
+  assert.equal(path, '/films/partnerpensioen-config.txt');
   return {ok: true, text: async () => template};
 };
 
@@ -75,7 +75,7 @@ async function test() {
   player.contentDocument = {querySelector: () => image, getElementById: () => image};
   player.onload();
   assert.equal(attributes.href, config.sprites.vHijab.image);
-  assert.deepEqual(calls, ['/config/films.json', '/films/partnerpensioen.txt',
+  assert.deepEqual(calls, ['/config/films.json', '/films/partnerpensioen-config.txt',
     '/config/partnerpensioen.json', '/config/partnerpensioen.json']);
 }
 
