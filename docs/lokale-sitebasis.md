@@ -44,3 +44,24 @@ of externe voice-overdienst.
 ```bash
 python3 -B -m unittest discover -s tests -v
 ```
+
+## Frontend met lokale filmconfiguratie
+
+Start de bijgewerkte frontend vanuit dezelfde checkout.
+
+```bash
+python3 frontend/serve.py
+```
+
+De server stelt een tijdelijke webroot samen uit de bestaande releasebundel
+en de bestanden in `frontend/`. De homepage haalt filmpersonalisatie op uit
+`/config/films.json` en gebruikt de lokale portretten. Partnerpensioen gebruikt
+daarnaast een apart sjabloon. Bij een laad- of validatiefout opent de
+homepage de standaardfilm via de bestaande route. De releasebundel blijft
+beschikbaar als bytegetrouw herstelpunt.
+
+Test daarnaast de personalisatie en de terugvalroute met Node.js.
+
+```bash
+node tests/test_film_personalization.cjs
+```

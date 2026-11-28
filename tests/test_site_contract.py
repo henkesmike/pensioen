@@ -13,6 +13,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from deploy import admin_api, static_release
+from frontend.serve import prepare_site
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / "releases" / "basis-2026-11-28"
@@ -43,6 +44,30 @@ class SiteRoutes(unittest.TestCase):
                     self.assertEqual(response.status, 200)
                     self.assertEqual(response.headers.get_content_type(), "text/html")
                     self.assertEqual(response.read(), (BUNDLE / "site/index.html").read_bytes())
+
+
+    def test_updated_frontend_serves_local_config_and_assets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            prepare_site(directory)
+            handler = partial(SimpleHTTPRequestHandler, directory=directory)
+            with serve(handler) as url:
+                with urlopen(url + "/", timeout=5) as response:
+                    self.assertNotIn(b"raw.githubusercontent.com", response.read())
+                with urlopen(url + "/config/films.json", timeout=5) as response:
+                    config = json.load(response)
+                assets = {item["image"] for item in config["sprites"].values()
+                          if item["image"].startswith("/")}
+                assets.update("/assets/personages/" + file.name for file in
+                              (ROOT / "frontend/assets/personages").glob("*-portret.webp"))
+                self.assertEqual(len(assets), 14)
+                for path in assets:
+                    with urlopen(url + path, timeout=5) as response:
+                        self.assertEqual(response.headers.get_content_type(), "image/webp")
+                with urlopen(url + "/films/partnerpensioen.txt", timeout=5) as response:
+                    self.assertIn(b"__PENSIOEN_CONFIG__", response.read())
+                for path in ("/partnerpensioen-demo.html", "/scheiden-adam.html"):
+                    with urlopen(url + path, timeout=5) as response:
+                        self.assertEqual(response.read(), (BUNDLE / "site" / path[1:]).read_bytes())
 
 
 class RegulationContract(unittest.TestCase):
