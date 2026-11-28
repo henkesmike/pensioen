@@ -2,84 +2,16 @@
   "commit": "3ba0ac665efe52d9a319ae0e8066ba7b4a43f5a9",
   "files": [
     {
-      "path": "assets/partnerpensioen/a-partnerpensioen.mp3",
-      "sha256": "d7ec518af9d75b3313699fcc9e6c2a7b4b0f5771f1f0909b99f6a2684b79471f"
+      "path": "config/partnerpensioen.json",
+      "sha256": "662406f29edefa1eecafc1f3e03cfc356554438f5e2ae3a0ec3ddf7a24061906"
     },
     {
-      "path": "assets/partnerpensioen/a-uitdienst.mp3",
-      "sha256": "3bfea5003bfca7f0985a38ef275b47aed0363370615a5163363d90c1c08270b4"
+      "path": "films/partnerpensioen-config.txt",
+      "sha256": "fc130073432fd92eee216c17866a21a3e825686240abac17efc76bc0be29549b"
     },
     {
-      "path": "assets/partnerpensioen/b-partnerpensioen.mp3",
-      "sha256": "4d34e3d98085b7825f11727360a2410bfbcacc5279814e65da9c3e45fad97227"
-    },
-    {
-      "path": "assets/partnerpensioen/b-uitdienst.mp3",
-      "sha256": "bfdabcc4b3a070e41e658d8ef3bf08b9957994f9f9f63bcab012eff2543378b7"
-    },
-    {
-      "path": "assets/partnerpensioen/c-partnerpensioen.mp3",
-      "sha256": "cb49b04b45369ca7e933c461bfe2aad8acb1e014c876a94401d995499732e4dc"
-    },
-    {
-      "path": "assets/partnerpensioen/c-uitdienst.mp3",
-      "sha256": "3bfea5003bfca7f0985a38ef275b47aed0363370615a5163363d90c1c08270b4"
-    },
-    {
-      "path": "assets/partnerpensioen/d-partnerpensioen.mp3",
-      "sha256": "dfab586a615fa15bd168c04f2fc9954ba73b28f2af1bd716cac74d39e46ad270"
-    },
-    {
-      "path": "assets/partnerpensioen/d-uitdienst.mp3",
-      "sha256": "bfdabcc4b3a070e41e658d8ef3bf08b9957994f9f9f63bcab012eff2543378b7"
-    },
-    {
-      "path": "assets/partnerpensioen/e-partnerpensioen.mp3",
-      "sha256": "aea93f6cbdb14894d061ff85cfc0a0baf58670741e6a37fb9db8c4a3541a0175"
-    },
-    {
-      "path": "assets/partnerpensioen/e-uitdienst.mp3",
-      "sha256": "745637b22a67386cc0058934b1baccbd5e006586d64147b790d3fd23f6a73995"
-    },
-    {
-      "path": "css/home.css",
-      "sha256": "2fa3b17558fc32ad710b3d2f4be997e1d08903e0d3c6d3557873b883f4b3358b"
-    },
-    {
-      "path": "js/dom.js",
-      "sha256": "9c1fb3214ba0f178cc7a4fa3ebf6f4e4fe516827eae7fa8083d1e2c40e4013c3"
-    },
-    {
-      "path": "js/film-config.js",
-      "sha256": "6975cc8641a20c0867be5b2f11a5cbcda623c28fe50ca85c8afce99efca86ced"
-    },
-    {
-      "path": "js/home.js",
-      "sha256": "5ce009dc78f798b8cbf527a56f729a33c7759d4231660a3464ec3e396c465e3f"
-    },
-    {
-      "path": "js/management.js",
-      "sha256": "3229a0585ab571835a5b6f105b0575d434d22f2c11ab8236b06466d99b9ddbe8"
-    },
-    {
-      "path": "js/playback.js",
-      "sha256": "97e9255afae1a37c858aa32456f6653b87cc7057b26e5854edcfe86c586ef693"
-    },
-    {
-      "path": "js/portraits.js",
-      "sha256": "7855c4e309aa1f002b4816a4b42bf3adf73294a9aacf687a3c89a828999e9072"
-    },
-    {
-      "path": "js/profile.js",
-      "sha256": "3f859d9148c86e468227e9040fa10e585ad1e3669c22bcd37bdb1419822690e6"
-    },
-    {
-      "path": "js/routes.js",
-      "sha256": "094762673b8821a57322cc69b49a819f0602a813155d237f198c302ea7206f52"
-    },
-    {
-      "path": "js/topics.js",
-      "sha256": "a7cb4da7644f01de83a7c9c50581294b6e0b2146760c362802fb47994d37e7b4"
+      "path": "index.html",
+      "sha256": "b16d5cc219f63d0cb232223a26ecacf702fee5deffd3e727515c882176baabac"
     }
   ]
 }
