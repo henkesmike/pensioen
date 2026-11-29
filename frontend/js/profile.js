@@ -1,7 +1,7 @@
 import { $ } from './dom.js';
 
-import { loadPartnerPlans } from './film-config.js?v=oost-aziatisch-20261129';
-import { avatarIds, portraits } from './portraits.js?v=oost-aziatisch-20261129';
+import { loadPartnerPlans } from './film-config.js?v=definitieve-personages-20261129';
+import { avatarIds, portraits } from './portraits.js?v=definitieve-personages-20261129';
 
 export function initProfile() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
