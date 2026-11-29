@@ -69,7 +69,12 @@ function setActor({id, x}, sprite) {
     img.setAttribute('x', left);
     img.setAttribute('width', sprite.width);
     img.setAttribute('href', sprite.image);
-    element('blink-' + id).innerHTML = sprite.eyes.map(([x, y, rx, ry]) => {
+    const blinkLayer = element('blink-' + id);
+    blinkLayer.innerHTML = sprite.eyePatches
+        ? sprite.eyePatches.map(patch =>
+            `<image href="${patch.image}" x="${left + patch.left}" y="${62 + patch.top}" width="${patch.width}" height="${patch.height}"/>`
+        ).join('')
+        : sprite.eyes.map(([x, y, rx, ry]) => {
         const cx = left + x;
         const cy = 62 + y;
         const line = rx * .76;
