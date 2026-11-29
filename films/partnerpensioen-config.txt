@@ -70,18 +70,22 @@ function setActor({id, x}, sprite) {
     img.setAttribute('width', sprite.width);
     img.setAttribute('href', sprite.image);
     const blinkLayer = element('blink-' + id);
-    blinkLayer.innerHTML = sprite.eyePatches
-        ? sprite.eyePatches.map(patch =>
-            `<image href="${patch.image}" x="${left + patch.left}" y="${62 + patch.top}" width="${patch.width}" height="${patch.height}"/>`
-        ).join('')
-        : sprite.eyes.map(([x, y, rx, ry]) => {
-        const cx = left + x;
-        const cy = 62 + y;
-        const line = rx * .76;
-        return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${sprite.tone}"/>
-                <path d="M${cx-line} ${cy} q${line} ${ry*.42} ${line*2} 0" fill="none" stroke="#51372a" stroke-width=".8"/>`;
-    }).join('');
+    const scale = sprite.scale ?? 1;
+    const offset = sprite.baselineOffset ?? 0;
+    const fit = `translate(${x} ${342 + offset}) scale(${scale}) translate(${-x} -342)`;
+    img.setAttribute('transform', fit);
+    blinkLayer.setAttribute('transform', fit);
+    blinkLayer.replaceChildren(...sprite.eyePatches.map(patch => {
+        const lid = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+        lid.setAttribute('href', patch.image);
+        lid.setAttribute('x', left + patch.left);
+        lid.setAttribute('y', 62 + patch.top);
+        lid.setAttribute('width', patch.width);
+        lid.setAttribute('height', patch.height);
+        return lid;
+    }));
     if (id === 'neutral') {
+        element('mond-neutraal').setAttribute('transform', fit);
         const { image, left: mouthLeft, top, width, height } = sprite.mouth;
         const x = left + mouthLeft;
         const y = 62 + top;

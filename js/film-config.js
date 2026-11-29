@@ -1,4 +1,4 @@
-import { avatarIds } from './portraits.js?v=oost-aziatisch-20261129';
+import { avatarIds } from './portraits.js?v=definitieve-personages-20261129';
 
 let filmDataRequest;
 let partnerTemplateRequest;
@@ -11,6 +11,10 @@ const isImage = value => typeof value === 'string' &&
 const isEyePatch = patch => isImage(patch?.image) &&
   Number.isFinite(patch.left) && Number.isFinite(patch.top) &&
   isPositive(patch.width) && isPositive(patch.height);
+
+const validSizing = sprite =>
+  (sprite.scale === undefined || isPositive(sprite.scale)) &&
+  (sprite.baselineOffset === undefined || Number.isFinite(sprite.baselineOffset));
 
 async function fetchFilmFile(path) {
   const response = await fetch(path, {cache:'no-cache', signal:AbortSignal.timeout(10000)});
@@ -30,14 +34,11 @@ function loadFilmData() {
       for (const id of avatarIds) {
         const figure = partner.figuren[id];
         const sprite = data.sprites[id];
-        if (!isImage(figure?.image) || !isPositive(figure.width) ||
-            !Array.isArray(figure.eyes) || !figure.eyes.every(eye =>
-              Array.isArray(eye) && eye.length === 4 && eye.every(Number.isFinite)) ||
-            (figure.eyePatches !== undefined && (!Array.isArray(figure.eyePatches) ||
-              figure.eyePatches.length !== 2 || !figure.eyePatches.every(isEyePatch))) ||
-            !/^#[0-9a-f]{6}$/i.test(figure.tone) || !isImage(figure.mouth?.image) ||
+        if (!isImage(figure?.image) || !isPositive(figure.width) || !validSizing(figure) ||
+            !Array.isArray(figure.eyePatches) ||
+            figure.eyePatches.length !== 2 || !figure.eyePatches.every(isEyePatch) || !isImage(figure.mouth?.image) ||
             !['left', 'top', 'width', 'height'].every(key => Number.isFinite(figure.mouth[key])) ||
-            !isImage(sprite?.image) || !isPositive(sprite.width)) {
+            !isImage(sprite?.image) || !isPositive(sprite.width) || !validSizing(sprite)) {
           throw new Error('Ongeldige personageconfiguratie');
         }
       }

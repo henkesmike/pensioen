@@ -1,6 +1,6 @@
 import { $ } from './dom.js';
 
-import { loadFilmData, loadPartnerPlans, loadPartnerTemplate, scriptJSON } from './film-config.js?v=oost-aziatisch-20261129';
+import { loadFilmData, loadPartnerPlans, loadPartnerTemplate, scriptJSON } from './film-config.js?v=definitieve-personages-20261129';
 
 export function initPlayback(getProfile) {
   const settings = $('personal-settings');
@@ -26,6 +26,10 @@ export function initPlayback(getProfile) {
       image.setAttribute('href',sprite.image);
       image.setAttribute('width',sprite.width);
       image.setAttribute('x',center-sprite.width/2);
+      const scale = sprite.scale ?? 1;
+      const offset = sprite.baselineOffset ?? 0;
+      image.setAttribute('transform',
+        `translate(${center} ${342 + offset}) scale(${scale}) translate(${-center} -342)`);
       share.setAttribute('href',sprite.image);
     }
   }
