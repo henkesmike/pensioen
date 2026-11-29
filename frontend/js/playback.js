@@ -26,6 +26,10 @@ export function initPlayback(getProfile) {
       image.setAttribute('href',sprite.image);
       image.setAttribute('width',sprite.width);
       image.setAttribute('x',center-sprite.width/2);
+      const scale = sprite.scale ?? 1;
+      const offset = sprite.baselineOffset ?? 0;
+      image.setAttribute('transform',
+        `translate(${center} ${342 + offset}) scale(${scale}) translate(${-center} -342)`);
       share.setAttribute('href',sprite.image);
     }
   }
