@@ -286,6 +286,90 @@
             "height": 11.655629139072849
           }
         ]
+      },
+      "mAsian": {
+        "image": "/assets/personages/oost-aziatische-man.webp?v=oost-aziatisch-20261129",
+        "width": 93.33333333333333,
+        "eyes": [
+          [
+            38.190104166666664,
+            35.091145833333336,
+            5.40859375,
+            3.2812499999999996
+          ],
+          [
+            53.8671875,
+            35.091145833333336,
+            5.251822916666666,
+            3.2812499999999996
+          ]
+        ],
+        "tone": "#e6a06e",
+        "mouth": {
+          "image": "data:image/webp;base64,UklGRs4EAABXRUJQVlA4WAoAAAAQAAAAZwAAMgAAQUxQSFEBAAANAQaNJClKpvvowb/lIwER/Z8A+PvMlOpgbnRJ3y8rktswDX+dA+mTBJwlaOg0su3atp4h/ojbf65JZvqlfgBaM59qABtGxARMwJe8foW/ScSoESbyrgnfmIxrAdc7yB0cOEr4CxvGB04PoFEEWMg35JCTV0dJgJbe0pAollEVRcJMQKLdn6hZ4Ls7kVSAdNt2nYXuPK98K5BaylH25JTg1AVUgYtRb1Oq0IfKOyYOed2Ne2jxvInebnsjWB+vsdj+5UmhMndUcAkojQUF8q7MHdBbMn3yP+85XL4EJI4VbxosIA4VBQcUC6ojBdWh0ebjMfX2Lx+BFc8TnKhtOw9g8Q5eHKUX2M0Dg1AlbZRbpYon3lyQWnWU4pTgvEMo3TYZhvO88k0giXZj2udOJBF+OAyJlkYRReLDcsIy7T3Ps/Sx00dqFOWgPsHdPTGt1PIWAFZQOCBWAwAAkBYAnQEqaAAzAD4pEodCo6EKlcZQHAFCWcAuzPV0QbAPwAyFAE3WMH7/zL2sEmaXketpHzdvAJBUZ7HIgh9n1a9OA5+0IuSJDpHT8ukLVEOAGke+XOfO03Fu9mIj4voJABBAqib5OZ9s7mhpop26/M9gQhRoqrZnfvQebHK44pebjflXXiK8YyIFaL1r8zCishuCRRl1tRFX7pf8XVTZe6Q+SeT9YE0yTKP2xvazIS/uBkDgZnEDF/hd8jIAAP78FJqHT/69Gcz/H9X3/9zgU73Vf3REIU3+UeZnoEjPfNlDUoJdzoy0DtQWNHg+OOuCD3IWgA3cf2Lq+Q1Mw4vH26ax1YA66dU2pOXMhQ0fCSSoA6AmugfjE6ZqfUMm3RNoQ/kFUBVbQhfLT8jRG4KEq5SleKm7vt31s6BPRmrPkMRjczA5FfsYVuo1oxuxutf+XG7O2Hy6gnEZcyGKL6jXE+bBRKI5vFAcbN8OOFDFL5oPonXE309xUJC2m60bHMpodxJaW2hhBDHGF6/0xr3ZfwdKflt/qTS1e50ym2m6so3gYdcKPx9w+E6XOR450tmJLhU73IL5SN3EiNc/rRVPNpCI9duciXeQ9kg5A7qWLZek+80NUABFQsOc+qGwy7kLEGvGYpPp74CPsNavzrHC2aJwKcfD+wC0VzVyqsT/oT2SrooLD8ubpRKzpx+TD689HOyyTDY6178IjImVWh4XGTahhhiW2j3GH6IsdOyjrA31x1WUKGQaiEvfh/zz6lmQQ17TY5FlHueWfFIbSV0d8Qzxcb0RgtuD0N8s5ybhmjyhgdTDnZvWSSr+f7qk8zqB5JmjERlH9p/X8v+WraU5a61d9TEq6GacMhxt69EOkj4L8VcVPPR59JtG26nztGchO55Eft1sUBKHpq5iQJakb7VM7fmWQKJIlj9OQW8U2i9MuTqLJjg0gQzH5FvX7e8mr96o6nFww52sYhJZb6eI6fjSsCxOOKBmWKRMAn2mPTsada4VoHFQhaykPKEpMFAwS8aMVnoQmCZIx2/Wjdqnv9jEq6eVr+NmU0jayZcCIVdZs5YrRx+sIncwwoxg2ra6/p0CiAqRPXFClPMriO73VNEj/QqSlbK4qbi/S2fewCzTDsEQ0AA=",
+          "left": 36.45833333333333,
+          "top": 43.75,
+          "width": 18.958333333333332,
+          "height": 9.296875
+        },
+        "eyePatches": [
+          {
+            "image": "data:image/webp;base64,UklGRhoEAABXRUJQVlA4WAoAAAAQAAAARAAAMQAAQUxQSEoBAAANAQWNJDV59ujg3/E/xUBE/ycAdnMaRer4pTPtGieAXySFdizJZwARAzSUW9t2bUW4/DP2zyCd24WqSQBTu781A7hhREzABHzI40f4nUScG2EiL034xORsvwGwF8guLHhOUoXxxuoCdA4sDPRMFll59KTHhhcaEsVwrCyKhJmARDNfUceAfLYrkgqQTtOM50S7rls+C6SG8pyUVYJVB1AFNo41U6rQm8pdTo/kcSb2psF1T3vZ9CQYb7drMP3LlULlolHBJqB0DSiQl3LRgJ7JpZM/3uaV8iES8BoBiUGgXLRApAEVrxAV7F1N3i6XnP7l+gWMuK7gcU0TewMM7sKD5ySP88wgVEk7RlOq0BugAalRj0lZJVg3qNJpknNo13XLpw8SzcTR965IImSGREPniCLxtqwwnN7Qe6u31DnCTfUb7O4dJ2s7wzNWUDggqgIAAPAQAJ0BKkUAMgA+KRKGQiGhCs7anAwBQllALb7CY8OwD8QMeJog6f++bh+AH6oBpD/Mr8aEm4aLkiqaNJXiBIXEiE5Z0ZbzfJ6Fn+vOsISktM/4bOAPyefn2r5vUSE5QxClFZX2QMZ5NRojaMFCqz3rlvN+3q4Btu7MNBJK0HMZi7Jvrf2Q0V/FyMiUE/IYAAD+8+08Pyro/z4S6H6OE9Y7v8C5iMer0bd+katL9v/zbpZZrqiiwn+mFv/rkvvPs5P/f8dbetw6rgGJTJxUzCO2SwUu7VhRyh7BRbuQyDphA9UKtvKO3pApRgemrAyf2F159ceO2XjfJGFJdMLpFibVQpXDf1oCaW5R5IzWQuBp90KESqbC+6eEP7DHAdoPGlMQBL2vmd+NH4UFUqf3rpahmP9+sa7kmj4D/5H53Te7GZShoo7rycj1JUPV5g541pfluMWRudRQ7t0BPf90/qLa9F5/9+PJcJgnhia5GOY9lOH+J3P/Eoanzw3gaYICHf3lKGTbQYKdSGSU785VGNQcgY0niVwr/FNGTKjl/ajzsK8AVEL90ngPWH/3yt43ru/7/8UlQ9Eu34XZxk7Ea0Vn6/VIKETkLUW7yotkbfjxVtme4RU9ijZdISpEe58OYx3zvk/xDdx2dPn/hitvj2ZDa9VWCX1hArxwK6LSJ/WGI4P1a0WM5VxkBQalGpGAPAYGndbfmqOTmt9fPc2Z9ZNJ/zWS4Ds5aFiEiv1iWhR20ScwkKAmTFMXIZklPpXgkd+NUonPGXJyJXYqQoQ8DWNv4bqc9F1KwSF8uu9wO+yXj7uZldCm82/pc9vY65EFL7t3k9GGY/3x0vaTBQN4LuJJKnDqjBBdZvTwA3p34BVNIXPPQ6ImtjI30TNOsD2L2DVymd9syslb4AA=",
+            "left": 31.901041666666664,
+            "top": 30.078125,
+            "width": 12.578125,
+            "height": 9.114583333333332
+          },
+          {
+            "image": "data:image/webp;base64,UklGRiYEAABXRUJQVlA4WAoAAAAQAAAAQgAAMQAAQUxQSD8BAAANCUVt20Cqku/4Ez4hRPR/AmjVRR6xQYeSJtHQiSTZtW09wR+yPsJY2/2iNoCK8ScKwIERMQET8CWPX+EvEnFqhIm8NFFRzomK7AXyze53i55S/PTDzBBvrH78yMHd3TVvsfLoKfHY8MwMiWI4dlEkzKwkmrmpU5TPrkgqVTpNM57TruuWzwakhvKUlFWCVe9CFdg4VVOq0A/34C6nJ48zsS/c0542PanJj9sVmO5cGVC5ZFSwEShdAQoEEpBLBvTwj755nXwISLxCQGAwgFyyYIFiHjwvKtCYe2ZdLjjd+VngHlzXw4KmCezF8pinZAAzsWF3oUpZh3grVThCNSA1lIfkvUqwFVTpNM3YKeC6pYQPEs3cdAq5K5IDZIZEMRxqigQYz2Xl0UNQaAji1S4MxaHCB+km3uCjxLnaUvEIAFZQOCDAAgAA8BEAnQEqQwAyAD4pEoZCIaELNn6ADAFCWUAsR+FDp/PfIB2NoptIcMB+wH6q+9n55l8+ns3fkBJgeNUGSmEupUcJ0tQLzDYNfzE43YCkfSXwNSrJt/VoFp3vtBZbr3CNBY99KOu17LL8KmqCpwecWuPugwPCZawuoiX/8p7zMikVE8A1keevXLdHqvnkY4xofqBnyrcXxAAA/vfqSG3i7HtbY2obXn/9jN1K8X/3U//3BxzLdNP7EyrnDcUhORwmfNPirZURfvNEBpUmkzM/agUmb++g6qMTzjEuV/ryhSsNMmnA49ozuR7LPw5yLcw11Uraes0kAlsGEzofU7wIBRYaI4YX7INQhXMvyX3jNHN143jkUB7AL9LfYikLuCJrkdf1/fq6/+Csb+GM/P/5Xf6tysPdxKzkZfxIlKAPqNwq7p1AQN3zQmjMpfPCk14yvFAX/l9GA6GREtNyu3X397M9t7z7iTHHg1MRBgmbjpgs94v2JkNuA40EbaCJEPFwpqzc7ni+QLohFcteW3LeCZd4G01YzOP6lJtArcqXW9I2q6MAuY1xTS2cty9Kvm9CCwyif+vtMc/ISneSJeVTl/UCxFtw9B+cIvuyQL+23wjsckZqj/ebFv2IGEKn7JQ2HexqWEtGUylQ2coKq2qtmwcuvdnXxEkJUPuDzIrBw136VNwhPe7nfQ/4jwKGBj3HLSCqHd8RxPmwwTXGYHsxSe5g/8vRf2AnsoGkPnFQ8sU727vQGovjZhdAMgSjzIb9d9LEoVc0cZveBcnvtMbsoOKMtdKP2yN3N+dC045oFGedg4ok6AQd6AuugOHS32t6bdEpxo2MBS94zIhQHbONDHLv6BSF7TtYvBmVA/XmmLpZ2JaTh3wC2TyoZ/rh+lYp/ruGeZxAET6609YTh4CUV4TRHrjGCaAE9XsEPuaAAAA=",
+            "left": 47.760416666666664,
+            "top": 30.078125,
+            "width": 12.213541666666666,
+            "height": 9.114583333333332
+          }
+        ]
+      },
+      "vAsian": {
+        "image": "/assets/personages/oost-aziatische-vrouw.webp?v=oost-aziatisch-20261129",
+        "width": 86.04166666666666,
+        "eyes": [
+          [
+            35.182291666666664,
+            37.43359375,
+            5.957291666666666,
+            3.7406249999999996
+          ],
+          [
+            52.5,
+            37.43359375,
+            5.64375,
+            3.7406249999999996
+          ]
+        ],
+        "tone": "#e6a06e",
+        "mouth": {
+          "image": "data:image/webp;base64,UklGRhAFAABXRUJQVlA4WAoAAAAQAAAAYwAANAAAQUxQSD4BAAANCQNp2/C1/mXvv4OI/k8AZXQxj1CgNunQSG4kyZGkI/qLzIccq/fBWwBH/hMuQIsRMQET8CGPH+E3EnHMCBN5aaKiHDQqshfIJ7ufLXqM4KsvZoZ4Y/X2lnNKV1fNW6w8eowEaHhmhkQxHFNRJMysJJq5qHPAvSuSSpVO04znoF3XLZ8NSA3lMWZllWDVq1AFNo65k1KF3lyDu5w25HEm9oV7mudNT2rydjsS05UrAypnjgo2AqUjQYFAAnLmgB7+ZzIPlg8BiUeKpwaBcuZiMRpQ8UBRgVtN3i4nnq68Ba7BdT1Q07Tuq+Uxj5E8zuSCXYUqZZ3CS6niDqgGpIbyFMkqARRU6TTN2DFY1y1r8kGimYuOQfeuSCJkhkQxnNIUibdl5dFTINDQe6u3txxTrq7qF9jde9FT4FwzwzNWUDggrAMAADAXAJ0BKmQANQA+KRCGQiGhDE2axAwBQllALcCE35n+AHYmjM8p+IH4AfLRee+mIVxRGmAegB5afsneVUUz3zEEyE2lHvYrkpICP8vey7tTnXyolz87a46Fava9KCa2rV83Ngp95+fsVWsvcEt9A3iDpfmFCB8KNSbkqgtkroiOUmlN+BGo9wDxuFuXUEogzQbytRRAQ1gE9Q6pioAjmk7hcXLpuXnc+QzJN3qnDfIQuuat4j0tsVdstngrA068eL0MAP74+TTQeYc+fhIjzBvZn7vujA6I7g5xBxkeJkfa8kD082kGXY5A3igyQZMwytnfmbfNVMHKMJiP7CrJTAFsRGhC/LvRhU1jwrgtoaH9asAlnbhkdwNIe9P9PQ3NNWLD71iWLITWFIq6WhH1BMRo3VwFMGjoDDH/mpNQ7uR55h4l6LmzuPpSjNh63jVw+IZTAnoBzCJDWvq9GmHu8uP0TU8pJOTNfUjAIXQv8F3MMDxpnLk2f95PcOC//0pLVlWHLud1FE1GEhfP4vZ8YTVXz1qeazIpeYaB6Or/OnrqtqsDi++1bAE5N5876S4mfT5xqVB443JoHtER4lvtXhP37/lxzNDjwKI1TXMDolfubUTqd20AzKeHs3w7EKKXtVHbPAPEWU5/kGSpIHJbamSwWUkIWv0L9qPLHjkbGCZzLA8p3o0dJ9m9zDRoDQ/wVf6drtgU2dzucj6aW4SupK8KZ+ILYn6mbkXwy29DyhJCxGEOan/mVK/BnL/wh3tHZdx/uMHA2yowj/oFb8G/ZbqeW3cXyX7XnEWc1sqPJdN8AALxLtZkUpkzw9psVF3+Bu/llsDF3boW16m5vsvHhRYySqaKuG9oC+Txxn8V5MZFceH6ANr6v3q1ZLvObpEgvzjFlfiqwQGgPAKT338LvelHBiLr8YovxI+vdMkAfDDWMV46YjT0/DT9526C13bK41IoXz/4u4PrGDF1oabP1hi+90vwCwCGL3LRnU73j78avs5P7dD3ouT5XU/pZEVPPohjMxi6UlZG5/a4fM//xP86PngwwCfNc35KPjFLsEuDF9/o7z/qpOMmDEU86gtBerGXfTLOhbtEWYSCHw6jHdaVmZ7tZg0VPdIMFn0weYZYq6CeasNRcefPXNt1NCIdaU9ZMYaFOX7Hqcwsk3exfr/kZP9qG839y6crP1MH7/4N/p+8J6D/emZdeMMBAIVn/m2l6cEXZfbQH+GWnu+llZ2lhr/5VJehOzyeAAA=",
+          "left": 34.81770833333333,
+          "top": 46.30208333333333,
+          "width": 18.229166666666664,
+          "height": 9.661458333333332
+        },
+        "eyePatches": [
+          {
+            "image": "data:image/webp;base64,UklGRmgFAABXRUJQVlA4WAoAAAAQAAAASwAAOAAAQUxQSEUBAAANCQVt2zDaEv6odxlE9H8CqFMn8awVNsJEQzmxbde282Xyz9hfI9hHXcE4AQxWfzECOAmoHzEBE/Ajrz/BP0jE8REm8tFERblgVGQfkJ/t/mLR44Lf/WZmiC9WHx85X7q7a75i5dXjEqDhnRkSxXC8okiYWUk0c1PnwbMrkkqVTtOM59Gu65bvBqSG8rhZWSVY9S5UgY3jd1Kq0Id7cJerhrzOxH5wr/K+6U1NPm6XYrpzZUDl2lHBRqB0KSgQSECuHdDLf7nnv0C+RAJeKt4aBMq1CxZoQMULRbVoNfm4XHm622eBe3BdL9Q0/eqxD8trHtcLzMQ+/9tdqFLWaaZUoc9DNSA1lKcVqwTrLlTpNM3Ycazrlm9fJJq56Th4dkUSITMkiuF0USS+lpVXT3vb0Herj48cr3d39Q/Y3WfR02DumeEdAFZQOCD8AwAAUBcAnQEqTAA5AD4pEodCoaEKzSZ2DAFCWMAx2OhjffJcs9xdKce9sAPaZ+MP7Hv2fMB+rXrVejnz5upN3mf9vvSARTL/SW9FpT9mPRj/3IvS+w5NpHxPffnieUfij+WvNLe2qfc/YJBj9mmbWqqcPV3TkcU9Pvuadjt6a5dMPR94u5KqyJYBSPwzPdneksISV8JzGNXpjwcat+gDj7YqlUlHzgpVGi9j1SgPifu88NntdaCRByWZHALu1Quu748ld4wAAP7/GvXuV76OjmUwarBbTK7gwfu218HsS5ekas4uIWtefWx3vXj/QYLSTtDj1T1zSx18CGMsl66ceiCTBBpEMPInhPLoE01INygG/oNj/mhS820n+UV2aa/+dz4/Eds759mZXGs1d1WTbCllSdyfomQWRXazTSOBN2w/PWFwuOOW8M8J4qG3PmP0mMzSbwP6x1chxsAaSkqA6K95ul6FOmZAUY0ImnPejea26KhDl4T6YKfUDQUj05g+o2fQvyXlctzUO/pt1yNVYkKz+YiLvheksp1CpoB6t74M3HeCAurvPoqQNdf2N8V6vmtsKbNqw8T3SJn96N1YnB1vXKMSfobb4jQgKhPfnnKDtntgrP+SaLi+82YTQt+7JHjlGDbnMTwavQxUalZ2XcsXGNUalYPDUnWBNJvswVrcFEoaK9MzAQKX0AlVlmPvZyPCwBNBFSvL0H4fbN9VwivTjqtDhZOn2/iJBnoKIw25NlQdLUD3hH2E74VOH19/SSG2L+inP/HUpC3zricfDfccbx+jJCcv+lufj6a7QiRunmWUAhRrFauIvob+sty5TA+eccSDPZftYNu9TxYtvBtBsxyFi8a7fRSMUn92/scyqhqnNUljjoAx84oMw09UtmDehFOcJunsLhLQlJgCGS9FlaPHv8oefyO3MI70wrn9e2Wg0UUHzjGujoEtI7y+3Rwzctf95i35XZCfPcxNcwUmX4+iKc/InXgNwJskihI7Fw+7l/LwNkOG87NrW5MeoEwWOtux4m14xs9uEUtMG/G5LQPlZwRAgju3LipRsY99Dnp2ieOL6pC9hbiLeRCEHsI+S21RoH+BBwiE/cV3sSeXE5lxdRJ2L3dE47/+owdi8PDzF2smctXCVIFuWDUDF5MUzTQySk2gqrCfYuIjG8pP++c1HLVkdVvq50B1iCsp+fA+xWVyISlOD08vcXEK26eTfxAzIqEDMav6ao+cNUY4832+Hw34vUmQh2Xvat5Ntf/OGeG6Q0xgsMYvR/jp2yz2VpMgZl6bj8bTEwoSHYtZ6kREAhK8YJSm9AvI9GBLXAVxdm1UGeOG64qc+hCUpmQLYUBO1E/CfsjktkAA",
+            "left": 28.255208333333332,
+            "top": 31.71875,
+            "width": 13.854166666666666,
+            "height": 10.390625
+          },
+          {
+            "image": "data:image/webp;base64,UklGRrYEAABXRUJQVlA4WAoAAAAQAAAARwAAOAAAQUxQSD0BAAANCQVt2zCqEv6odxlE9H8CqGOj+dQCdkFDuZEkSZI0M7v8c3zXsUDkewFNAhT+dygBSUbEBEzAj7z+hH+RiKMjTOSjiYpyWP6JyD4gv+z+ZtGjgj/QDPHF6uMjh9c0NV+x8upRWVPDOzMkiuFso1vCzEqimZs6StgSSaVKp2nGw3oQt3w3IDWUR6WsEqx6F6rAxtGaUoU+3IO7XDJ5nYn94F7ibdObmnzcLsN058qAynWjgo1A6TJQIJCAXDegl/+jzovlSyTgZQISg0C5boFIAypeJCrYp5p8XK463bn+Du7Bdb1I08Q+n5bXPCp5nXd2F6qUdZCmVKHPQzUgNZQHpawSrLtQpdM0YwfZruuWb18kmrnpKHl2RRIhMySK4eRFkfhaVl49KF4b+m718ZGzu7ur/8DuPosepS3DOwBWUDggUgMAADAWAJ0BKkgAOQA+KRKHQqGhCgWaZgwBQljALsz9w4vwHyAcrlfFum9/AP7X6gP0v/XL3/+kA/5Oln+xt+3f7AezHSD5N0yHOP6/Xj0Qv9zwHIqfE5Rhl91VmwpDbB4Ua1aP4fsCWLIJkngiaqMQDhS+2R6QcxHkhGFxIULvdCzsy7pxQAW7n7/FxxkKNXwSxMc/zaW9av28OrnNhNmxTeGyuGU4tGd+urVGrDjBHrQjlEIlaNxXKwEGgAD+/BVJ+XApPut26wV//bs+oDlp+U3/92T90fpU+ZyFSNfrXeAFk5TQnwBR7klXR3LPIcV9LCefgoZyCVZ/6MSfhjlLtTLkG2iR7xl5EExz2gVjjwEqTciBDZvWcVA/gUFX+1tYQxicJUCX7xSz9pfCOGrUnlYPZAQ8MebrZLKlL1UrgKwONF/rtOTVvFSauMZ1z94/+JjB3/vwmQSq+M5/nvAmS1yCgCIiW4XWdyjqcNZf4/W75+B5dV8SvytV77Rdb21a0M5rAAhw/pbhO+ipfF5/2OzGR4aMtvZC07zp/Zef8ycat0EhTzvE6oO17pIqeGakP4DZLprZ6ZBRkmIzXYT/h6XkPkj/4BN9JYQY1+P/wf1Tyf6j5r562T6lH+e/vaBZPiJKdh9ghoV/BGmRmAr/lCAA3LdGWLyGK1/8T01le2IO3mibSgIlV9P8+ngqyt0iEV+j/SV24FDh5KjwGynRYIuuGy0y+f0appkHLyv2+7eFakZUGODyYAHQ3NByT/Lu0s86a8Bdx4K3ulqUf9O/VW8DsHVvVqBystu4ckNKNSFxnxdsI0uQuS1LZJ8CEcWhB6BP7LJ7beJxZRDRj+ZCexJAGFdt6/p0Ij2o1eiHHu0JARgb5xj13hb/mVb1OLNIFUyOqTe4+eYzwxl4zpDEETeKyrWsH/pCaOQXSts8LMWRLclTYAkT/pC5HeqPDJ65+65v57K2o1FyJ/ejfyyPigWBC/QwLO60z7+AO0F4XRVhSedaJko4SadZ7VK9Tp0Zsl8SNSwjICLPJ/GDaAg2D70VGkaMb6NvKeD/l1bWIAVzmV36NeAKUBIvq49Sa4P+ObuJk5UF81hYTB5IhDPEgSeHeA9F8rG/skXePrUVvkNBsAA=",
+            "left": 45.9375,
+            "top": 31.71875,
+            "width": 13.125,
+            "height": 10.390625
+          }
+        ]
       }
     },
     "titleFade": 0.5
@@ -322,6 +406,14 @@
     "vHijab": {
       "image": "/assets/personages/moslim-vrouw-hijab.webp?v=personages-20261129",
       "width": 73.11258278145696
+    },
+    "mAsian": {
+      "image": "/assets/personages/oost-aziatische-man.webp?v=oost-aziatisch-20261129",
+      "width": 93.33333333333333
+    },
+    "vAsian": {
+      "image": "/assets/personages/oost-aziatische-vrouw.webp?v=oost-aziatisch-20261129",
+      "width": 86.04166666666666
     }
   }
 }
