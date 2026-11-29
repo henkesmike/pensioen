@@ -1,9 +1,33 @@
 {
-  "commit": "31ca67687501b0bdbd4e7a77b3634132d19d5cf7",
+  "commit": "9ad2fb49109c4db44680cf967721057a1d869017",
   "files": [
     {
-      "path": "personageproef-nieuwe-man.html",
-      "sha256": "498c4b0a5be48c25cf601319c906846afce3d43dc22110f7012b0eab3c06e1bf"
+      "path": "js/film-config.js",
+      "sha256": "3adb2f444ed7b4eab3a1caaecbbe645ce147aad93c40731003644a3002e52b46"
+    },
+    {
+      "path": "config/films.json",
+      "sha256": "f832beb2f77269578176530fcb9f24c8a76303f84f630e3888e47cf7f2cdb435"
+    },
+    {
+      "path": "films/partnerpensioen-config.txt",
+      "sha256": "e3c761767b9a77c725098f586b06d36626edf6cec5b7e47c3d50a72e97c78acf"
+    },
+    {
+      "path": "assets/personages/moslim-man.webp",
+      "sha256": "68c34afb2bcf0db92137a304b1923358ddbfe4f4d89e6cc25fb6fa9d053a63ee"
+    },
+    {
+      "path": "assets/personages/moslim-man-portret.webp",
+      "sha256": "0766b0ccd350b1f2f2283b75f5c93c8fff974a531d08331f51f03b0c6951eb8c"
+    },
+    {
+      "path": "assets/personages/moslim-vrouw-hijab.webp",
+      "sha256": "f8febfb4470144331bcada6f2d4968041d32d5194f740efc94c29e31fac0a451"
+    },
+    {
+      "path": "assets/personages/moslim-vrouw-hijab-portret.webp",
+      "sha256": "0ee7b9d19baa35ad23c558e3255eced30bade61fdbc8d5bc92680cc2c485a472"
     }
   ]
 }
