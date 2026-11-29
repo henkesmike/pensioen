@@ -9,7 +9,7 @@ const calls = [];
 let invalidTimeline = false;
 const elements = new Map();
 const player = {removeAttribute(name) { delete this[name]; }};
-const profile = {self: 'mAsian', partner: 'vHijab', plan: 'A'};
+const profile = {self: 'mMuslim', partner: 'vHijab', plan: 'A'};
 globalThis.document = {
   getElementById(id) {
     if (id === 'personal-player') return player;
@@ -50,7 +50,7 @@ async function test() {
 
   invalidTimeline = false;
   await open('/partnerpensioen-demo.html');
-  assert.match(player.srcdoc, /"self":"mAsian","partner":"vHijab","plan":"A"/);
+  assert.match(player.srcdoc, /"self":"mMuslim","partner":"vHijab","plan":"A"/);
   assert.ok(player.srcdoc.includes('/assets/personages/moslim-vrouw-hijab.webp'));
   assert.doesNotMatch(player.srcdoc, /__PENSIOEN_(CONFIG|PROFILE)__/);
   const [, script] = player.srcdoc.match(/<script type="module">([\s\S]*?)<\/script>/);

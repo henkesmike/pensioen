@@ -71,7 +71,7 @@ class SiteRoutes(unittest.TestCase):
                           if item["image"].startswith("/")}
                 assets.update("/assets/personages/" + file.name for file in
                               (ROOT / "frontend/assets/personages").glob("*-portret.webp"))
-                self.assertEqual(len(assets), 14)
+                self.assertEqual(len(assets), 10)
                 for path in assets:
                     with urlopen(url + path, timeout=5) as response:
                         self.assertEqual(response.headers.get_content_type(), "image/webp")
