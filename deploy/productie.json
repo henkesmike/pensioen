@@ -1,4 +1,9 @@
 {
-  "commit": "b5b4fdd3650af3a975a2ce0547168be2c178ea3a",
-  "files": [{"path": "js/management.js", "sha256": "37004319577372bac334810194554a442f7e46552574b91661acabe6b62be3eb"}]
+  "commit": "d2cb5f71d08a5b911fd174b3dc476f4631128766",
+  "files": [
+    {
+      "path": "personageproef-v3-va.html",
+      "sha256": "9ae4093f8be4781050953190f9a504289a134c85e69368328746d0473a23ad23"
+    }
+  ]
 }
