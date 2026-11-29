@@ -1,49 +1,9 @@
 {
-  "commit": "b606538da6c45d2d9694ff02f1b6d2ed66c9ddb0",
+  "commit": "7532cbd110b24a08a440665d383274d7a1942529",
   "files": [
     {
-      "path": "assets/personages/oost-aziatische-man.webp",
-      "sha256": "4dca618ef5f24d59836260bdc8265d14704ad9c2baa42e2760b559cbed333f86"
-    },
-    {
-      "path": "assets/personages/oost-aziatische-man-portret.webp",
-      "sha256": "a2bd160e136154211ecb384a27f89cd03840ae216dd6473058ca321017aa72b6"
-    },
-    {
-      "path": "assets/personages/oost-aziatische-vrouw.webp",
-      "sha256": "2b4e04ce1306f0b72b584a77f30efbdb4e75f924ffecf0477074a65842aa4f4a"
-    },
-    {
-      "path": "assets/personages/oost-aziatische-vrouw-portret.webp",
-      "sha256": "e2245e7b13cf8076faa626911ee1d6d7fc81ffc45b1c1255a105dbd888c566ec"
-    },
-    {
-      "path": "config/films.json",
-      "sha256": "a6e4ccf8c1e3dfdf5b3f100c9aad1cf2c944f00e9405806559d284ac0f47a58d"
-    },
-    {
-      "path": "js/portraits.js",
-      "sha256": "e7c18b37eee8b1cd7d8da66fc6804c02c591d7e51b813425a09466a5f8fea1f1"
-    },
-    {
-      "path": "js/film-config.js",
-      "sha256": "cefca597a6e451c7a7d53a9261009be89df926af0686f2059239803bcef54c8d"
-    },
-    {
-      "path": "js/profile.js",
-      "sha256": "439b25df6ec391d2475b837e419accdf2d6a34602df99140bfb497634854bbea"
-    },
-    {
-      "path": "js/playback.js",
-      "sha256": "018a817306857fab808c1235f9246053971e69976523adf0fd4ba67ff9482ea3"
-    },
-    {
-      "path": "js/home.js",
-      "sha256": "0f3d166520db589b36e1008f8d0fa63a7ce1db144464a5a3ae12b0b1542546bc"
-    },
-    {
-      "path": "index.html",
-      "sha256": "bd8abc59d57f056e51ad83ff1417b471029dcb34ee99eb1da03fc585cd3a32dd"
+      "path": "personages-naast-elkaar.html",
+      "sha256": "c4528702256bbfa44973642d8064473f780208616be5d1c049fe03c89ef87cf3"
     }
   ]
 }
