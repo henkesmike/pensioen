@@ -1,9 +1,29 @@
 {
-  "commit": "d2cb5f71d08a5b911fd174b3dc476f4631128766",
+  "commit": "f9b45c17661caa7d2a79a266e6341bce5bd973a0",
   "files": [
     {
-      "path": "personageproef-v3-va.html",
-      "sha256": "9ae4093f8be4781050953190f9a504289a134c85e69368328746d0473a23ad23"
+      "path": "js/portraits.js",
+      "sha256": "43d659dc9cf50b1c3a2e35c622dfc520789d440cc8f52536c12b70e5412e062a"
+    },
+    {
+      "path": "config/films.json",
+      "sha256": "267f234ecedd83b4c91c7463d452dba6867f239f1a1855c41efc75e9f4a1b9e1"
+    },
+    {
+      "path": "assets/personages/aziatische-man.webp",
+      "sha256": null
+    },
+    {
+      "path": "assets/personages/aziatische-man-portret.webp",
+      "sha256": null
+    },
+    {
+      "path": "assets/personages/aziatische-vrouw.webp",
+      "sha256": null
+    },
+    {
+      "path": "assets/personages/aziatische-vrouw-portret.webp",
+      "sha256": null
     }
   ]
 }
