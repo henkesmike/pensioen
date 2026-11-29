@@ -1,33 +1,33 @@
 {
-  "commit": "9ad2fb49109c4db44680cf967721057a1d869017",
+  "commit": "489664ea324287eb03f821401e78a3d3d776dfd8",
   "files": [
     {
+      "path": "js/portraits.js",
+      "sha256": "0ac53a9a9a9fd023fda59e5f53ed3d2fb6f7f4b61191d7f8d1c51f034c530366"
+    },
+    {
       "path": "js/film-config.js",
-      "sha256": "3adb2f444ed7b4eab3a1caaecbbe645ce147aad93c40731003644a3002e52b46"
+      "sha256": "b1bb2997f29eed8394a5ec49fbfcac4d1771784675c119a0ad5449890dba55fc"
+    },
+    {
+      "path": "js/profile.js",
+      "sha256": "7245da785091ab015642bac5c4403e6c3fb8cd3b5e8fd4f3726e9c159c16283c"
+    },
+    {
+      "path": "js/playback.js",
+      "sha256": "f812256f87e5a461e3de931a6a1304aa840bd0174823eee17fc82b002093e96a"
+    },
+    {
+      "path": "js/home.js",
+      "sha256": "3377bb0fcd95e9a56490cb412beff9d2de649866e6b694ff1365a90114b78c5a"
     },
     {
       "path": "config/films.json",
-      "sha256": "f832beb2f77269578176530fcb9f24c8a76303f84f630e3888e47cf7f2cdb435"
+      "sha256": "925dc8dda840f75d1e2949a8cebe50c81617a14225cd97919ab257657c8e7a0b"
     },
     {
-      "path": "films/partnerpensioen-config.txt",
-      "sha256": "e3c761767b9a77c725098f586b06d36626edf6cec5b7e47c3d50a72e97c78acf"
-    },
-    {
-      "path": "assets/personages/moslim-man.webp",
-      "sha256": "68c34afb2bcf0db92137a304b1923358ddbfe4f4d89e6cc25fb6fa9d053a63ee"
-    },
-    {
-      "path": "assets/personages/moslim-man-portret.webp",
-      "sha256": "0766b0ccd350b1f2f2283b75f5c93c8fff974a531d08331f51f03b0c6951eb8c"
-    },
-    {
-      "path": "assets/personages/moslim-vrouw-hijab.webp",
-      "sha256": "f8febfb4470144331bcada6f2d4968041d32d5194f740efc94c29e31fac0a451"
-    },
-    {
-      "path": "assets/personages/moslim-vrouw-hijab-portret.webp",
-      "sha256": "0ee7b9d19baa35ad23c558e3255eced30bade61fdbc8d5bc92680cc2c485a472"
+      "path": "index.html",
+      "sha256": "c533d4b109394472c6ed9ac400493ba1800cd5c632fc869ae87c4dc972b6613b"
     }
   ]
 }
