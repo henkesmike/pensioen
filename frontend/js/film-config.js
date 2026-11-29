@@ -35,11 +35,8 @@ function loadFilmData() {
         const figure = partner.figuren[id];
         const sprite = data.sprites[id];
         if (!isImage(figure?.image) || !isPositive(figure.width) || !validSizing(figure) ||
-            !Array.isArray(figure.eyes) || !figure.eyes.every(eye =>
-              Array.isArray(eye) && eye.length === 4 && eye.every(Number.isFinite)) ||
-            (figure.eyePatches !== undefined && (!Array.isArray(figure.eyePatches) ||
-              figure.eyePatches.length !== 2 || !figure.eyePatches.every(isEyePatch))) ||
-            !/^#[0-9a-f]{6}$/i.test(figure.tone) || !isImage(figure.mouth?.image) ||
+            !Array.isArray(figure.eyePatches) ||
+            figure.eyePatches.length !== 2 || !figure.eyePatches.every(isEyePatch) || !isImage(figure.mouth?.image) ||
             !['left', 'top', 'width', 'height'].every(key => Number.isFinite(figure.mouth[key])) ||
             !isImage(sprite?.image) || !isPositive(sprite.width) || !validSizing(sprite)) {
           throw new Error('Ongeldige personageconfiguratie');
