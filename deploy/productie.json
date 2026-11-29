@@ -1,33 +1,9 @@
 {
-  "commit": "2ca82513434c1e4444f9e05f6e94d03539012ec5",
+  "commit": "31ca67687501b0bdbd4e7a77b3634132d19d5cf7",
   "files": [
     {
-      "path": "js/portraits.js",
-      "sha256": "43d659dc9cf50b1c3a2e35c622dfc520789d440cc8f52536c12b70e5412e062a"
-    },
-    {
-      "path": "config/films.json",
-      "sha256": "267f234ecedd83b4c91c7463d452dba6867f239f1a1855c41efc75e9f4a1b9e1"
-    },
-    {
-      "path": "assets/personages/aziatische-man.webp",
-      "sha256": null
-    },
-    {
-      "path": "assets/personages/aziatische-man-portret.webp",
-      "sha256": null
-    },
-    {
-      "path": "assets/personages/aziatische-vrouw.webp",
-      "sha256": null
-    },
-    {
-      "path": "assets/personages/aziatische-vrouw-portret.webp",
-      "sha256": null
-    },
-    {
-      "path": "personageproef-vrouw-hoofddoek.html",
-      "sha256": "a9974205b7a3826b7e5525111362b05f63fce98b770a51838b2167ac260e93c5"
+      "path": "personageproef-nieuwe-man.html",
+      "sha256": "498c4b0a5be48c25cf601319c906846afce3d43dc22110f7012b0eab3c06e1bf"
     }
   ]
 }
