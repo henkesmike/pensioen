@@ -8,6 +8,10 @@ const isImage = value => typeof value === 'string' &&
   (/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(value) ||
    /^\/assets\/personages\/[\w-]+\.webp$/.test(value));
 
+const isEyePatch = patch => isImage(patch?.image) &&
+  Number.isFinite(patch.left) && Number.isFinite(patch.top) &&
+  isPositive(patch.width) && isPositive(patch.height);
+
 async function fetchFilmFile(path) {
   const response = await fetch(path, {signal:AbortSignal.timeout(10000)});
   if (!response.ok) throw new Error('Filmgegevens niet beschikbaar');
@@ -29,6 +33,8 @@ function loadFilmData() {
         if (!isImage(figure?.image) || !isPositive(figure.width) ||
             !Array.isArray(figure.eyes) || !figure.eyes.every(eye =>
               Array.isArray(eye) && eye.length === 4 && eye.every(Number.isFinite)) ||
+            (figure.eyePatches !== undefined && (!Array.isArray(figure.eyePatches) ||
+              figure.eyePatches.length !== 2 || !figure.eyePatches.every(isEyePatch))) ||
             !/^#[0-9a-f]{6}$/i.test(figure.tone) || !isImage(figure.mouth?.image) ||
             !['left', 'top', 'width', 'height'].every(key => Number.isFinite(figure.mouth[key])) ||
             !isImage(sprite?.image) || !isPositive(sprite.width)) {
