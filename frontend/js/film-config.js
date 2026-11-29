@@ -1,4 +1,4 @@
-import { avatarIds } from './portraits.js?v=personages-20261129';
+import { avatarIds } from './portraits.js?v=oost-aziatisch-20261129';
 
 let filmDataRequest;
 let partnerTemplateRequest;

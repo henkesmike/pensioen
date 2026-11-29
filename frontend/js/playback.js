@@ -1,6 +1,6 @@
 import { $ } from './dom.js';
 
-import { loadFilmData, loadPartnerPlans, loadPartnerTemplate, scriptJSON } from './film-config.js?v=personages-20261129';
+import { loadFilmData, loadPartnerPlans, loadPartnerTemplate, scriptJSON } from './film-config.js?v=oost-aziatisch-20261129';
 
 export function initPlayback(getProfile) {
   const settings = $('personal-settings');
