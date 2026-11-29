@@ -1,7 +1,7 @@
 import { $ } from './dom.js';
 
-import { loadPartnerPlans } from './film-config.js?v=definitieve-personages-20261129';
-import { avatarIds, portraits } from './portraits.js?v=definitieve-personages-20261129';
+import { loadPartnerPlans } from './film-config.js?v=beheer-regelingen-20261129';
+import { avatarIds, portraits } from './portraits.js?v=beheer-regelingen-20261129';
 
 export function initProfile() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -10,7 +10,7 @@ export function initProfile() {
   const plan = $('plan');
   loadPartnerPlans().then(plans => {
     const selected = plan.value;
-    plan.replaceChildren(plan.options[0], ...Object.keys(plans).map(code => new Option('Regeling ' + code, code)));
+    plan.replaceChildren(plan.options[0], ...Object.entries(plans).map(([code, rule]) => new Option(rule.naam || 'Regeling ' + code, code)));
     if (Object.hasOwn(plans, selected)) plan.value = selected;
   }).catch(() => {
     // Keep the existing choices available for the standard film.
