@@ -1,5 +1,5 @@
 {
-  "commit": "f9b45c17661caa7d2a79a266e6341bce5bd973a0",
+  "commit": "2ca82513434c1e4444f9e05f6e94d03539012ec5",
   "files": [
     {
       "path": "js/portraits.js",
@@ -24,6 +24,10 @@
     {
       "path": "assets/personages/aziatische-vrouw-portret.webp",
       "sha256": null
+    },
+    {
+      "path": "personageproef-vrouw-hoofddoek.html",
+      "sha256": "a9974205b7a3826b7e5525111362b05f63fce98b770a51838b2167ac260e93c5"
     }
   ]
 }
