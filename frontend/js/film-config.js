@@ -1,4 +1,4 @@
-import { avatarIds } from './portraits.js?v=definitieve-personages-20261129';
+import { avatarIds } from './portraits.js?v=beheer-regelingen-20261129';
 
 let filmDataRequest;
 let partnerTemplateRequest;
@@ -57,7 +57,8 @@ const animationTracks = new Set(['fund', 'neutral', 'happy', 'participant', 'per
 
 function validPlayback(playback) {
   if (typeof playback?.audio !== 'string' ||
-      !/^\/assets\/partnerpensioen\/[a-z0-9-]+\.mp3$/.test(playback.audio) ||
+      !(/^\/assets\/partnerpensioen\/[a-z0-9-]+\.mp3$/.test(playback.audio) ||
+        /^data:audio\/mpeg;base64,[A-Za-z0-9+/]+=*$/.test(playback.audio)) ||
       !Array.isArray(playback.timeline) || !playback.timeline.length) return false;
   return playback.timeline.every((cue, index, timeline) =>
     typeof cue?.text === 'string' && cue.text.trim() && isTime(cue.start) &&
@@ -71,11 +72,11 @@ function validPlayback(playback) {
 
 function loadPartnerPlans() {
   if (!partnerPlansRequest) {
-    partnerPlansRequest = fetchFilmFile('/config/partnerpensioen.json')
+    const staticPlans = fetchFilmFile('/config/partnerpensioen.json')
       .then(response => response.json()).then(data => {
         const plans = data?.regelingen;
         if (data?.schema_version !== 1 || !plans || Array.isArray(plans) ||
-            typeof plans !== 'object' || !Object.keys(plans).length ||
+            typeof plans !== 'object' ||
             !Object.entries(plans).every(([code, plan]) =>
               /^[A-Z][A-Z0-9]*$/.test(code) && Number.isInteger(plan?.percentage) &&
               plan.percentage >= 1 && plan.percentage <= 100 && Number.isInteger(plan.maanden) &&
@@ -84,12 +85,38 @@ function loadPartnerPlans() {
           throw new Error('Ongeldige Partnerpensioen-configuratie');
         }
         return plans;
-      }).catch(error => {
-        partnerPlansRequest = undefined;
-        throw error;
       });
+    const catalogue = fetchFilmFile('/api/regelingen').then(response => response.json())
+      .then(data => Array.isArray(data?.regelingen) ? data.regelingen : null).catch(() => null);
+    partnerPlansRequest = Promise.all([staticPlans, catalogue]).then(([plans, rules]) => {
+      if (rules === null) return plans;
+      const missingVoice = {
+        audio: '/assets/partnerpensioen/iks.mp3',
+        timeline: [{
+          text: 'X', start: 0, end: .79,
+          changes: Object.fromEntries([...animationTracks].map(key => [key, {to: 0, duration: 0}]))
+        }]
+      };
+      return Object.fromEntries(rules.map(rule => {
+        const {code, naam, percentage, maanden, voiceOver} = rule;
+        return [code, Object.hasOwn(plans, code)
+          ? {...plans[code], naam}
+          : {...missingVoice, naam, percentage, maanden, voiceOver, uitdienst: missingVoice}];
+      }));
+    }).catch(error => {
+      partnerPlansRequest = undefined;
+      throw error;
+    });
   }
   return partnerPlansRequest;
+}
+
+async function loadGeneratedVoice(code, plan) {
+  if (!plan.voiceOver) return plan;
+  const response = await fetchFilmFile('/api/regelingen?voice=' + encodeURIComponent(code));
+  const voice = await response.json();
+  if (!validPlayback(voice)) throw new Error('Ongeldige voice-over.');
+  return {...plan, audio: voice.audio, timeline: voice.timeline};
 }
 
 function loadPartnerTemplate() {
@@ -113,4 +140,4 @@ function scriptJSON(value) {
 }
 
 
-export { loadFilmData, loadPartnerPlans, loadPartnerTemplate, scriptJSON };
+export { loadGeneratedVoice, loadFilmData, loadPartnerPlans, loadPartnerTemplate, scriptJSON };

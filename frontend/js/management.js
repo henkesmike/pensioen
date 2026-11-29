@@ -30,52 +30,100 @@ export function initManagement() {
       loginButton.disabled = false;
     }
   });
-  const managementForm=$('regulation-form');
-  if(managementForm){
-   const save=$('save-regulation'), cancel=$('cancel-regulation'), managementStatus=$('management-status');
-   cancel.addEventListener('click',()=>location.replace('/'));
-   managementForm.addEventListener('submit',async event=>{
-    event.preventDefault();
-    if(!managementForm.reportValidity())return;
-    save.disabled=true;cancel.disabled=true;
-    managementStatus.style.color='#46574d';
-    managementStatus.textContent='Regeling wordt opgeslagen en de voice-over wordt direct gegenereerd…';
-    try{
-     const values=Object.fromEntries(new FormData(managementForm));
-     const response=await fetch('/api/regelingen',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({months:Number(values.months),percentage:Number(values.percentage)})});
-     const job=await response.json();
-     if(!response.ok)throw new Error(job.error||'De aanvraag kon niet worden gestart.');
-     const deadline=Date.now()+10*60*1000;
-     while(Date.now()<deadline){
-      await new Promise(resolve=>setTimeout(resolve,2000));
-      const check=await fetch('/api/regelingen/jobs/'+encodeURIComponent(job.id),{cache:'no-store'});
-      const state=await check.json();
-      if(!check.ok)throw new Error(state.error||'De voortgang kon niet worden opgehaald.');
-      if(state.state==='failed')throw new Error(state.error||'De voice-over kon niet worden gemaakt.');
-      if(state.state==='preview-ready'){
-       sessionStorage.setItem('regelingbeheer-resultaat',JSON.stringify({code:state.code,preview_url:state.preview_url}));
-       location.replace('/');
-       return;
-      }
-     }
-     throw new Error('De aanvraag duurt langer dan verwacht. Vernieuw de pagina en probeer het later opnieuw.');
-    }catch(error){
-     managementStatus.style.color='#8a381d';
-     managementStatus.textContent=error.message||'Er ging iets mis. Probeer het later opnieuw.';
-     save.disabled=false;cancel.disabled=false;
+  if (!document.documentElement.classList.contains('management-mode')) return;
+  const form = $('regulation-form');
+  const list = $('regulation-list');
+  const status = $('management-status');
+
+  async function request(query = '', payload) {
+    const response = await fetch('/api/regelingen' + query, payload === undefined ? undefined : {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'De aanvraag is niet gelukt.');
+    return result;
+  }
+
+  async function run(button, pending, success, action) {
+    button.disabled = true;
+    status.textContent = pending;
+    try {
+      await action();
+      status.textContent = success;
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      button.disabled = false;
     }
-   });
   }
-  const savedResult=sessionStorage.getItem('regelingbeheer-resultaat');
-  if(savedResult){
-    sessionStorage.removeItem('regelingbeheer-resultaat');
-    try{
-      const result=JSON.parse(savedResult), notice=document.createElement('p'), link=document.createElement('a');
-      notice.className='management-status';
-      notice.append(document.createTextNode('Regeling '+result.code+' is opgeslagen. Script en voice-over zijn gegenereerd. '));
-      link.href=result.preview_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Bekijk de conceptvideo';
-      notice.append(link,document.createTextNode(' Live zetten gebeurt pas na controle en akkoord.'));
-      $('regulation-result').append(notice);
-    }catch{}
+
+  async function checkVoice(id) {
+    const deadline = Date.now() + 10 * 60 * 1000;
+    while (Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      const response = await fetch('/api/regelingen/jobs/' + encodeURIComponent(id), {cache: 'no-store'});
+      const job = await response.json();
+      if (!response.ok || job.state === 'failed') throw new Error(job.error || 'Voice-over maken is mislukt.');
+      if (job.state === 'preview-ready') return;
+    }
+    throw new Error('De voice-over wordt nog verwerkt. Open het beheer opnieuw om de status te zien.');
   }
+
+  function button(text) {
+    const element = document.createElement('button');
+    element.type = 'button';
+    element.textContent = text;
+    return element;
+  }
+
+  async function refresh() {
+    const {regelingen} = await request();
+    list.replaceChildren(...regelingen.map(rule => {
+      const row = document.createElement('div');
+      row.className = 'regulation-entry';
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = rule.naam;
+      input.maxLength = 80;
+      input.setAttribute('aria-label', 'Naam van regeling ' + rule.code);
+      const details = document.createElement('span');
+      details.textContent = `${rule.code} · ${rule.percentage}% · ${rule.maanden} mnd`;
+      const save = button('Naam opslaan');
+      const voice = button(rule.voiceOver ? 'Voice-over klaar' : 'Voice-over maken');
+      const remove = button('Verwijderen');
+      voice.disabled = rule.voiceOver;
+      save.addEventListener('click', () => run(save, 'Naam wordt opgeslagen…', 'Naam opgeslagen.', async () => {
+        const updated = await request('?actie=naam', {code: rule.code, naam: input.value});
+        input.value = updated.naam;
+      }));
+      voice.addEventListener('click', () => run(voice, 'Voice-over wordt gemaakt…', 'Voice-over beschikbaar.', async () => {
+        const job = await request('?actie=voice', {code: rule.code});
+        await checkVoice(job.id);
+        await refresh();
+      }));
+      remove.addEventListener('click', () => {
+        if (!confirm(`Regeling ‘${input.value}’ verwijderen?`)) return;
+        run(remove, 'Regeling wordt verwijderd…', 'Regeling verwijderd.', async () => {
+          await request('?actie=verwijder', {code: rule.code});
+          await refresh();
+        });
+      });
+      row.append(input, details, save, voice, remove);
+      return row;
+    }));
+    if (!regelingen.length) list.textContent = 'Er zijn geen regelingen.';
+  }
+
+  $('cancel-regulation').addEventListener('click', () => location.replace('/'));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const values = new FormData(form);
+    run($('save-regulation'), 'Regeling wordt opgeslagen…', 'Regeling opgeslagen.', async () => {
+      await request('', {naam: values.get('naam'), percentage: Number(values.get('percentage')),
+        months: Number(values.get('months'))});
+      await refresh();
+      form.reset();
+    });
+  });
+  refresh().catch(error => { status.textContent = error.message; });
 }

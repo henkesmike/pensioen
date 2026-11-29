@@ -5,13 +5,15 @@ import json
 import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 from . import admin_session, settings
 from .candidates import create_candidate
+from .regulation_catalog import (STATIC_CODES, catalogue, generated_playback, get_rule, name_from,
+                                 read_catalog, recover_existing_voices, save_catalog)
 from .storage import (COMMIT_RE, PublicError, cleanup_expired_artifacts, load_json,
-                      read_regulations, reserve_submission, update_job)
+                      file_lock, reserve_submission, update_job)
 
 MAX_BODY = 1024
 _BUILD_MUTEX = threading.Lock()
@@ -101,7 +103,22 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(200, {"authenticated": True}, cookie=admin_session.issue_cookie())
 
     def do_GET(self):
-        path = urlsplit(self.path).path
+        route = urlsplit(self.path)
+        path = route.path
+        if path == "/api/regelingen":
+            query = parse_qs(route.query)
+            try:
+                if not query:
+                    self.send_json(200, {"regelingen": catalogue()})
+                elif set(query) == {"voice"} and len(query["voice"]) == 1:
+                    self.send_json(200, generated_playback(query["voice"][0]))
+                else:
+                    self.send_json(404, {"error": "Niet gevonden."})
+            except PublicError as error:
+                self.send_json(error.status, {"error": error.message})
+            except (OSError, RuntimeError, TypeError, ValueError, KeyError):
+                self.send_json(503, {"error": "De regelingen zijn tijdelijk niet beschikbaar."})
+            return
         match = re.fullmatch(r"/api/regelingen/jobs/([0-9a-f]{32})", path)
         if not match:
             self.send_json(404, {"error": "Niet gevonden."})
@@ -119,7 +136,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         route = urlsplit(self.path)
-        if route.path != "/api/regelingen" or route.query not in ("", "actie=login"):
+        if route.path != "/api/regelingen" or route.query not in ("", "actie=login", "actie=naam", "actie=verwijder", "actie=voice"):
             self.send_json(404, {"error": "Niet gevonden."})
             return
         if not self.same_site():
@@ -147,39 +164,55 @@ class Handler(BaseHTTPRequestHandler):
             if route.query == "actie=login":
                 self.login(payload)
                 return
-            percentage, months = validate_parameters(payload)
-            client_ip = client_address(self)
-            if not _BUILD_MUTEX.acquire(blocking=False):
-                self.send_json(409, {"error": "Er wordt al een regeling met voice-over verwerkt. Probeer het later opnieuw."})
-                return
-            acquired = True
-            regulations, additions = read_regulations()
-            for existing in regulations:
-                values = existing["partnerpensioen"]
-                if (values["percentage_pensioengevend_salaris"] == percentage
-                        and values["uitloop_maanden"] == months):
-                    self.send_json(409, {"error": "Deze combinatie bestaat al; er is geen nieuwe voice-over nodig."})
+            if not isinstance(payload, dict):
+                raise PublicError(400, "Ongeldige gegevens.")
+            if not route.query:
+                percentage, months = validate_parameters({key: value for key, value in payload.items() if key != "naam"})
+                name = name_from(payload, required=False)
+            with file_lock(settings.ADMIN / "catalogus.lock"):
+                rules, state, overrides = read_catalog()
+                if not route.query:
+                    for item in rules.values():
+                        values = item["partnerpensioen"]
+                        if (not overrides.get(item["code"], {}).get("verwijderd")
+                                and values["percentage_pensioengevend_salaris"] == percentage
+                                and values["uitloop_maanden"] == months):
+                            raise PublicError(409, "Deze combinatie bestaat al.")
+                    code = next_code(set(rules))
+                    state["regelingen"].append({
+                        "id": f"regeling-{code.lower()}", "code": code,
+                        "naam": name or f"Regeling {code}",
+                        "partnerpensioen": {"percentage_pensioengevend_salaris": percentage,
+                                            "uitloop_maanden": months},
+                    })
+                    save_catalog(state)
+                    self.send_json(201, {"code": code})
                     return
-            code = next_code({item["code"] for item in regulations})
-            rule = {
-                "id": f"regeling-{code.lower()}",
-                "code": code,
-                "naam": f"Fictieve regeling {code}",
-                "partnerpensioen": {
-                    "percentage_pensioengevend_salaris": percentage,
-                    "uitloop_maanden": months,
-                },
-            }
-            job_id = uuid4().hex
-            additions["regelingen"].append(rule)
-            reserve_submission(client_ip)
-            update_job(job_id, state="building", code=code)
-            thread = threading.Thread(
-                target=self._run_build, args=(job_id, rule, additions["regelingen"]), daemon=True
-            )
-            thread.start()
-            acquired = False
-            self.send_json(202, {"id": job_id, "state": "building", "code": code})
+                code = payload.get("code")
+                rule = get_rule(code, rules, overrides)
+                details = overrides.setdefault(code, {})
+                if route.query == "actie=naam":
+                    details["naam"] = name_from(payload)
+                    save_catalog(state)
+                    self.send_json(200, {"code": code, "naam": details["naam"]})
+                    return
+                if route.query == "actie=verwijder":
+                    details["verwijderd"] = True
+                    save_catalog(state)
+                    self.send_json(200, {"code": code})
+                    return
+                if code in STATIC_CODES or details.get("voice_commit"):
+                    raise PublicError(409, "De voice-over is al beschikbaar.")
+                if not _BUILD_MUTEX.acquire(blocking=False):
+                    raise PublicError(409, "Er wordt al een voice-over gemaakt. Probeer het later opnieuw.")
+                acquired = True
+                reserve_submission(client_address(self))
+                job_id = uuid4().hex
+                update_job(job_id, state="building", code=code)
+                thread = threading.Thread(target=self._run_build, args=(job_id, rule, [rule]), daemon=True)
+                thread.start()
+                acquired = False
+                self.send_json(202, {"id": job_id, "state": "building", "code": code})
         except PublicError as error:
             self.send_json(error.status, {"error": error.message})
         except (json.JSONDecodeError, UnicodeDecodeError):
@@ -204,6 +237,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     for path in (settings.ADMIN, settings.PRIVATE, settings.CACHE, settings.PREVIEWS, settings.CANDIDATES):
         path.mkdir(parents=True, exist_ok=True)
+    recover_existing_voices()
     cleanup_expired_artifacts()
     server = ThreadingHTTPServer(("127.0.0.1", settings.LISTEN_PORT), Handler)
     server.daemon_threads = True

@@ -1,6 +1,6 @@
 import { $ } from './dom.js';
 
-import { loadFilmData, loadPartnerPlans, loadPartnerTemplate, scriptJSON } from './film-config.js?v=definitieve-personages-20261129';
+import { loadGeneratedVoice, loadFilmData, loadPartnerPlans, loadPartnerTemplate, scriptJSON } from './film-config.js?v=beheer-regelingen-20261129';
 
 export function initPlayback(getProfile) {
   const settings = $('personal-settings');
@@ -61,8 +61,10 @@ export function initPlayback(getProfile) {
         player.src = link.href;
       } else {
         if (!Object.hasOwn(plans, profile.plan)) throw new Error('Regeling niet beschikbaar');
+        const plan = await loadGeneratedVoice(profile.plan, plans[profile.plan]);
+        if (request !== filmRequest) return;
         player.srcdoc = template
-          .replace('__PENSIOEN_REGELINGEN__', () => scriptJSON({[profile.plan]: plans[profile.plan]}))
+          .replace('__PENSIOEN_REGELINGEN__', () => scriptJSON({[profile.plan]: plan}))
           .replace('__PENSIOEN_CONFIG__', () => scriptJSON(data.partner))
           .replace('__PENSIOEN_PROFILE__', () => scriptJSON(profile));
       }

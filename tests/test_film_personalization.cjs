@@ -28,6 +28,7 @@ globalThis.fetch = async path => {
       return data;
     }};
   }
+  if (path === '/api/regelingen') return {ok: false};
   assert.equal(path, '/films/partnerpensioen-config.txt');
   return {ok: true, text: async () => template};
 };
@@ -75,7 +76,7 @@ async function test() {
   player.onload();
   assert.equal(attributes.href, config.sprites.vHijab.image);
   assert.deepEqual(calls, ['/config/films.json', '/films/partnerpensioen-config.txt',
-    '/config/partnerpensioen.json', '/config/partnerpensioen.json']);
+    '/config/partnerpensioen.json', '/api/regelingen', '/config/partnerpensioen.json', '/api/regelingen']);
 }
 
 test().catch(error => { console.error(error); process.exitCode = 1; });

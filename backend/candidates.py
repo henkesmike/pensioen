@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 from . import settings
+from .regulation_catalog import read_catalog, record_voice, save_catalog
 from .storage import COMMIT_RE, PublicError, atomic_json, file_lock, update_job
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -66,8 +67,13 @@ def create_candidate(job_id, rule, all_additions):
             metadata = {"commit": candidate_id, "sha256": digest, "source_commit": source_version,
                         "request_id": job_id}
             atomic_json(settings.CANDIDATES / f"{candidate_id}.json", metadata)
-            # Save the scheme only after the complete, uniquely addressable candidate exists.
-            atomic_json(settings.SUPPLEMENT, {"schema_version": 1, "regelingen": all_additions})
+            record_voice(rule["code"], candidate_id, output_path.read_text(encoding="utf-8"))
+            with file_lock(settings.ADMIN / "catalogus.lock"):
+                _, state, overrides = read_catalog()
+                details = overrides.setdefault(rule["code"], {})
+                if not details.get("verwijderd"):
+                    details["voice_commit"] = candidate_id
+                    save_catalog(state)
             atomic_json(settings.ACTIVE_CANDIDATE, {"commit": candidate_id, "job_id": job_id})
         update_job(job_id, state="preview-ready", code=rule["code"], commit=candidate_id,
                    sha256=digest, preview_url=f"/_candidate/{candidate_id}/partnerpensioen-demo.html")
@@ -75,13 +81,13 @@ def create_candidate(job_id, rule, all_additions):
         # Expose a stable, non-secret error message; keep stack traces and API responses private.
         if isinstance(error, subprocess.CalledProcessError):
             detail = error.stderr.decode("utf-8", "replace") if error.stderr else ""
-            message = ("De voice-over kon niet worden gemaakt. De regeling is niet opgeslagen. "
+            message = ("De voice-over kon niet worden gemaakt. "
                        + ("De dagelijkse API-limiet is bereikt." if "Daglimiet" in detail else
                           "Controleer de voice-overdienst of probeer het later opnieuw."))
         elif isinstance(error, PublicError):
             message = error.message
         else:
-            message = "De voice-over kon niet worden gemaakt. De regeling is niet opgeslagen."
+            message = "De voice-over kon niet worden gemaakt."
         update_job(job_id, state="failed", code=rule["code"], error=message)
         raise
     finally:

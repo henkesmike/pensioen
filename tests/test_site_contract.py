@@ -107,7 +107,7 @@ def admin_cookie(url):
 
 
 class RegulationContract(unittest.TestCase):
-    def test_submission_returns_job_and_preview(self):
+    def test_save_rename_generate_and_remove_regulation(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             with patch.multiple(settings, ADMIN=root, JOBS=root / "jobs", SOURCE_COMMIT="a" * 40,
@@ -145,6 +145,21 @@ class RegulationContract(unittest.TestCase):
                                   data=b'{"percentage":61,"months":7}',
                                   headers={"Content-Type": "application/json", "Cookie": cookie})
                 with urlopen(request, timeout=5) as response:
+                    self.assertEqual(response.status, 201)
+                    code = json.load(response)["code"]
+                generate.assert_not_called()
+                def action(name, payload):
+                    return urlopen(Request(url + "/api/regelingen?actie=" + name,
+                                           data=json.dumps(payload).encode(),
+                                           headers={"Content-Type": "application/json", "Cookie": cookie}), timeout=5)
+                with action("naam", {"code": "A", "naam": "Pensioenfonds A"}) as response:
+                    self.assertEqual(response.status, 200)
+                with urlopen(url + "/api/regelingen", timeout=5) as response:
+                    rules = {row["code"]: row for row in json.load(response)["regelingen"]}
+                self.assertEqual(rules["A"]["naam"], "Pensioenfonds A")
+                self.assertTrue(rules["E"]["voiceOver"])
+                self.assertFalse(rules[code]["voiceOver"])
+                with action("voice", {"code": code}) as response:
                     self.assertEqual(response.status, 202)
                     job = json.load(response)
                 self.assertEqual(job["state"], "building")
@@ -170,6 +185,10 @@ class RegulationContract(unittest.TestCase):
                 self.assertEqual(result["code"], job["code"])
                 self.assertEqual({key: result[key] for key in PREVIEW}, PREVIEW)
                 generate.assert_called_once()
+                with action("verwijder", {"code": code}) as response:
+                    self.assertEqual(response.status, 200)
+                with urlopen(url + "/api/regelingen", timeout=5) as response:
+                    self.assertNotIn(code, {row["code"] for row in json.load(response)["regelingen"]})
 
     def test_invalid_submission_has_json_error(self):
         with patch.object(settings, "ADMIN_PASSWORD", TEST_ADMIN_PASSWORD), serve(admin_api.Handler) as url:
