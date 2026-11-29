@@ -204,7 +204,7 @@
         }
       },
       "mMuslim": {
-        "image": "/assets/personages/moslim-man.webp",
+        "image": "/assets/personages/moslim-man.webp?v=personages-20261129",
         "width": 85.58096126924872,
         "eyes": [
           [
@@ -246,7 +246,7 @@
         ]
       },
       "vHijab": {
-        "image": "/assets/personages/moslim-vrouw-hijab.webp",
+        "image": "/assets/personages/moslim-vrouw-hijab.webp?v=personages-20261129",
         "width": 73.11258278145696,
         "eyes": [
           [
@@ -316,11 +316,11 @@
       "width": 75.77464788732395
     },
     "mMuslim": {
-      "image": "/assets/personages/moslim-man.webp",
+      "image": "/assets/personages/moslim-man.webp?v=personages-20261129",
       "width": 85.58096126924872
     },
     "vHijab": {
-      "image": "/assets/personages/moslim-vrouw-hijab.webp",
+      "image": "/assets/personages/moslim-vrouw-hijab.webp?v=personages-20261129",
       "width": 73.11258278145696
     }
   }

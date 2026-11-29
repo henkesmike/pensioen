@@ -1,4 +1,4 @@
-import { avatarIds } from './portraits.js';
+import { avatarIds } from './portraits.js?v=personages-20261129';
 
 let filmDataRequest;
 let partnerTemplateRequest;
@@ -6,14 +6,14 @@ let partnerPlansRequest;
 const isPositive = value => Number.isFinite(value) && value > 0;
 const isImage = value => typeof value === 'string' &&
   (/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(value) ||
-   /^\/assets\/personages\/[\w-]+\.webp$/.test(value));
+   /^\/assets\/personages\/[\w-]+\.webp(?:\?v=[\w-]+)?$/.test(value));
 
 const isEyePatch = patch => isImage(patch?.image) &&
   Number.isFinite(patch.left) && Number.isFinite(patch.top) &&
   isPositive(patch.width) && isPositive(patch.height);
 
 async function fetchFilmFile(path) {
-  const response = await fetch(path, {signal:AbortSignal.timeout(10000)});
+  const response = await fetch(path, {cache:'no-cache', signal:AbortSignal.timeout(10000)});
   if (!response.ok) throw new Error('Filmgegevens niet beschikbaar');
   return response;
 }

@@ -58,7 +58,7 @@ class SiteRoutes(unittest.TestCase):
                     home = response.read()
                     self.assertNotIn(b"raw.githubusercontent.com", home)
                     self.assertIn(b'<link rel="stylesheet" href="/css/home.css">', home)
-                    self.assertIn(b'<script type="module" src="/js/home.js">', home)
+                    self.assertRegex(home, rb'<script type="module" src="/js/home\.js(?:\?v=[\w-]+)?">')
                 with urlopen(url + "/css/home.css", timeout=5) as response:
                     self.assertEqual(response.headers.get_content_type(), "text/css")
                 for script in (ROOT / "frontend/js").glob("*.js"):
@@ -67,7 +67,7 @@ class SiteRoutes(unittest.TestCase):
                         self.assertEqual(response.read(), script.read_bytes())
                 with urlopen(url + "/config/films.json", timeout=5) as response:
                     config = json.load(response)
-                assets = {item["image"] for item in config["sprites"].values()
+                assets = {item["image"].split("?", 1)[0] for item in config["sprites"].values()
                           if item["image"].startswith("/")}
                 assets.update("/assets/personages/" + file.name for file in
                               (ROOT / "frontend/assets/personages").glob("*-portret.webp"))
