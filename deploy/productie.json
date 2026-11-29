@@ -1,9 +1,69 @@
 {
-  "commit": "cf17bed560160e28f6dda643b0e9245623993e1d",
+  "commit": "c3af7dcfd668ba3f23853f80f12e914dcd9edcfb",
   "files": [
     {
-      "path": "personages-selectie-proef.html",
-      "sha256": "7951791302108f2f5eb9bfaa525174292edb911f745d9084927b175e0f5a6365"
+      "path": "assets/personages/moslim-man.webp",
+      "sha256": "e7e4a8e94cab66bc21e63e4974a9dbaa13d9cccc002b965700bbf2afa941a1cd"
+    },
+    {
+      "path": "assets/personages/moslim-man-portret.webp",
+      "sha256": "4b70d94336318f4efc380a0c856d35920e817a03a1a38b202653a0bee51170a1"
+    },
+    {
+      "path": "assets/personages/moslim-vrouw-hijab.webp",
+      "sha256": "7a6576582fe3395abf26ec372a4f814885b18b2a042f6b273267a8a65f24d33d"
+    },
+    {
+      "path": "assets/personages/moslim-vrouw-hijab-portret.webp",
+      "sha256": "a1edd3c83ac571ed7695ba072f31f0d7b06926650c1c84b15ae15a4a9a4cd582"
+    },
+    {
+      "path": "assets/personages/oost-aziatische-man.webp",
+      "sha256": "dbb4b878b22bb98d3cb338dbc80bfb74723e80f95c9a82b4713e03a1230b9c89"
+    },
+    {
+      "path": "assets/personages/oost-aziatische-man-portret.webp",
+      "sha256": "1762eff4beb75bd4b6c895051f8a35e3dbfef87263273cb929dc50157b23372d"
+    },
+    {
+      "path": "assets/personages/oost-aziatische-vrouw.webp",
+      "sha256": "2a4e9710d5fc2c108e1e00493f7a3913d0a3cd987c1d8c7d2d6b88f3ae805deb"
+    },
+    {
+      "path": "assets/personages/oost-aziatische-vrouw-portret.webp",
+      "sha256": "e4760eccf105957041d33ade7e3fb940709682a216ecee4d0c04304bfb4265c2"
+    },
+    {
+      "path": "config/films.json",
+      "sha256": "ce3a193d0b1b5c483cd42ec11f4158b67ea5f10db47c45409e411069d957a1d2"
+    },
+    {
+      "path": "films/partnerpensioen-config.txt",
+      "sha256": "b09019bf93d80956c091cf803b01dd833eca15c2fd91367306a705155436356e"
+    },
+    {
+      "path": "js/portraits.js",
+      "sha256": "788be0e03d7e1e7a6a7927b15c71648e3c38e40e296a704a6dd0bb05e4da0cf8"
+    },
+    {
+      "path": "js/film-config.js",
+      "sha256": "4830823009b382b98ae34933f449a2c509b853c194585061ec520d3a405a2ad8"
+    },
+    {
+      "path": "js/profile.js",
+      "sha256": "ddaa1fe65f092d23f966c3d985c0a548bf3bc75b89d28de4d6f3b0803cdf35c6"
+    },
+    {
+      "path": "js/playback.js",
+      "sha256": "5339373ce4a843c418b3c231cde6dc0f37623ad6fa0d1a3ff9a3421857614d9e"
+    },
+    {
+      "path": "js/home.js",
+      "sha256": "01d2cbc8317ffbb06797e74bf733ca7450c9a7fa3868ccb8194d25ad8ad6161a"
+    },
+    {
+      "path": "index.html",
+      "sha256": "1700f714233714877d798b0db430d3696ec65771a6d13ff2219d520295212dd3"
     }
   ]
 }
