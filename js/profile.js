@@ -1,7 +1,7 @@
 import { $ } from './dom.js';
 
-import { loadPartnerPlans } from './film-config.js';
-import { avatarIds, portraits } from './portraits.js';
+import { loadPartnerPlans } from './film-config.js?v=personages-20261129';
+import { avatarIds, portraits } from './portraits.js?v=personages-20261129';
 
 export function initProfile() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
