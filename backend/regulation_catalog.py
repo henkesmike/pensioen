@@ -12,6 +12,35 @@ STATIC_E = {
 }
 
 
+PARAMETERS = (
+    {"key": "percentage", "id": "percentage", "label": "Dekkingspercentage van pensioengevend salaris",
+     "field": "percentage_pensioengevend_salaris", "min": 1, "max": 100, "unit": "%"},
+    {"key": "months", "id": "maanden", "label": "Duur van voorlopige dekking",
+     "field": "uitloop_maanden", "min": 1, "max": 120, "unit": "maanden"},
+)
+
+
+def parameter_values(payload):
+    if set(payload) != {parameter["key"] for parameter in PARAMETERS}:
+        raise PublicError(400, "Vul alle regelingsparameters in.")
+    values = {}
+    for parameter in PARAMETERS:
+        value = payload[parameter["key"]]
+        minimum, maximum = parameter["min"], parameter["max"]
+        if type(value) is not int or not minimum <= value <= maximum:
+            raise PublicError(400, f"{parameter['label']}: vul een heel getal van {minimum} tot en met {maximum} in.")
+        values[parameter["field"]] = value
+    return values
+
+
+def voice_source(code, details):
+    if voice_commit(details):
+        return "generated"
+    if code in STATIC_CODES and "partnerpensioen" not in details:
+        return "static"
+    return None
+
+
 def read_catalog():
     rules, state = read_regulations()
     if not any(rule["code"] == "E" for rule in rules):
@@ -31,20 +60,38 @@ def voice_commit(settings_for_rule):
 
 def catalogue():
     rules, _, overrides = read_catalog()
-    return [
-        {"code": code, "naam": details.get("naam", f"Regeling {code}" if code in STATIC_CODES else rule["naam"]),
-         "percentage": rule["partnerpensioen"]["percentage_pensioengevend_salaris"],
-         "maanden": rule["partnerpensioen"]["uitloop_maanden"],
-         "voiceOver": code in STATIC_CODES or voice_commit(details) is not None}
-        for code, rule in sorted(rules.items(), key=lambda item: (len(item[0]), item[0]))
-        if not (details := overrides.get(code, {})).get("verwijderd")
-    ]
+    result = []
+    for code in sorted(rules, key=lambda item: (len(item), item)):
+        details = overrides.get(code, {})
+        if details.get("verwijderd"):
+            continue
+        rule = get_rule(code, rules, overrides)
+        values = rule["partnerpensioen"]
+        source = voice_source(code, details)
+        result.append({
+            "code": code, "naam": rule["naam"], "voiceOver": source is not None, "voiceSource": source,
+            "parameters": {parameter["key"]: values[parameter["field"]] for parameter in PARAMETERS},
+            "percentage": values["percentage_pensioengevend_salaris"], "maanden": values["uitloop_maanden"],
+        })
+    return result
 
 
 def get_rule(code, rules, overrides):
-    if not isinstance(code, str) or code not in rules or overrides.get(code, {}).get("verwijderd"):
+    if not isinstance(code, str) or code not in rules:
         raise PublicError(404, "Regeling niet gevonden.")
-    return rules[code]
+    details = overrides.get(code, {})
+    if details.get("verwijderd"):
+        raise PublicError(404, "Regeling niet gevonden.")
+    rule = rules[code]
+    return {**rule, "naam": details.get("naam", f"Regeling {code}" if code in STATIC_CODES else rule["naam"]),
+            "partnerpensioen": details.get("partnerpensioen", rule["partnerpensioen"])}
+
+
+def check_duplicate(values, rules, overrides, exclude=None):
+    for code in rules:
+        if code != exclude and not overrides.get(code, {}).get("verwijderd"):
+            if get_rule(code, rules, overrides)["partnerpensioen"] == values:
+                raise PublicError(409, "Deze combinatie bestaat al.")
 
 
 def name_from(payload, *, required=True):
@@ -68,11 +115,11 @@ def generated_playback(code):
     return playback["playback"]
 
 
-def record_voice(code, commit, output):
+def record_voice(code, commit, output, *, build_code=None):
     match = re.search(r"^const variants = (.+);$", output, re.MULTILINE)
     if not match:
         raise RuntimeError("De gegenereerde film bevat geen varianten.")
-    playback = json.loads(match[1])[code]
+    playback = json.loads(match[1])[build_code or code]
     atomic_json(settings.VOICES / f"{commit}.json", {"code": code, "playback": playback})
 
 def recover_existing_voices():
@@ -92,7 +139,7 @@ def recover_existing_voices():
                     or not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit)):
                 continue
             details = overrides.setdefault(code, {})
-            if details.get("verwijderd") or voice_commit(details):
+            if details.get("verwijderd") or "partnerpensioen" in details or voice_commit(details):
                 continue
             target = settings.PREVIEWS / commit / "partnerpensioen-demo.html"
             try:

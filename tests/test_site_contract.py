@@ -185,6 +185,15 @@ class RegulationContract(unittest.TestCase):
                 self.assertEqual(result["code"], job["code"])
                 self.assertEqual({key: result[key] for key in PREVIEW}, PREVIEW)
                 generate.assert_called_once()
+                with action("wijzig", {"code": "A", "naam": "Gewijzigde A", "percentage": 37, "months": 9}) as response:
+                    self.assertFalse(json.load(response)["voiceOver"])
+                with urlopen(url + "/api/regelingen", timeout=5) as response:
+                    catalog = json.load(response)
+                row = next(rule for rule in catalog["regelingen"] if rule["code"] == "A")
+                self.assertEqual(row["naam"], "Gewijzigde A")
+                self.assertEqual(row["parameters"], {"percentage": 37, "months": 9})
+                self.assertIsNone(row["voiceSource"])
+                self.assertEqual([parameter["id"] for parameter in catalog["parameters"]], ["percentage", "maanden"])
                 with action("verwijder", {"code": code}) as response:
                     self.assertEqual(response.status, 200)
                 with urlopen(url + "/api/regelingen", timeout=5) as response:

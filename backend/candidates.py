@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 from . import settings
-from .regulation_catalog import read_catalog, record_voice, save_catalog
+from .regulation_catalog import get_rule, read_catalog, record_voice, save_catalog
 from .storage import COMMIT_RE, PublicError, atomic_json, file_lock, update_job
 
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -67,13 +67,16 @@ def create_candidate(job_id, rule, all_additions):
             metadata = {"commit": candidate_id, "sha256": digest, "source_commit": source_version,
                         "request_id": job_id}
             atomic_json(settings.CANDIDATES / f"{candidate_id}.json", metadata)
-            record_voice(rule["code"], candidate_id, output_path.read_text(encoding="utf-8"))
             with file_lock(settings.ADMIN / "catalogus.lock"):
-                _, state, overrides = read_catalog()
-                details = overrides.setdefault(rule["code"], {})
-                if not details.get("verwijderd"):
-                    details["voice_commit"] = candidate_id
-                    save_catalog(state)
+                rules, state, overrides = read_catalog()
+                code = rule["code"]
+                current = get_rule(code, rules, overrides)
+                if current["partnerpensioen"] != rule["partnerpensioen"]:
+                    raise PublicError(409, "De parameters zijn tijdens de generatie gewijzigd. Maak de voice-over opnieuw.")
+                record_voice(code, candidate_id, output_path.read_text(encoding="utf-8"),
+                             build_code=all_additions[0]["code"])
+                overrides.setdefault(code, {})["voice_commit"] = candidate_id
+                save_catalog(state)
             atomic_json(settings.ACTIVE_CANDIDATE, {"commit": candidate_id, "job_id": job_id})
         update_job(job_id, state="preview-ready", code=rule["code"], commit=candidate_id,
                    sha256=digest, preview_url=f"/_candidate/{candidate_id}/partnerpensioen-demo.html")

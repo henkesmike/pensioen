@@ -10,8 +10,9 @@ from uuid import uuid4
 
 from . import admin_session, settings
 from .candidates import create_candidate
-from .regulation_catalog import (STATIC_CODES, catalogue, generated_playback, get_rule, name_from,
-                                 read_catalog, recover_existing_voices, save_catalog)
+from .regulation_catalog import (PARAMETERS, catalogue, check_duplicate, generated_playback, get_rule,
+                                 name_from, parameter_values, read_catalog, recover_existing_voices,
+                                 save_catalog, voice_source)
 from .storage import (COMMIT_RE, PublicError, cleanup_expired_artifacts, load_json,
                       file_lock, reserve_submission, update_job)
 
@@ -36,17 +37,6 @@ def next_code(used):
         if code not in used:
             return code
         index += 1
-
-
-def validate_parameters(value):
-    if not isinstance(value, dict) or set(value) != {"percentage", "months"}:
-        raise PublicError(400, "Vul alleen percentage en aantal maanden in.")
-    percentage, months = value["percentage"], value["months"]
-    if type(percentage) is not int or not 1 <= percentage <= 100:
-        raise PublicError(400, "Het dekkingspercentage moet een heel getal van 1 tot en met 100 zijn.")
-    if type(months) is not int or not 1 <= months <= 120:
-        raise PublicError(400, "De voorlopige dekking moet 1 tot en met 120 maanden duren.")
-    return percentage, months
 
 
 def client_address(handler):
@@ -109,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
             query = parse_qs(route.query)
             try:
                 if not query:
-                    self.send_json(200, {"regelingen": catalogue()})
+                    self.send_json(200, {"regelingen": catalogue(), "parameters": PARAMETERS})
                 elif set(query) == {"voice"} and len(query["voice"]) == 1:
                     self.send_json(200, generated_playback(query["voice"][0]))
                 else:
@@ -136,7 +126,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         route = urlsplit(self.path)
-        if route.path != "/api/regelingen" or route.query not in ("", "actie=login", "actie=naam", "actie=verwijder", "actie=voice"):
+        if route.path != "/api/regelingen" or route.query not in ("", "actie=login", "actie=naam", "actie=wijzig", "actie=verwijder", "actie=voice"):
             self.send_json(404, {"error": "Niet gevonden."})
             return
         if not self.same_site():
@@ -167,23 +157,17 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(payload, dict):
                 raise PublicError(400, "Ongeldige gegevens.")
             if not route.query:
-                percentage, months = validate_parameters({key: value for key, value in payload.items() if key != "naam"})
+                values = parameter_values({key: value for key, value in payload.items() if key != "naam"})
                 name = name_from(payload, required=False)
             with file_lock(settings.ADMIN / "catalogus.lock"):
                 rules, state, overrides = read_catalog()
                 if not route.query:
-                    for item in rules.values():
-                        values = item["partnerpensioen"]
-                        if (not overrides.get(item["code"], {}).get("verwijderd")
-                                and values["percentage_pensioengevend_salaris"] == percentage
-                                and values["uitloop_maanden"] == months):
-                            raise PublicError(409, "Deze combinatie bestaat al.")
+                    check_duplicate(values, rules, overrides)
                     code = next_code(set(rules))
                     state["regelingen"].append({
                         "id": f"regeling-{code.lower()}", "code": code,
                         "naam": name or f"Regeling {code}",
-                        "partnerpensioen": {"percentage_pensioengevend_salaris": percentage,
-                                            "uitloop_maanden": months},
+                        "partnerpensioen": values,
                     })
                     save_catalog(state)
                     self.send_json(201, {"code": code})
@@ -196,12 +180,23 @@ class Handler(BaseHTTPRequestHandler):
                     save_catalog(state)
                     self.send_json(200, {"code": code, "naam": details["naam"]})
                     return
+                if route.query == "actie=wijzig":
+                    values = parameter_values({key: value for key, value in payload.items() if key not in {"naam", "code"}})
+                    name = name_from(payload)
+                    if values != rule["partnerpensioen"]:
+                        check_duplicate(values, rules, overrides, exclude=code)
+                        details["partnerpensioen"] = values
+                        details.pop("voice_commit", None)
+                    details["naam"] = name
+                    save_catalog(state)
+                    self.send_json(200, {"code": code, "voiceOver": voice_source(code, details) is not None})
+                    return
                 if route.query == "actie=verwijder":
                     details["verwijderd"] = True
                     save_catalog(state)
                     self.send_json(200, {"code": code})
                     return
-                if code in STATIC_CODES or details.get("voice_commit"):
+                if voice_source(code, details):
                     raise PublicError(409, "De voice-over is al beschikbaar.")
                 if not _BUILD_MUTEX.acquire(blocking=False):
                     raise PublicError(409, "Er wordt al een voice-over gemaakt. Probeer het later opnieuw.")
