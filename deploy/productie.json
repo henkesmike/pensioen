@@ -1,37 +1,33 @@
 {
-  "commit": "80efbfb44a04bdbea688e18d4a505333a0500d6f",
+  "commit": "8e197e86b788f462fd6da79bcf0a6f507df226e3",
   "files": [
     {
-      "path": "assets/partnerpensioen/iks.mp3",
-      "sha256": "f16d90abf337b3147fd604eabb279569b29b70f9f2ab423192490a5ea0d88bf5"
-    },
-    {
       "path": "css/home.css",
-      "sha256": "985fad4b93001fb975f5f3e520ef654472d5500a9c675b0cf27fc8bd29bc6753"
+      "sha256": "69ca1347f62dac00dd67b6fbc37262d14bad87dd52a96b5c12a3533350042bb5"
     },
     {
       "path": "js/management.js",
-      "sha256": "55bba9f169a59047808d503e3fa1d6d53c328d48409306d798f79d8fe417fee4"
+      "sha256": "971d7b052ad5aa209355b1e41076743a2313b843b7b2c0640c044342bbbc60c4"
     },
     {
       "path": "js/film-config.js",
-      "sha256": "be6347eef7b7fc0e19fb698692febe0a31798adafee5a9f5b8d2ed761a14842f"
+      "sha256": "ff3e4990f32249b69b534df61296f10f6b9e5e6e0c440427aea18d85259ba48e"
     },
     {
       "path": "js/playback.js",
-      "sha256": "aad07003ea1e797f55e1e87239adee2c2113a0fbaed93f297bf61a3357e528b9"
+      "sha256": "b7c9c6ef5d574900d2fbbd937c809fbd2b01fbaaa9de66c8fb3fd8a622be8f58"
     },
     {
       "path": "js/profile.js",
-      "sha256": "e58d1b5e7fd3ecbd34792f232fe9a9ef2506216022157195dd09a93fa9b8743e"
+      "sha256": "fc0dc8486622b43df36d19845e1b1c04a7bbc74ab4353eed7bbe4ab1f172afcd"
     },
     {
       "path": "js/home.js",
-      "sha256": "4c4ab47e6f752f95683d0dd971e01b6add917e003ef666f9fa72c76b6014ba16"
+      "sha256": "5f9c59a3f864223358542d81da41dfae496fb46d481553924ae21fc7c8a3e0a6"
     },
     {
       "path": "index.html",
-      "sha256": "9223bffa02dc59967d2d3af1fac7a60f4c35050bc2a222d4d6b5b3523df02247"
+      "sha256": "54697a4940e9f9a4b04b4115deb019076d0648b1bd6a60ac0efd3ec5a8f39c7a"
     }
   ]
 }
