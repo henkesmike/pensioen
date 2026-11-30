@@ -1,4 +1,4 @@
-import { avatarIds } from './portraits.js?v=beheer-regelingen-20261129';
+import { avatarIds } from './portraits.js?v=regelingformulier-20261130';
 
 let filmDataRequest;
 let partnerTemplateRequest;
@@ -98,8 +98,8 @@ function loadPartnerPlans() {
         }]
       };
       return Object.fromEntries(rules.map(rule => {
-        const {code, naam, percentage, maanden, voiceOver} = rule;
-        return [code, Object.hasOwn(plans, code)
+        const {code, naam, percentage, maanden, voiceOver, voiceSource} = rule;
+        return [code, (voiceSource === "static" || voiceSource === undefined) && Object.hasOwn(plans, code)
           ? {...plans[code], naam}
           : {...missingVoice, naam, percentage, maanden, voiceOver, uitdienst: missingVoice}];
       }));

@@ -1,6 +1,6 @@
 import { $ } from './dom.js';
 
-import { loadGeneratedVoice, loadFilmData, loadPartnerPlans, loadPartnerTemplate, scriptJSON } from './film-config.js?v=beheer-regelingen-20261129';
+import { loadGeneratedVoice, loadFilmData, loadPartnerPlans, loadPartnerTemplate, scriptJSON } from './film-config.js?v=regelingformulier-20261130';
 
 export function initPlayback(getProfile) {
   const settings = $('personal-settings');

@@ -30,5 +30,25 @@
 <section id="personal-film" hidden><button type="button" id="close-personal-film" class="primary">Terug naar onderwerpen</button>
 <p id="film-status" role="status"></p><iframe id="personal-player" title="Pensioenfilmpje"></iframe></section>
 <div id="film-topics"><h2>Waar wil je meer over weten?</h2><p id="film-unlock" role="status"><a href="#plan">Kies je pensioenregeling</a> en klik op Bewaren om de beschikbare filmpjes te bekijken.</p><div class="columns" id="columns"></div><p class="muted">Prototype · Partnerpensioen en Scheiden zijn beschikbaar. Andere onderwerpen volgen later.</p></div><div id="regulation-result" role="status" aria-live="polite"></div></section>
-<section id="management-view" class="management-page"><h1>Beheer regelingen</h1><div id="regulation-list"></div><h2>Nieuwe regeling</h2><form id="regulation-form"><div class="parameter-list"><div class="parameter-row"><label for="regulation-name">Naam</label><input id="regulation-name" name="naam" type="text" maxlength="80" required></div><div class="parameter-row"><label for="months">Aantal maanden voorlopige dekking</label><input id="months" name="months" type="number" min="1" max="120" step="1" value="3" required></div><div class="parameter-row"><label for="percentage">Dekkingspercentage partnerpensioen</label><input id="percentage" name="percentage" type="number" min="1" max="100" step="1" value="40" required></div></div><div class="management-actions"><button class="management-save" id="save-regulation" type="submit">Bewaren</button><button class="management-cancel" id="cancel-regulation" type="button">Terug</button></div><p id="management-status" role="status" aria-live="polite"></p></form></section></main><footer>Pensioen ontdekt · Prototype v0.1 · Fictieve regelingen</footer><script type="module" src="/js/home.js?v=beheer-regelingen-20261129"></script>
+<section id="management-view" class="management-page"><h1>Beheer regelingen</h1>
+<div id="regulation-actions" class="regulation-actions" aria-label="Beheeractie">
+<button type="button" data-action="new" aria-pressed="false">Maak nieuwe regeling</button>
+<button type="button" data-action="edit" aria-pressed="false">Wijzig regeling</button>
+<button type="button" data-action="delete" aria-pressed="false">Verwijder regeling</button>
+</div>
+<div id="regulation-picker" hidden><label for="regulation-select">Kies een regeling</label><select id="regulation-select"></select></div>
+<form id="regulation-form" hidden>
+<h2 id="regulation-form-title">Nieuwe regeling</h2>
+<div class="regulation-name"><label for="regulation-name">Naam van de regeling</label><input id="regulation-name" name="naam" type="text" maxlength="80" required></div>
+<fieldset class="regulation-parameters"><legend>Parameters voor het filmpje</legend>
+<div class="regulation-parameter-head" aria-hidden="true"><span>Omschrijving</span><span>Waarde</span><span>Script-ID</span></div>
+<div id="regulation-parameters"></div>
+</fieldset>
+<label class="regulation-voice"><input id="regulation-voice" name="voice" type="checkbox"> Maak direct een voice-over</label>
+<p id="regulation-voice-status"></p>
+<button class="management-save" id="save-regulation" type="submit">Opslaan</button>
+</form>
+<div id="regulation-delete" hidden><p id="regulation-delete-description"></p><button id="delete-regulation" type="button">Verwijderen</button></div>
+<div class="management-actions"><button class="management-cancel" id="cancel-regulation" type="button">Terug naar homepage</button></div>
+<p id="management-status" class="management-status" role="status" aria-live="polite"></p></section></main><footer>Pensioen ontdekt · Prototype v0.1 · Fictieve regelingen</footer><script type="module" src="/js/home.js?v=regelingformulier-20261130"></script>
 </body></html>

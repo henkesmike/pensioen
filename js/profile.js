@@ -1,7 +1,7 @@
 import { $ } from './dom.js';
 
-import { loadPartnerPlans } from './film-config.js?v=beheer-regelingen-20261129';
-import { avatarIds, portraits } from './portraits.js?v=beheer-regelingen-20261129';
+import { loadPartnerPlans } from './film-config.js?v=regelingformulier-20261130';
+import { avatarIds, portraits } from './portraits.js?v=regelingformulier-20261130';
 
 export function initProfile() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
